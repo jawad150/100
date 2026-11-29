@@ -113,8 +113,8 @@ ul{{margin:0;padding-left:5mm}} li{{margin-bottom:1.6mm;line-height:1.45}}
 <ul class=small>
 <li>Tone: "you" and "we"; short sentences; sentence case; no exclamation marks; no em dashes; says what happens next and that it carries no obligation; "Start your enquiry" is the only call to action.</li>
 <li>Words from the guide: "children in care", "safe home", "allowances" (never earn or salary), "a home for as long as needed" (never forever home), no "rescue" language.</li>
-<li>Facts used: Rated Good by Ofsted (May 2025), cultural matching, training and advice outside normal hours, published allowances, 0161 241 1332 (all from the brand guide); 6,000 more foster families needed across the UK in the next 12 months (The Fostering Network, 2026).</li>
-<li>Photography: the brand's own campaign images (shared activity, golden hour, light grain). No children alone, crying or at windows; no real children in care. 3D objects are illustrative.</li>
+<li>Facts used: renting, single carers and no upper age limit (council fostering pages); no need for all the answers, training and advice outside normal hours, cultural matching, 0161 241 1332 (brand guide). Every household is assessed individually.</li>
+<li>Photography: the brand's own campaign images (shared activity, golden hour, light grain). No children alone, crying or at windows; no real children in care. Swipe cards and stamps are interface graphics.</li>
 <li>Type and colour: Nunito 800 display with tight tracking, 400 body; plum, magenta, orange, green on ivory; full-colour logo on the light end card; three-colour bar sign-off; leaf pattern; rounded corners on cards.</li>
 </ul>
 <h2>Caption</h2>
