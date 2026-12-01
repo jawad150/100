@@ -70,7 +70,7 @@ p{{line-height:1.55;margin:0 0 2.4mm}}
 .full{{background:#FCF8F5;border-left:1.6mm solid #FF6411;padding:4mm 5mm;line-height:1.65;border-radius:0 2mm 2mm 0}}
 ul{{margin:0;padding-left:5mm;line-height:1.55}} li{{margin-bottom:1.2mm}}
 </style></head><body>
-<div class=kick>ORGANIC FOSTERING · AI VIDEO CONCEPT · 9:16 · ABOUT 36 SECONDS · SEEDANCE 2.0 / KLING 3.0</div>
+<div class=kick>ORGANIC FOSTERING · AI VIDEO CONCEPT · 9:16 · ABOUT 36 SECONDS · AI VIDEO, LOW CREDIT</div>
 <h1>Is your house <span>too quiet?</span></h1>
 <div class=rule></div>
 <div class=big><div class=l>A quiet house. A doorbell. A year that gets louder and louder.<br>Then a different kind of quiet.</div>
@@ -92,14 +92,15 @@ ul{{margin:0;padding-left:5mm;line-height:1.55}} li{{margin-bottom:1.2mm}}
 <li>B: "Your spare room is the quietest room in the house. For now."</li>
 <li>C: "How loud can one year get?"</li></ul>
 
-<h2>How we make it (AI video)</h2>
+<h2>How we make it (AI, low credit)</h2>
 <div class=box><ul>
-<li><b>Characters first.</b> A reference sheet for the carer and the boy, so they look the same in every shot.</li>
-<li><b>Keyframes.</b> One still per shot (Seedream / Nano Banana), with the carer and boy taken from the reference sheet and the same kitchen and hallway kept in every frame.</li>
-<li><b>Motion.</b> Each keyframe animated with <b>Seedance 2.0</b> (image to video, 9:16, 1080p, 4 to 6 seconds), using the character references. <b>Kling 3.0 Pro</b> as the back-up for harder motion (the flour cloud, the dancing).</li>
-<li><b>Edit.</b> Match cuts on the same camera position, a day counter, Nunito captions, the plum end card with the white logo.</li>
-<li><b>Sound.</b> A new warm British voice (ElevenLabs), an original gentle music track that grows with the film, and sound design from silence to a busy home and back to calm. The models' own audio is switched off so we control every sound.</li>
-<li><b>Cost.</b> About 12 short video clips plus keyframes. I will price it in credits before generating.</li>
+<li><b>Nothing here is free.</b> Every AI generation costs ElevenLabs credits (about 78,000 left this month), and the Magnific "unlimited" plan only works inside the Magnific website, not from here. So we use the cheapest models that still look good.</li>
+<li><b>9 AI stills</b> on <b>Seedream 5 Lite</b> (the same family as Seedream Pro, about 210 credits each, so about 1,900 in total): the quiet kitchen, the spare room, the doorstep, the boots, the pancakes, homework, the kitchen disco, the height mark and the bedtime story. The carer and the boy are carried from shot to shot as reference images, so they stay the same people.</li>
+<li><b>2 real AI video shots</b> on <b>LTX-2 Fast</b> (about 1,450 credits each): the doorbell moment and the bedtime story, where real movement matters most.</li>
+<li><b>The rest is animated in the edit for free:</b> slow push-ins, parallax, match cuts on the same rooms, the day counter, captions in Nunito, and the plum end card with the white logo.</li>
+<li><b>Sound:</b> a warm British voiceover (ElevenLabs, about 550 credits), music from our free licensed library, and free sound design that grows from silence to a busy home.</li>
+<li><b>Total: about 5,500 credits</b>, around 7 percent of what is left. For comparison, one Seedance 2.0 shot at 1080p is about 20,600 credits, and one Kling 2.5 Turbo shot is about 2,100.</li>
+<li>To use your own Kling AI account instead, sign in to the Kling AI connector in your claude.ai connector settings first.</li>
 </ul></div>
 
 <h2>Brand checks</h2>
