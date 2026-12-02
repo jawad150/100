@@ -25,8 +25,9 @@ MONO = '/usr/share/fonts/truetype/jetbrains-mono/JetBrainsMono-Regular.ttf'
 MONOB = '/usr/share/fonts/truetype/jetbrains-mono/JetBrainsMono-ExtraBold.ttf'
 
 # ------------------------------------------------------------------ voice placement (ElevenLabs word timings)
-PHRASES = [(0.10, 5.30, 0.60), (5.45, 9.25, 6.30), (9.28, 12.00, 10.30), (11.98, 15.20, 13.30), (15.20, 18.10, 16.80),
-           (18.14, 22.00, 20.40), (22.05, 27.36, 28.00)]
+# cut points are the real silences in the take (energy analysis), so no phrase repeats a fragment of the next one
+PHRASES = [(0.00, 5.27, 0.50), (5.27, 8.80, 6.12), (8.80, 11.76, 9.82), (11.76, 14.95, 13.08), (14.95, 17.90, 16.55),
+           (17.90, 21.77, 20.16), (21.77, 27.32, 27.72)]
 
 
 def at(src, k):
@@ -34,12 +35,12 @@ def at(src, k):
     return src - a + tgt
 
 
-T_FOUR, T_THIRTEEN, T_NEARLY = at(5.92, 1), at(9.48, 2), at(9.307, 2)
-T_FIVE, T_SIXTY, T_YEAR = at(12.64, 3), at(15.68, 4), at(17.36, 4)
-T_TEAR = at(18.09, 4) + 0.1
+T_FOUR, T_THIRTEEN, T_NEARLY = at(5.76, 1), at(9.24, 2), at(9.04, 2)
+T_FIVE, T_SIXTY, T_YEAR = at(12.40, 3), at(15.50, 4), at(17.28, 4)
+T_TEAR = at(17.67, 4) + 0.1
 T_PHOTO = 20.40
 T_END = 28.60
-T_START, T_IT = at(24.48, 6), at(25.76, 6)
+T_START, T_IT = at(24.32, 6), at(25.68, 6)
 DUR = 35.0
 NF = int(DUR * FPS)
 
@@ -474,8 +475,8 @@ def frame(t):
                 if fl > 0:
                     c = c * (1 - fl * 0.6) + IVORY * fl * 0.6
                 break
-        caption(c, t, at(18.16, 5), at(19.88, 5) + 0.6, [[('And some things', None)], [('on the receipt…', None)]], y=300, size=72)
-        caption(c, t, at(19.92, 5), 25.9, [[('you just', None), ("can't put", tuple(PEACH))], [('a price on.', tuple(PEACH))]], y=300, size=72)
+        caption(c, t, at(18.08, 5), at(19.38, 5) - 0.05, [[('And some things', None)], [('on the receipt…', None)]], y=300, size=72)
+        caption(c, t, at(19.38, 5), 25.9, [[('you just', None), ("can't put", tuple(PEACH))], [('a price on.', tuple(PEACH))]], y=300, size=72)
     else:
         c = bg_plum().copy()
         e0 = T_END
