@@ -9,6 +9,7 @@ OUT = f'{ROOT}/workspace_collage/assets'
 os.makedirs(OUT, exist_ok=True)
 args = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else ['V:8:-14:-10', 'S:-6:12:9']
 SPIN = '--spin' in args
+STYLE = os.environ.get('BEAD_STYLE', 'silver')
 args = [a for a in args if a != '--spin']
 
 
@@ -75,9 +76,17 @@ def material(col, rough, metal):
 
 
 def bead(letter, rot):
-    silver = material((0.80, 0.80, 0.82, 1), 0.2, 1.0)
-    black = material((0.003, 0.003, 0.004, 1), 0.85, 0.0)
-    black.node_tree.nodes['Principled BSDF'].inputs['Specular IOR Level'].default_value = 0.15
+    if STYLE == 'hulk':                            # Hulk Marketing: glossy black bead, lime inlaid letter
+        silver = material((0.006, 0.007, 0.008, 1), 0.12, 0.0)
+        silver.node_tree.nodes['Principled BSDF'].inputs['Coat Weight'].default_value = 1.0
+        black = material((0.33, 0.85, 0.14, 1), 0.35, 0.0)
+        bb = black.node_tree.nodes['Principled BSDF']
+        bb.inputs['Emission Color'].default_value = (0.33, 0.85, 0.14, 1)
+        bb.inputs['Emission Strength'].default_value = 0.6
+    else:
+        silver = material((0.80, 0.80, 0.82, 1), 0.2, 1.0)
+        black = material((0.003, 0.003, 0.004, 1), 0.85, 0.0)
+        black.node_tree.nodes['Principled BSDF'].inputs['Specular IOR Level'].default_value = 0.15
     bpy.ops.mesh.primitive_cube_add(size=2)
     cube = bpy.context.active_object
     bv = cube.modifiers.new('b', 'BEVEL')
@@ -118,7 +127,7 @@ for a in args:
     g = bead(L, rot)
     sc = bpy.context.scene
     if not SPIN:
-        sc.render.filepath = f'{OUT}/bead_{L}.png'
+        sc.render.filepath = f'{OUT}/bead_{L}.png' if STYLE == 'silver' else f'{OUT}/bead_{STYLE}_{L}.png'
         bpy.ops.render.render(write_still=True)
     else:                                           # a gentle wobble loop for the moving cover
         sc.cycles.samples = 48
