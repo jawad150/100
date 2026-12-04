@@ -138,11 +138,14 @@ mus *= env([(0, 0), (m0, 0), (m0 + 1.8, 0.30), (C.T_TURN - 1, 0.30), (C.T_TURN, 
             (C.T_END + 0.6, 0.42), (DUR - 1.0, 0.42), (DUR, 0)])[:, None]
 
 # ---- narrator
-x = load(f'{C.S}/tts/take.mp3', f'atempo={C.TEMPO}')
-x = hp(x, 70, 2)
-x = x / max(1e-6, np.abs(x).max()) * 0.9
+src = {k: hp(load(f'{C.S}/tts/{k}.mp3', f'atempo={C.TEMPO}'), 70, 2) for k in ('take', 'fix')}
+g = 0.9 / max(1e-6, np.abs(src['take']).max())
+rms = {k: np.sqrt(np.mean(y[np.abs(y) > 0.01] ** 2)) for k, y in src.items()}
+src['take'] = src['take'] * g
+src['fix'] = src['fix'] * g * rms['take'] / rms['fix']          # the new line sits at the take's level
 v = np.zeros(N)
-for (a, b), tgt in zip(C.PH_SRC, C.PH_TGT):
+for (a, b), tgt, fk in zip(C.PH_SRC, C.PH_TGT, C.PH_FILE):
+    x = src[fk]
     s0, s1 = int(a / C.TEMPO * SR), min(len(x), int(b / C.TEMPO * SR))
     piece = x[s0:s1].copy()
     f = int(0.02 * SR)

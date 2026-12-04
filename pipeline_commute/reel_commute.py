@@ -26,9 +26,11 @@ PILL = hx('#1A0718')
 # ------------------------------------------------------------------ voice placement
 # cut points sit in the real silences of the take (RMS analysis), sped up 5 % with the pitch kept
 TEMPO = 1.05
+# phrase 6 is a re-recorded line (tts/fix.mp3) so the allowance is clearly for the child in his care, not a wage
 PH_SRC = [(0.00, 3.40), (3.40, 9.48), (9.48, 15.40), (15.40, 18.32), (18.32, 25.32), (25.32, 28.45),
-          (28.45, 37.30), (37.30, 41.20), (41.20, 45.76)]
-GAP_AFTER = [0.05, 0.05, 0.12, 0.75, 0.65, 0.12, 0.30, 0.35]     # a beat for the phone, a beat before the turn
+          (0.00, 9.12), (37.30, 41.20), (41.20, 45.76)]
+PH_FILE = ['take'] * 6 + ['fix'] + ['take'] * 2
+GAP_AFTER = [0.05, 0.05, 0.12, 0.75, 0.65, 0.20, 0.45, 0.35]     # a beat for the phone, a beat before the turn
 PH_TGT = [0.75]
 for k in range(1, len(PH_SRC)):
     a_, b_ = PH_SRC[k - 1]
@@ -48,9 +50,12 @@ T_COACH, T_HOMEWORK = at(9.72, 2), at(14.12, 2)
 T_EVENING, T_CALL_END = at(15.72, 3), at(18.56, 3)
 T_TRAIN, T_TRAINED = at(18.60, 4), at(20.46, 4)
 T_TURN = at(25.58, 5)
-T_FULLTIME = at(28.74, 6)
-T_FRIDGE = at(30.80, 6)
-T_ALLOW, T_FOUR, T_88_END, T_EACH, T_CARES_END = at(31.56, 6), at(32.62, 6), at(34.86, 6), at(35.66, 6), at(37.60, 6)
+T_CARE = at(0.20, 6)                                  # "And for every child in his care,"
+T_FRIDGE = at(2.45, 6)                                # "there's a fostering allowance..."
+T_ALLOW, T_FOUR, T_88_END = at(3.30, 6), at(4.18, 6), at(6.34, 6)
+T_NEED = at(7.04, 6)                                  # "to help give them everything they need"
+T_EACH = T_NEED + 0.45                                # the yearly line
+T_CARES_END = at(9.10, 6) + 0.25
 T_SAME, T_REASON = at(37.70, 7), at(38.98, 7)
 T_START = at(41.42, 8)
 T_IT = at(44.10, 8)
@@ -211,7 +216,7 @@ CAPS = [
     (T_TRAIN, T_TRAINED - 0.08, [[('No qualifications', P_)], [('needed.', None)]]),
     (T_TRAINED, at(25.30, 4), [[('He trained alongside people', None)], [('just like him, with our team', None)], [('behind him', None), ('every step.', P_)]]),
     (T_TURN + 0.05, at(28.55, 5), [[('Now, his commute is', None)], [('the walk to the school gate.', P_)]]),
-    (T_FULLTIME, T_FRIDGE - 0.05, [[("And it's his", None), ('full-time work', P_), ('now.', None)]]),
+    (T_CARE, T_FRIDGE - 0.05, [[('And for', None), ('every child', P_), ('in his care,', None)]]),
     (T_SAME, T_REASON - 0.06, [[('Same early mornings.', None)]]),
     (T_REASON, at(41.10, 7), [[('A very different', None)], [('reason', None), ('to get up.', P_)]]),
     (T_START, T_END + 0.05, [[('Start your enquiry with', None)], [('Organic Fostering.', P_)]]),
@@ -233,7 +238,7 @@ def money(v):
 
 def price_note(t):
     """The fridge note: the allowance counts up as he says it, the yearly figure follows."""
-    nw, nh = 800, 560
+    nw, nh = 800, 640
     n = np.dstack([np.ones((nh, nw, 3), np.float32) * hx('#FFFDF8'), np.ones((nh, nw), np.float32)])
     # faint ruled lines
     for y in range(150, nh - 20, 52):
@@ -244,16 +249,18 @@ def price_note(t):
     v = 430.88 * cp
     big = text(money(v) if cp < 1 else '£430.88', 'n900', 150, tuple(PLUM), -0.01)
     paste(n, big, (nw - big.shape[1]) / 2, 104)
-    sub = text('a week, for each child', 'n800', 44, tuple(INK))
+    sub = text('a week for each child in his care', 'n800', 40, tuple(INK))
     sa = e_out(prog(t, T_88_END - 0.2, 0.4))
-    paste(n, sub, (nw - sub.shape[1]) / 2, 300, sa)
-    ya = e_out(prog(t, T_EACH + 0.1, 0.45))
-    n[384:388, 90:nw - 90, :3] = n[384:388, 90:nw - 90, :3] * (1 - 0.5 * ya) + hx('#E6D3E2') * 0.5 * ya
-    yr = text('£22,405.76 a year', 'n900', 58, tuple(MAG))
-    paste(n, yr, (nw - yr.shape[1]) / 2, 404, ya)
+    paste(n, sub, (nw - sub.shape[1]) / 2, 296, sa)
+    need = text('to help meet their everyday needs', 'n800', 36, tuple(MAG))
+    paste(n, need, (nw - need.shape[1]) / 2, 352, e_out(prog(t, T_NEED - 0.1, 0.4)))
+    ya = e_out(prog(t, T_EACH, 0.45))
+    n[444:448, 90:nw - 90, :3] = n[444:448, 90:nw - 90, :3] * (1 - 0.5 * ya) + hx('#E6D3E2') * 0.5 * ya
+    yr = text('£22,405.76 a year', 'n900', 58, tuple(PLUM))
+    paste(n, yr, (nw - yr.shape[1]) / 2, 466, ya)
     for i, ln in enumerate(['Based on continuous placements for 52 weeks', 'at the same allowance rate.']):
         sp = text(ln, 'n700', 22, tuple(hx('#7A6A78')))
-        paste(n, sp, (nw - sp.shape[1]) / 2, 482 + i * 28, ya)
+        paste(n, sp, (nw - sp.shape[1]) / 2, 554 + i * 28, ya)
     return n
 
 
@@ -281,7 +288,7 @@ def draw_note(c, t):
     put(c, sh, W / 2 + 10, y + 26, a, r=r)
     put(c, n, W / 2, y, a, r=r)
     pp = prog(t, T_ALLOW - 0.02, 0.25)
-    put(c, pin(), W / 2 + 6, y - 270, a * e_out(pp * 2), s=1.6 - 0.6 * e_back(pp))
+    put(c, pin(), W / 2 + 6, y - 310, a * e_out(pp * 2), s=1.6 - 0.6 * e_back(pp))
 
 
 def light_leak(c, t):
