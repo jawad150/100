@@ -317,9 +317,8 @@ def end_card(t):
     put(c, text('It carries no obligation', 'n700', 40, tuple(BLUSH)), W / 2, 1180, e_out(prog(t, T_IT - 0.05, 0.45)))
     put(c, text('0161 241 1332  ·  organicfostering.co.uk', 'n700', 34, tuple(BLUSH)), W / 2, 1262, e_out(prog(t, e0 + 0.8, 0.5)))
     fa = e_out(prog(t, e0 + 1.0, 0.6))
-    for i, ln in enumerate(['An illustrative story. Images are AI generated.',
-                            '£22,405.76 a year assumes continuous placements for 52 weeks at the same allowance rate.']):
-        put(c, text(ln, 'n700', 23, tuple(hx('#E3CFE0'))), W / 2, 1650 + i * 36, fa)
+    put(c, text('£22,405.76 a year assumes continuous placements for 52 weeks at the same allowance rate.', 'n700', 23,
+                tuple(hx('#E3CFE0'))), W / 2, 1668, fa)
     return c
 
 
@@ -350,8 +349,6 @@ def frame(t):
         c = rain(c, t, 1.0)
     c = light_leak(c, t)
     c = c * vignette()
-    if t < T_END + 0.45:
-        put(c, story_tag(), 60 + story_tag().shape[1] / 2, 190, 0.9 * (1 - prog(t, T_END, 0.3)))
     for k, (t0, t1, ln) in enumerate(CAPS):
         cap(c, t, t0, t1, ln, size=CAP_SIZE.get(k, 54))
     draw_note(c, t)
