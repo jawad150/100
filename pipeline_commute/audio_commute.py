@@ -63,7 +63,7 @@ idx = rng.integers(0, N, int(DUR * 380))
 imp[idx] = rng.uniform(0.2, 1.0, len(idx))
 drop = hp(signal.fftconvolve(imp, np.exp(-np.arange(int(0.004 * SR)) / (0.0008 * SR)))[:N], 1800)
 patter = drop * 0.35 + hp(noise(N), 3000) * 0.05
-busw = np.maximum(window(SC[1], SC[2], 0.25), window(SC[3], SC[4], 0.3))
+busw = window(SC[1], SC[2], 0.25)                 # the bus stop: rain and a passing engine
 amb += np.stack([eng * 0.22 + patter * 0.7, eng * 0.22 + np.roll(patter, 211) * 0.7], 1) * busw[:, None]
 
 # warehouse: strip-light hum, a distant reverse beep, roomy
@@ -73,6 +73,17 @@ amb += np.stack([hum + hall, hum + np.roll(hall, 300)], 1) * window(SC[2], SC[3]
 for k in range(3):
     b = np.sin(2 * np.pi * 1180 * AO.tt(0.18)) * np.sin(np.pi * np.arange(int(0.18 * SR)) / (0.18 * SR)) ** 0.3
     add(C.T_SHIFT + 0.35 + k * 0.42, b, 0.025, 0.5)
+
+# break room: vending machine hum and rain on the window
+vend = sum(np.sin(2 * np.pi * f * tt) * g for f, g in ((60, 0.03), (120, 0.02), (180, 0.008)))
+brk = window(SC[3], SC[4], 0.3)
+amb += np.stack([vend + patter * 0.35, vend + np.roll(patter, 400) * 0.35], 1) * brk[:, None]
+
+# frosty windscreen: a few scraper strokes in the cold
+for k in range(4):
+    st_ = AO.tt(0.34)
+    scr = bp(noise(len(st_)), 1500, 7000) * np.sin(np.pi * st_ / 0.34) ** 1.5 * (0.6 + 0.4 * np.sin(2 * np.pi * 90 * st_))
+    add(0.85 + k * 0.62, scr, 0.05, 0.3)
 
 # Saturday pitch: a whistle, a kick, a few distant shouts (band-limited chatter)
 chat = bp(noise(N), 400, 2400) * (0.5 + 0.5 * np.abs(np.sin(2 * np.pi * 1.3 * tt) * np.sin(2 * np.pi * 0.37 * tt)))

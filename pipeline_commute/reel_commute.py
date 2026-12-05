@@ -147,10 +147,10 @@ def grade(c, warm):
 
 # name, start time, (z0, z1), (c0), (c1), warmth, handheld
 SCENES = [
-    ('c1_alarm', 0.0, (1.30, 1.40), (820, 1340), (880, 1320), -0.5, 3),
-    ('c2_bus', T_BUS, (1.08, 1.15), (720, 1300), (760, 1260), -0.6, 4),
+    ('n1_frost', 0.0, (1.10, 1.20), (860, 1250), (940, 1150), -0.4, 3),
+    ('n2_busstop', T_BUS, (1.06, 1.14), (720, 1300), (780, 1240), -0.5, 4),
     ('c3_depot', T_SHIFT, (1.04, 1.22), (720, 1300), (720, 1240), -0.6, 0),
-    ('c2_bus', T_FEEL, (1.55, 1.68), (860, 1420), (880, 1370), -0.7, 3),
+    ('n4_break', T_FEEL, (1.10, 1.22), (840, 1400), (880, 1360), -0.6, 3),
     ('c3b_coach', T_COACH, (1.06, 1.16), (760, 1320), (820, 1260), 0.25, 4),
     ('c4_hero', T_EVENING, (1.28, 1.12), (800, 1330), (740, 1300), 0.0, 3),
     ('c5_train', T_TRAIN, (1.08, 1.18), (520, 1420), (560, 1330), 0.15, 3),
@@ -345,8 +345,8 @@ def frame(t):
         c = scene_img(i - 1, t) * (1 - m) + c * m
     if t < 0.6:                                         # open from black, like eyes opening
         c = c * e_out(prog(t, 0.0, 0.6))
-    if SCENES[i][0] == 'c2_bus':
-        c = rain(c, t, 1.0)
+    if SCENES[i][0] == 'n2_busstop':
+        c = rain(c, t, 0.8)
     c = light_leak(c, t)
     c = c * vignette()
     for k, (t0, t1, ln) in enumerate(CAPS):
