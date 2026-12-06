@@ -30,14 +30,19 @@ MARKS = ['Day one', 'First week at school', 'Swimming badge', 'Laughed at my ter
 STRIP_Y = 1040                    # plum strip starts here
 
 
-def photo(fx0, fx1):
-    """Load the 3:4 photo, crop to 4:5 and scale to 1080 wide. Returns image and the frame face x-range in post pixels."""
+def photo(fx0, fx1, src_top=605):
+    """Fill the post with the photo's lower part (scaled to 1080 wide) so the pencil on the skirting board sits just
+    above the plum strip. Returns image and the frame face x-range in post pixels."""
     im = Image.open(f'{WS}/img/door.png').convert('RGB')
     iw, ih = im.size
-    ch = int(iw * 5 / 4)
-    y0 = max(0, (ih - ch) // 2)
-    im = im.crop((0, y0, iw, y0 + ch)).resize((W, H), Image.LANCZOS)
-    return np.asarray(im, np.float32) / 255, fx0, fx1
+    im = im.crop((0, src_top, iw, ih))
+    sc = W / iw
+    im = im.resize((W, int(round((ih - src_top) * sc))), Image.LANCZOS)
+    a = np.asarray(im, np.float32) / 255
+    c = np.zeros((H, W, 3), np.float32)
+    n = min(H, a.shape[0])
+    c[:n] = a[:n]
+    return c, fx0, fx1
 
 
 def hand(s, size, col, bold=True, slant=-1.5):
@@ -98,7 +103,7 @@ def build(fx0, fx1):
     c = c * (1 - 0.82 * g) + IVORY * 0.82 * g
     # ---------------- pencil marks on the frame face
     face_w = fx1 - fx0
-    top, bot = 300, STRIP_Y - 60
+    top, bot = 290, 815
     ys = np.linspace(bot, top + 40, len(MARKS))
     rng = np.random.default_rng(5)
     for i, (y, s) in enumerate(zip(ys, MARKS)):
@@ -119,34 +124,42 @@ def build(fx0, fx1):
     strip = strip * (1 - 0.18 * yy / sh)
     c[STRIP_Y:] = strip
     cv2.line(c, (0, STRIP_Y), (W, STRIP_Y), tuple(float(v) for v in MAG), 6, cv2.LINE_AA)
-    lg = R.logo_white(230)
-    paste(c, lg, 64, STRIP_Y + 44)
-    t = text('However long they stay, every mark matters.', 'n800', 36, tuple(WHITE))
-    paste(c, t, 64, STRIP_Y + 44 + lg.shape[0] + 26)
+    L = 64
+    lg = R.logo_white(200)
+    paste(c, lg, L, STRIP_Y + 22)
+    y = STRIP_Y + 22 + lg.shape[0] + 10
+    for ln in ('However long they stay,', 'every mark matters.'):
+        t = text(ln, 'n800', 32, tuple(WHITE))
+        paste(c, t, L, y)
+        y += t.shape[0] - 2
     # button + no obligation
-    bt = text('Start your enquiry', 'n900', 32, tuple(PLUM))
-    b = rrect(bt.shape[1] + 64, 70, 35, PEACH)
-    paste(b, bt, 32, 35 - bt.shape[0] / 2)
-    by = STRIP_Y + 44 + lg.shape[0] + 26 + t.shape[0] + 20
-    paste(c, b, 64, by)
-    paste(c, text('It carries no obligation', 'n700', 26, tuple(BLUSH)), 64 + b.shape[1] + 24, by + 35 - 19)
-    paste(c, text('organicfostering.co.uk  ·  0161 241 1332', 'n700', 26, tuple(BLUSH)), 64, by + 70 + 18)
-    # allowance: small, in the top right of the strip
-    al = ['Fostering allowance', '£430.88 a week', 'for each child in your care,', 'to help meet their',
-          'everyday needs', '(£22,405.76 a year*)']
-    y = STRIP_Y + 46
-    for k, s in enumerate(al):
-        wgt, sz, col = ('n900', 22, PEACH) if k == 0 else (('n900', 30, WHITE) if k == 1 else ('n700', 20, BLUSH))
-        tt = text(s, wgt, sz, tuple(col), 0.04 if k == 0 else 0.0)
-        paste(c, tt, W - 64 - tt.shape[1], y)
-        y += tt.shape[0] + (4 if k else 2)
-    fp = text('*Based on continuous placements for 52 weeks at the same allowance rate.', 'n700', 17, tuple(BLUSH * 0.85 + PLUM * 0.15))
-    paste(c, fp, W - 64 - fp.shape[1], H - 40)
+    bt = text('Start your enquiry', 'n900', 28, tuple(PLUM))
+    b = rrect(bt.shape[1] + 56, 62, 31, PEACH)
+    paste(b, bt, 28, 31 - bt.shape[0] / 2)
+    by = y + 10
+    paste(c, b, L, by)
+    no = text('It carries no obligation', 'n700', 22, tuple(BLUSH))
+    paste(c, no, L + b.shape[1] + 18, by + 31 - no.shape[0] / 2)
+    # right column: the allowance, kept small, then contact
+    R0 = W - 64
+    al = [('FOSTERING ALLOWANCE', 'n900', 18, PEACH, 0.08), ('£430.88 a week', 'n900', 30, WHITE, 0.0),
+          ('for each child in your care,', 'n700', 19, BLUSH, 0.0), ('to help meet their everyday needs', 'n700', 19, BLUSH, 0.0),
+          ('(£22,405.76 a year*)', 'n700', 19, BLUSH, 0.0)]
+    y = STRIP_Y + 24
+    for s_, wgt, sz, col, tr in al:
+        tt = text(s_, wgt, sz, tuple(col), tr)
+        paste(c, tt, R0 - tt.shape[1], y)
+        y += tt.shape[0] + 1
+    for k, s_ in enumerate(('organicfostering.co.uk', '0161 241 1332')):
+        tt = text(s_, 'n800', 22, tuple(WHITE))
+        paste(c, tt, R0 - tt.shape[1], by + 2 + k * 30)
+    fp = text('*Based on continuous placements for 52 weeks at the same allowance rate.', 'n700', 16, tuple(BLUSH * 0.8 + PLUM * 0.2))
+    paste(c, fp, W / 2 - fp.shape[1] / 2, H - 30)
     return np.clip(c, 0, 1)
 
 
 if __name__ == '__main__':
-    fx0, fx1 = (int(sys.argv[1]), int(sys.argv[2])) if len(sys.argv) > 2 else (440, 640)
+    fx0, fx1 = (int(sys.argv[1]), int(sys.argv[2])) if len(sys.argv) > 2 else (472, 594)
     out = build(fx0, fx1)
     Image.fromarray((out * 255 + 0.5).astype(np.uint8)).save(f'{OUT}/measured_in_pencil.jpg', quality=95)
     Image.fromarray((out * 255 + 0.5).astype(np.uint8)).save(f'{OUT}/measured_in_pencil.png')
