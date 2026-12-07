@@ -30,7 +30,7 @@ MARKS = ['Day 1: a shy hello', 'Week 2: slept all night', 'Month 1: first school
          'Month 5: made a best friend', 'Month 8: helped cook dinner', '1 year: still growing']
 
 # layout (set from the photo)
-CFG = dict(src_y0=None, frame_x=150, chart_top=470, chart_bot=1095, foot_y=1228)
+CFG = dict(src_y0=192, frame_x=86, chart_top=440, chart_bot=1010, foot_y=1262, allow_bot=1126)
 
 
 def photo(y0=None):
@@ -45,6 +45,7 @@ def photo(y0=None):
     g = a.mean(2, keepdims=True)
     a = a * 0.88 + g * 0.12
     a = a * 0.93 + IVORY * 0.03
+    a = a * np.array([1.025, 1.0, 0.97], np.float32)
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
     v = 1 - 0.16 * np.clip(((xx - 600) / 820) ** 2 + ((yy - 640) / 900) ** 2, 0, 1)
     return np.clip(a * v[..., None], 0, 1)
@@ -74,7 +75,7 @@ def hand_mask(m, s, x, y, size, rot, seed):
     m[Y0:Y1, X0:X1] = np.maximum(m[Y0:Y1, X0:X1], a[Y0 - y0:Y1 - y0, X0 - x0:X1 - x0])
 
 
-def pencil_blend(c, m, strength=0.82, seed=1):
+def pencil_blend(c, m, strength=0.9, seed=1):
     """Graphite on matte paint: multiply, broken up by the plaster texture, softened, lit by the wall."""
     gray = c.mean(2)
     hp = gray - cv2.GaussianBlur(gray, (0, 0), 2.2)
@@ -106,7 +107,7 @@ def build():
     m = np.zeros((H, W), np.float32)
     # underline under "pencil." drawn in the same graphite
     pw = text('measured in ', 'n900', 92, (1, 1, 1)).shape[1]
-    stroke_line(m, x0 + pw - 4, x0 + big.shape[1] - 30, y_head_end - 4, 99, 4)
+    stroke_line(m, x0 + pw + 16, x0 + big.shape[1] - 18, y_head_end - 10, 99, 4)
     ys = np.linspace(CFG['chart_bot'], CFG['chart_top'], len(MARKS))
     rng = np.random.default_rng(7)
     for i, (yy, s) in enumerate(zip(ys, MARKS)):
@@ -120,7 +121,7 @@ def build():
     lines = [('Fostering allowance: £430.88 a week for each child in your care,', 'n700', 19, PLUM),
              ('to help meet their everyday needs (£22,405.76 a year*)', 'n700', 19, PLUM),
              ('*Based on continuous placements for 52 weeks at the same allowance rate.', 'n700', 14, PLUM * 0.7 + IVORY * 0.3)]
-    y = fy - 22 - sum(text(s, w, z, tuple(col)).shape[0] for s, w, z, col in lines)
+    y = CFG['allow_bot'] - sum(text(s, w, z, tuple(col)).shape[0] for s, w, z, col in lines)
     for s, w, z, col in lines:
         t = text(s, w, z, tuple(col))
         paste(c, t, W - 56 - t.shape[1], y)
@@ -131,15 +132,19 @@ def build():
     band *= (1 - 0.15 * np.arange(fh, dtype=np.float32) / fh)[:, None, None]
     c[fy:] = band
     cv2.line(c, (0, fy), (W, fy), tuple(float(v) for v in MAG), 5, cv2.LINE_AA)
-    lg = R.logo_white(178)
+    lg = R.logo_white(150)
     paste(c, lg, 56, fy + (fh - lg.shape[0]) / 2 + 2)
-    bt = text('Start your enquiry', 'n900', 27, tuple(PLUM))
-    b = rrect(bt.shape[1] + 56, 56, 28, PEACH)
-    paste(b, bt, 28, 28 - bt.shape[0] / 2)
-    by = fy + 20
+    bt = text('Start your enquiry', 'n900', 24, tuple(PLUM))
+    b = rrect(bt.shape[1] + 48, 48, 24, PEACH)
+    paste(b, bt, 24, 24 - bt.shape[0] / 2)
+    by = fy + 12
     paste(c, b, W - 56 - b.shape[1], by)
-    info = text('It carries no obligation  ·  organicfostering.co.uk  ·  0161 241 1332', 'n700', 18, tuple(BLUSH))
-    paste(c, info, W - 56 - info.shape[1], by + 56 + 10)
+    no = text('It carries no obligation', 'n700', 15, tuple(BLUSH))
+    paste(c, no, W - 56 - b.shape[1] / 2 - no.shape[1] / 2, by + 48 + 4)
+    mx = 56 + lg.shape[1] + 48
+    for k, s_ in enumerate(('organicfostering.co.uk', '0161 241 1332')):
+        t = text(s_, 'n800', 19, tuple(WHITE))
+        paste(c, t, mx, fy + 14 + k * 30)
     return np.clip(c, 0, 1)
 
 
