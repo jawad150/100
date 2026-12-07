@@ -29,7 +29,7 @@ MARKS = [('DAY 1', 'A shy hello'), ('WEEK 2', 'Slept all night'), ('MONTH 1', 'F
          ('MONTH 3', 'Swimming badge'), ('MONTH 5', 'Made a best friend'), ('MONTH 8', 'Helped cook dinner'),
          ('1 YEAR', 'Still growing')]
 BADGE = [MAG, ORANGE, GREEN, MAG, ORANGE, GREEN, MAG]
-CFG = dict(src_y0=96, ruler_x=330, chart_top=470, chart_bot=1060, tag_x=380)
+CFG = dict(src_y0=0, ruler_x=403, chart_top=513, chart_bot=1023, tag_x=398, allow_y=1092)
 
 
 def photo(y0):
@@ -65,8 +65,8 @@ def extruded(s, w, size, face, side, depth=10, track=0.0, hl=True):
 def tag(badge_t, body_t, badge_col, w_min=0):
     """A glossy 3D pill: time badge + label, bevelled, with a specular band and a pointer toward the ruler."""
     bt = text(badge_t, 'n900', 22, tuple(WHITE), 0.08)
-    tt = text(body_t, 'n800', 34, tuple(PLUM))
-    hgt = 76
+    tt = text(body_t, 'n800', 32, tuple(PLUM))
+    hgt = 70
     bw = bt.shape[1] + 34
     wdt = max(w_min, bw + tt.shape[1] + 62)
     depth = 7
@@ -124,19 +124,19 @@ def button():
 def build():
     c = photo(CFG['src_y0']).copy()
     # ---------------- logo + 3D headline
-    lg = R.logo_white(190)
-    paste(c, lg, 64, 52)
-    y = 52 + lg.shape[0] + 34
-    l1 = text('Some of the best moments in fostering', 'n800', 44, tuple(WHITE))
+    lg = R.logo_white(180)
+    paste(c, lg, 64, 44)
+    y = 44 + lg.shape[0] + 22
+    l1 = text('Some of the best moments in fostering', 'n800', 42, tuple(WHITE))
     paste(c, blur_shadow(l1, 10, 0.5), 64 - 20, y - 16)
     paste(c, l1, 64, y)
-    y += l1.shape[0] + 2
-    l2 = extruded('are measured', 'n900', 96, PEACH, MAG * 0.75, 10)
-    l3 = extruded('in pencil.', 'n900', 96, PEACH, MAG * 0.75, 10)
+    y += l1.shape[0] - 8
+    l2 = extruded('are measured', 'n900', 90, PEACH, MAG * 0.75, 10)
+    l3 = extruded('in pencil.', 'n900', 90, PEACH, MAG * 0.75, 10)
     for l in (l2, l3):
         paste(c, blur_shadow(l, 16, 0.55), 64 - 32, y - 20)
         paste(c, l, 60, y)
-        y += l.shape[0] - 22
+        y += l.shape[0] - 34
     # ---------------- 3D tags up the ruler (bottom = Day 1)
     ys = np.linspace(CFG['chart_bot'], CFG['chart_top'], len(MARKS))
     for i, ((bt, body), yy) in enumerate(zip(MARKS, ys)):
@@ -151,14 +151,15 @@ def build():
     paste(c, b, W - 64 - b.shape[1], by)
     info = text('It carries no obligation  ·  organicfostering.co.uk  ·  0161 241 1332', 'n800', 17, tuple(PLUM))
     paste(c, info, W - 64 - info.shape[1], H - 34)
-    al = [('Fostering allowance: £430.88 a week', 'n900', 19, PLUM), ('for each child in your care, to help meet', 'n700', 16, PLUM),
-          ('their everyday needs (£22,405.76 a year*)', 'n700', 16, PLUM),
+    al = [('Fostering allowance: £430.88 a week', 'n900', 20, PLUM),
+          ('for each child in your care, to help meet', 'n700', 17, PLUM),
+          ('their everyday needs (£22,405.76 a year*)', 'n700', 17, PLUM),
           ('*Based on continuous placements for 52 weeks', 'n700', 13, PLUM * 0.8 + PEACH * 0.2),
           ('at the same allowance rate.', 'n700', 13, PLUM * 0.8 + PEACH * 0.2)]
-    yy = by - 6
+    yy = CFG['allow_y']
     for s_, wg, sz, col in al:
         t = text(s_, wg, sz, tuple(col))
-        paste(c, t, 64, yy)
+        paste(c, t, W - 64 - t.shape[1], yy)
         yy += t.shape[0] - 2
     return np.clip(c, 0, 1)
 
