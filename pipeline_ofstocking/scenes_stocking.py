@@ -95,7 +95,7 @@ def stocking_icon(s):
     return np.asarray(im, np.float32) / 255
 
 
-def phone_ui():
+def phone_ui(added=False):
     w, h = 560, 1200
     ui = np.ones((h, w, 4), np.float32)
     ui[..., :3] = hx('#FBF8F6')
@@ -114,8 +114,8 @@ def phone_ui():
     paste(ui, t2, 40, 745)
     t3 = trim(text('Quantity: 1', 'n700', 26, tuple(INKC)))
     paste(ui, t3, 40, 800)
-    bt = rrect(w - 80, 108, 54, hx('#1E1A1D'))
-    bl = trim(text('Add to basket', 'n900', 36, tuple(WHITE)))
+    bt = rrect(w - 80, 108, 54, GREEN if added else hx('#1E1A1D'))
+    bl = trim(text('Added to basket' if added else 'Add to basket', 'n900', 36, tuple(WHITE)))
     paste(bt, bl, (bt.shape[1] - bl.shape[1]) / 2, 54 - bl.shape[0] / 2)
     paste(ui, bt, 40, 880)
     ring = np.zeros((140, w - 40, 4), np.float32)
@@ -123,11 +123,12 @@ def phone_ui():
     cv2.rectangle(m, (6, 6), (ring.shape[1] - 7, ring.shape[0] - 7), 1, 5, lineType=cv2.LINE_AA)
     ring[..., :3] = ORANGE
     ring[..., 3] = cv2.GaussianBlur(m, (0, 0), 1.2)
-    paste(ui, ring, 20, 864, 0.85)
+    if not added:
+        paste(ui, ring, 20, 864, 0.85)
     return ui
 
 
-def scene_dec1():
+def plate_dec1(added=False):
     a = load('s1_sofa.png')
     g = cv2.cvtColor((a * 255).astype(np.uint8), cv2.COLOR_RGB2GRAY)
     poly = np.zeros(g.shape, np.uint8)
@@ -136,13 +137,17 @@ def scene_dec1():
     matte = ((g > 200) & (poly > 0)).astype(np.float32)          # thumbs and fingers stay on top
     matte = cv2.GaussianBlur(cv2.morphologyEx(matte, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8)), (0, 0), 1.2)
     screen = np.median(a[matte > 0.9], axis=0)
-    warp_onto(a, phone_ui(), PHONE, light=np.clip(screen / screen.max(), 0.85, 1) * 0.97, matte=matte)
+    warp_onto(a, phone_ui(added), PHONE, light=np.clip(screen / screen.max(), 0.85, 1) * 0.97, matte=matte)
     # a little screen glow on her hands and the cardigan
     glow = np.zeros(g.shape, np.float32)
     cv2.fillPoly(glow, [PHONE.astype(np.int32)], 1)
     glow = cv2.GaussianBlur(glow, (0, 0), 60) * (1 - matte)
     a = a + glow[..., None] * 0.08 * np.array([0.9, 0.95, 1.0], np.float32)
-    c = fit(np.clip(a, 0, 1))
+    return np.clip(a, 0, 1)
+
+
+def scene_dec1():
+    c = fit(plate_dec1())
     grad(c, 0.55, 0.0)
     top_pill(c, '1 DECEMBER')
     return c
@@ -181,7 +186,7 @@ def card_art():
     return c
 
 
-def scene_card():
+def plate_card():
     a = load('s6_mantel.png')
     g = cv2.cvtColor((a * 255).astype(np.uint8), cv2.COLOR_RGB2GRAY).astype(np.float32) / 255
     paper = np.median(g[int(CARD[:, 1].min()) + 40:int(CARD[:, 1].max()) - 40,
@@ -194,7 +199,11 @@ def scene_card():
     al = out[..., 3:4] * 0.95
     ink = out[..., :3] * light * (a / np.maximum(g[..., None], 1e-3)) ** 0 * paper
     a = a * (1 - al) + ink * al
-    c = fit(np.clip(a, 0, 1))
+    return np.clip(a, 0, 1)
+
+
+def scene_card():
+    c = fit(plate_card())
     grad(c, 0.4, 0.0)
     return c
 
