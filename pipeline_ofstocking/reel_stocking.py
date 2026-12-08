@@ -1,7 +1,7 @@
 """Organic Fostering reel "The Extra Stocking" - 1080x1920, 30 fps, 34 s.
 Seven stills (scenes_stocking.py plates) brought to life: slow camera moves, a live tap on the phone, firelight and
-fairy-light twinkle, animated captions, crossfades and an animated plum end card. Music: music_stocking.py
-(music-box Silent Night, public domain, synthesised). python reel_stocking.py [still t out.jpg]"""
+fairy-light twinkle, animated captions, crossfades and an animated plum end card. Audio: mix_stocking.py
+(voiceover over the music-box Silent Night bed from music_stocking.py). python reel_stocking.py [still t out.jpg]"""
 import os, sys, subprocess, importlib.util
 import numpy as np
 import cv2
@@ -17,7 +17,7 @@ text, paste, rrect, hx, trim = SC.text, SC.paste, SC.rrect, SC.hx, SC.trim
 PLUM, MAG, ORANGE, GREEN, PEACH, BLUSH, WHITE = SC.PLUM, SC.MAG, SC.ORANGE, SC.GREEN, SC.PEACH, SC.BLUSH, SC.WHITE
 W, H, FPS, DUR = 1080, 1920, 30, 34.0
 OUTDIR = f'{ROOT}/reel/organic_fostering/extra_stocking'
-AUDIO = f'{ROOT}/workspace_stocking/audio/music.wav'
+AUDIO = f'{ROOT}/workspace_stocking/audio/mix.wav'
 XF = 0.5                                     # crossfade length
 
 
@@ -197,7 +197,7 @@ def s4(t, lt, d):
 def s5(t, lt, d):
     c = P5.view(t, mv(1.10, 1.0, lt / d), 768, mv(1300, 1360, lt / d))
     grad(c, 0.3, 0.65)
-    show_quote(c, Q5, lt, 0.9, 1560)
+    show_quote(c, Q5, lt, 0.55, 1560)
     return c
 
 
@@ -244,17 +244,17 @@ def s7(t, lt, d):
         k = ease_out((lt - 0.5 - i * 0.35) / 0.7)
         put_a(c, s, (W - s.shape[1]) / 2, y + 30 * (1 - k), k, (14, 0.4, 5))
         y += s.shape[0] + 20
-    k = ease_out((lt - 2.2) / 0.6)
+    k = ease_out((lt - 3.6) / 0.6)
     put_a(c, ASK, (W - ASK.shape[1]) / 2, y + 40 + 20 * (1 - k), k, (10, 0.35, 4))
     py = y + 160
-    kb = ease_back((lt - 2.8) / 0.5)
-    if lt > 2.8:
+    kb = ease_back((lt - 4.0) / 0.5)
+    if lt > 4.0:
         sp = scaled(PILL, max(0.05, kb))
-        put_a(c, sp, (W - sp.shape[1]) / 2, py + (96 - sp.shape[0]) / 2, min(1, (lt - 2.8) / 0.2), (14, 0.4, 6))
-    k = ease_out((lt - 3.2) / 0.5)
+        put_a(c, sp, (W - sp.shape[1]) / 2, py + (96 - sp.shape[0]) / 2, min(1, (lt - 4.0) / 0.2), (14, 0.4, 6))
+    k = ease_out((lt - 4.3) / 0.5)
     put_a(c, NOOB, (W - NOOB.shape[1]) / 2, py + 96 + 22, k, None)
-    put_a(c, CONTACT, (W - CONTACT.shape[1]) / 2, py + 96 + 110, ease_out((lt - 3.4) / 0.5), None)
-    k = ease_out((lt - 3.7) / 0.6)
+    put_a(c, CONTACT, (W - CONTACT.shape[1]) / 2, py + 96 + 110, ease_out((lt - 4.5) / 0.5), None)
+    k = ease_out((lt - 4.8) / 0.6)
     for s, yv in zip(FINE, (H - 260, H - 222, H - 196)):
         put_a(c, s, (W - s.shape[1]) / 2, yv, k, None)
     return c
