@@ -37,10 +37,22 @@ It plays on everyone posting 2027 predictions. Three tarot cards get turned over
 
 It ends on "Don't like your reading? Change it." with the Get my free audit button and hulkmarketing.co.uk/audit/
 
-30 seconds, with its own music and sound effects (no copyright issues). Best posted between Christmas and New Year.
+30 seconds, narrated by a calm, mysterious British fortune-teller voice, with its own music and sound effects
+(no copyright issues). Best posted between Christmas and New Year.
 The caption ends with a question (Ghost, Boost or Hulk?) to get comments.
 
 Let me know if you'd like any wording changed.
+
+------------------------------------------------------------
+VOICEOVER (ElevenLabs, voice "Professor Noir", one take)
+------------------------------------------------------------
+0:00  Let's read the cards... for your business in 2027.
+0:05  The Ghost. You stopped posting in March.
+0:10  The Boost Button... reversed.
+0:12  Money was spent. Nobody saw it.
+0:16  One card left. And it changes everything.
+0:20  The Hulk. A year of the right customers... finding you.
+0:25  Don't like your reading? Change it. Get your free audit.
 
 ------------------------------------------------------------
 ON-SCREEN SCRIPT + TIMINGS
@@ -59,6 +71,6 @@ ON-SCREEN SCRIPT + TIMINGS
       "Don't like your reading? Change it."
       [Get my free audit ↗]  hulkmarketing.co.uk/audit/  + logo
 
-Sound: synthesised from scratch. A mysterious minor-key pad and celesta, card deal and flip sounds,
+Sound: narrator over a bed synthesised from scratch (music ducks under the voice). A mysterious minor-key pad and celesta, card deal and flip sounds,
 coin clinks on the Boost card, a rising swell into the crystal ball, then a bright major-key reveal
 with a soft beat for the Hulk card.

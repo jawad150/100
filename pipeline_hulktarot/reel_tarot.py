@@ -1,5 +1,5 @@
 """Hulk Marketing reel "Your business tarot for 2027" - 1080x1920, 30 fps, 30 s, drawn in code (0 credits).
-Uses the scene builders in scenes_tarot.py. Audio: workspace_tarot/audio/music.wav (music_tarot.py).
+Uses the scene builders in scenes_tarot.py. Audio: workspace_tarot/audio/mix.wav (music_tarot.py + mix_tarot.py voiceover).
 python reel_tarot.py            -> reel/hulk_marketing/business_tarot/hulk_marketing_business_tarot.mp4
 python reel_tarot.py still t..  -> scratch stills at the given times"""
 import os, sys, math, functools, subprocess, importlib.util
@@ -17,7 +17,7 @@ NF = int(DUR * FPS)
 LIME, GOLD, GREEN, WHITE, OFF, INK = ST.LIME, ST.GOLD, ST.GREEN, ST.WHITE, ST.OFF, ST.INK
 paste, rotate, shadow, put_add, glow_of, text = ST.paste, ST.rotate, ST.shadow, ST.put_add, ST.glow_of, ST.text
 OUTDIR = f'{ROOT}/reel/hulk_marketing/business_tarot'
-AUDIO = f'{WS}/audio/music.wav'
+AUDIO = f'{WS}/audio/mix.wav'
 
 
 # ------------------------------------------------------------------ easing
@@ -428,18 +428,18 @@ def frame(t):
     block(c, t, 'A READING FOR YOUR BUSINESS', GOLD,
           [[('Your', False), ('business', False)], [('tarot', False), ('for', False), ('2027', True)]], 112, 250, [0.45, 0.7, 0.95], 3.9)
     block(c, t, 'I  ·  THE GHOST  ·  UPRIGHT', GOLD,
-          [[('You', False), ('stopped', False), ('posting', False)], [('in', False), ('March.', True)]], 88, 200, [5.15, 5.35, 5.6], 9.3)
+          [[('You', False), ('stopped', False), ('posting', False)], [('in', False), ('March.', True)]], 88, 200, [5.15, 6.45, 7.55], 9.3)
     block(c, t, 'II  ·  THE BOOST BUTTON  ·  REVERSED', GOLD,
-          [[('Money', False), ('was', False), ('spent.', False)], [('Nobody', True), ('saw', True), ('it.', True)]], 88, 200, [11.0, 11.2, 11.65], 14.75)
+          [[('Money', False), ('was', False), ('spent.', False)], [('Nobody', True), ('saw', True), ('it.', True)]], 88, 200, [10.9, 12.35, 13.85], 14.75)
     block(c, t, 'THE FINAL CARD', LIME,
           [[('One', False), ('card', False), ('left.', False)], [('It', False), ('changes', False)], [('everything.', True)]], 96, 230,
-          [16.3, 16.5, 17.0, 17.3], 19.1)
+          [15.95, 16.15, 17.55, 18.5], 19.2)
     block(c, t, 'III  ·  THE HULK  ·  UPRIGHT', LIME,
           [[('A', False), ('year', False), ('of', False), ('the', False)], [('right', True), ('customers', True)], [('finding', False), ('you.', False)]], 78, 200,
-          [20.65, 20.85, 21.15, 21.45], 24.3)
+          [20.65, 21.35, 22.3, 23.8], 24.45)
     y = block(c, t, None, None,
               [[('Don’t', False), ('like', False), ('your', False), ('reading?', False)], [('Change', False), ('it.', True)]], 74, 980,
-              [25.45, 25.75], None)
+              [25.45, 26.8], None)
     end_cta(c, t, y)
 
     # ---------------- flash + grain
@@ -466,21 +466,21 @@ def pill_spr():
 
 
 def end_cta(c, t, y):
-    k = prog(t, 26.1, 0.5)
+    k = prog(t, 27.6, 0.5)
     if k > 0:
         sp = pill_spr()
         s = 0.6 + 0.4 * e_back(k, 2.2)
-        pulse = 1 + 0.025 * math.sin((t - 26.6) * 4.0) * e_io(prog(t, 26.6, 0.4))
+        pulse = 1 + 0.025 * math.sin((t - 28.1) * 4.0) * e_io(prog(t, 28.1, 0.4))
         s *= pulse
         h, w = sp.shape[:2]
         ss = cv2.resize(sp, (int(w * s), int(h * s)), interpolation=cv2.INTER_LINEAR)
         paste(c, ss, W / 2 - ss.shape[1] / 2, y + 120 - ss.shape[0] / 2, e_out(k))
     u = text('hulkmarketing.co.uk/audit/', 'psb', 40, tuple(OFF), 0.01)
-    k = e_out(prog(t, 26.45, 0.4))
+    k = e_out(prog(t, 27.95, 0.4))
     if k > 0:
         paste(c, u, W / 2 - u.shape[1] / 2, y + 230 + (1 - k) * 20, k)
     lg = ST.logo(430)
-    k = e_out(prog(t, 26.7, 0.5))
+    k = e_out(prog(t, 28.2, 0.5))
     if k > 0:
         paste(c, lg, W / 2 - lg.shape[1] / 2, y + 330 + (1 - k) * 20, k)
 

@@ -170,12 +170,12 @@ for k, m in enumerate((81, 84, 88, 93)):           # shimmer on the ghost (minor
     add(fx, bell(hz(m), 2.5, 0.07), 5.05 + k * 0.06)
 for k in range(9):                                 # coins clinking on the boost card
     f = rng.uniform(3200, 5200)
-    add(fx, bell(f, 0.5, 0.05) * np.exp(-np.arange(int(SR * 0.5)) / SR / 0.08), 11.0 + k * 0.09 + rng.uniform(0, 0.04))
+    add(fx, bell(f, 0.5, 0.05) * np.exp(-np.arange(int(SR * 0.5)) / SR / 0.08), 12.4 + k * 0.09 + rng.uniform(0, 0.04))
 n = int(SR * 1.3)                                   # sad pitch drop: "nobody saw it"
 st = np.arange(n) / SR
 f = hz(62) * 2 ** (-st * 9 / 12 / 1.3)
 add(fx, np.sin(2 * np.pi * np.cumsum(f) / SR) * (1 + 0.3 * np.sin(2 * np.pi * 5 * st)) * np.exp(-st / 0.6) * 0.12
-    * np.clip(st / 0.02, 0, 1), 11.65)
+    * np.clip(st / 0.02, 0, 1), 13.9)
 for tx in (9.6, 15.0):                             # cards leaving
     add(fx, swish(0.5, 0.2, 500, 4000), tx)
 # whoosh into the ball
@@ -202,9 +202,9 @@ for k, m in enumerate((86, 90, 93, 98, 102)):
 add(fx, swish(0.6, 0.2, 700, 5000), 24.6)
 n = int(SR * 0.12)
 st = np.arange(n) / SR
-add(fx, np.sin(2 * np.pi * np.cumsum(500 + 900 * np.exp(-st / 0.02)) / SR) * np.exp(-st / 0.04) * 0.25, 26.1)
+add(fx, np.sin(2 * np.pi * np.cumsum(500 + 900 * np.exp(-st / 0.02)) / SR) * np.exp(-st / 0.04) * 0.25, 27.6)
 for k, m in enumerate((86, 90, 93)):
-    add(fx, bell(hz(m), 2.5, 0.05), 26.7 + k * 0.07)
+    add(fx, bell(hz(m), 2.5, 0.05), 28.2 + k * 0.07)
 # final chord ring
 for m in (50, 57, 62, 66, 69):
     add(fx, piano(hz(m), 3.5, 0.14), 27.4)
