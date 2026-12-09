@@ -116,11 +116,48 @@ function makeShortcut() {
   );
 }
 
+// On an installed copy (it has install.ps1 and a .version file), check GitHub for a new
+// version at most once every 12 hours and install it before the server starts.
+async function updateIfDue() {
+  const versionFile = path.join(here, ".version");
+  const installer = path.join(here, "install.ps1");
+  if (!isWin || !fs.existsSync(versionFile) || !fs.existsSync(installer)) return;
+  const stamp = path.join(here, "data", "update-check.json");
+  try {
+    if (Date.now() - JSON.parse(fs.readFileSync(stamp, "utf8")).at < 12 * 3600 * 1000) return;
+  } catch {
+    /* never checked */
+  }
+  fs.writeFileSync(stamp, JSON.stringify({ at: Date.now() }));
+  try {
+    const { repo, branch } = JSON.parse(fs.readFileSync(path.join(here, "package.json"), "utf8")).studio ?? {};
+    if (!repo) return;
+    const res = await fetch(`https://api.github.com/repos/${repo}/commits/${branch || "main"}`, {
+      headers: { "User-Agent": "social-studio-launcher" },
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) return;
+    const { sha } = await res.json();
+    if (!sha || sha === fs.readFileSync(versionFile, "utf8").trim()) return;
+    await new Promise((resolve) => {
+      execFile(
+        "powershell.exe",
+        ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", installer, "-Update", "-InstallDir", here],
+        { windowsHide: true, timeout: 5 * 60 * 1000 },
+        () => resolve()
+      );
+    });
+  } catch {
+    /* offline or GitHub unreachable: start the version that is installed */
+  }
+}
+
 const arg = process.argv[2];
 if (arg === "--stop") stopServer();
 else if (arg === "--shortcut") makeShortcut();
 else {
   if (!(await isUp())) {
+    await updateIfDue();
     await startServer();
     if (!(await waitUntilUp(isWin ? 60 : 45))) {
       console.log(`The studio did not start. See ${logFile}`);

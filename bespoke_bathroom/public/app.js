@@ -178,7 +178,7 @@ function updateStatusPill() {
     label.textContent = S.job.type === "learn" ? "Learning the brand" : "Researching";
   } else if (!S.status?.signedIn) {
     pill.classList.add("off");
-    label.textContent = "Not signed in";
+    label.textContent = "Sign in";
   } else {
     label.textContent = S.status?.todayDaily ? "Up to date" : "Ready";
   }
@@ -303,10 +303,10 @@ function renderNotice() {
   slot.innerHTML = `
   <div class="notice glass">
     <span class="n-icon">${I.key}</span>
-    <div><b>Switch on live research</b><p>Sign Claude Code in to your Claude plan once on this computer: open a terminal and run <code>${esc(S.status?.signInCommand || "claude auth login")}</code>. After that, every morning the studio researches the day's trends on its own when you open it. You're looking at the launch brief researched on 26 November.</p></div>
-    <button class="btn primary small" id="recheckBtn">${I.key}I've signed in</button>
+    <div><b>Switch on live research</b><p>Sign in once on this computer, with an Anthropic Console account or your own Claude plan. After that, every morning the studio researches the day's trends on its own when you open it.</p></div>
+    <button class="btn primary small" id="recheckBtn">${I.key}Sign in</button>
   </div>`;
-  $("#recheckBtn").addEventListener("click", recheckSignIn);
+  $("#recheckBtn").addEventListener("click", openSettings);
 }
 
 // ------------------------------------------------------------------ research jobs
@@ -314,7 +314,7 @@ async function startResearch(kind, { auto = false } = {}) {
   if (S.job) return toast("Research is already running");
   if (!S.status?.signedIn) {
     openSettings();
-    return toast("Sign in to your Claude plan to run live research", "err");
+    return toast("Sign in to run live research", "err");
   }
   const sources = [...S.sources];
   try {
@@ -783,7 +783,7 @@ function bindIdeaActions(idea, planItem) {
     })
   );
   const doRework = async (instruction, btn) => {
-    if (!S.status?.signedIn) return (openSettings(), toast("Sign in to your Claude plan to rework ideas", "err"));
+    if (!S.status?.signedIn) return (openSettings(), toast("Sign in to rework ideas", "err"));
     btn.disabled = true;
     const old = btn.innerHTML;
     btn.innerHTML = `${I.refresh}Reworking…`;
@@ -1062,7 +1062,7 @@ async function saveBrand() {
 }
 
 async function startLearn() {
-  if (!S.status?.signedIn) return (openSettings(), toast("Sign in to your Claude plan so the agent can read the website", "err"));
+  if (!S.status?.signedIn) return (openSettings(), toast("Sign in so the agent can read the website", "err"));
   try {
     const { job } = await api("/api/brand/learn", { method: "POST", body: { website: $('[data-k="website"]').value } });
     openModal(`<button class="icon-btn close-x" data-close aria-label="Close">${I.x}</button>
@@ -1163,25 +1163,57 @@ function closeModal() {
   $("#modal").setAttribute("aria-hidden", "true");
 }
 
+const AUTH_MODES = {
+  console: {
+    title: "Anthropic Console",
+    text: "For teams. Each person signs in with their own Console login and runs are billed per use to your organisation.",
+    note: "Each run's cost is shown live while it runs and saved with the brief.",
+  },
+  plan: {
+    title: "Claude plan",
+    text: "Your own Pro or Max plan, on your own computer only. Runs use the plan's allowance instead of money.",
+    note: "Runs count towards your Claude plan's usage limits. A deep run or a 3-day plan uses more of the allowance than a standard daily brief. Anthropic does not allow plan sign-in in tools shared with other people, so a team should use the Console.",
+  },
+};
+
 async function openSettings() {
   const st = await api("/api/settings");
+  const mode = st.authMode;
+  const m = AUTH_MODES[mode];
+  const who = st.account ? `${esc(st.account)}${st.plan ? ` (${esc(st.plan)} plan)` : ""}` : "";
   openModal(`
     <button class="icon-btn close-x" data-close aria-label="Close">${I.x}</button>
     <span class="eyebrow">Settings</span><h2>Research engine</h2>
-    <p class="muted">The studio uses Claude with live web search, through the Claude plan signed in to Claude Code on this computer. Research uses your plan's allowance, not API credits, and no API key is needed.</p>
+    <p class="muted">The studio uses Claude with live web search. No API key is needed: choose how it signs in.</p>
     <div class="stack">
-      <div class="field"><label>Claude plan</label>
-        <p style="margin:0">${st.signedIn ? `Signed in${st.plan ? ` (${esc(st.plan)} plan)` : ""}. Live research is on.` : `Not signed in. Open a terminal and run <code>${esc(st.signInCommand)}</code>, then press Check again.`}</p>
-        <small>To switch accounts, run <code>${esc(st.signInCommand)}</code> again.</small>
+      <div class="field"><label>Sign in with</label>
+        <div class="auth-modes">${Object.entries(AUTH_MODES)
+          .map(([id, a]) => `<label class="check-row auth-mode ${id === mode ? "on" : ""}" style="cursor:pointer"><input type="radio" name="sAuth" value="${id}" ${id === mode ? "checked" : ""} /><span><b>${a.title}</b>${a.text}</span></label>`)
+          .join("")}</div>
+      </div>
+      <div class="field"><label>Account</label>
+        <div class="signin-row"><p style="margin:0">${st.signedIn ? `Signed in${who ? ` as ${who}` : ""}. Live research is on.` : "Not signed in yet."}</p>
+        <button class="btn ${st.signedIn ? "" : "primary"} small" id="sLogin">${I.key}${st.signedIn ? "Switch account" : "Sign in"}</button></div>
+        <div id="loginBox"></div>
       </div>
       <div class="form-grid">
-        <div class="field"><label for="sModel">Model</label><select id="sModel">${st.models.map((m) => `<option value="${m.id}" ${st.model === m.id ? "selected" : ""}>${esc(m.label)}</option>`).join("")}</select></div>
+        <div class="field"><label for="sModel">Model</label><select id="sModel">${st.models.map((x) => `<option value="${x.id}" ${st.model === x.id ? "selected" : ""}>${esc(x.label)}</option>`).join("")}</select></div>
         <div class="field"><label for="sDepth">Research depth</label><select id="sDepth"><option value="standard" ${st.depth === "standard" ? "selected" : ""}>Standard (about 15 searches)</option><option value="deep" ${st.depth === "deep" ? "selected" : ""}>Deep (about 30 searches)</option></select></div>
       </div>
       <label class="check-row" style="cursor:pointer"><input type="checkbox" id="sAuto" ${st.autoResearch ? "checked" : ""} /><span><b>Daily auto-research</b>Research today's trends automatically the first time you open the studio each day.</span></label>
-      <p class="faint" style="font-size:12px;margin:0">Runs count towards your Claude plan's usage limits. A deep run or a 3-day plan uses more of the allowance than a standard daily brief.</p>
-      <div style="display:flex;gap:8px;justify-content:flex-end">${st.signedIn ? "" : `<button class="btn" id="sRecheck">Check again</button>`}<button class="btn primary" id="sSave">Save settings</button></div>
+      <p class="faint" style="font-size:12px;margin:0">${m.note}</p>
+      <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn primary" id="sSave">Save settings</button></div>
     </div>`);
+  $$('input[name="sAuth"]').forEach((r) =>
+    r.addEventListener("change", async () => {
+      await api("/api/login", { method: "DELETE" }).catch(() => null);
+      await api("/api/settings", { method: "PUT", body: { authMode: r.value } });
+      await loadStatus();
+      renderNotice();
+      openSettings();
+    })
+  );
+  $("#sLogin").addEventListener("click", () => beginLogin(mode));
   $("#sSave").addEventListener("click", async () => {
     const body = { model: $("#sModel").value, depth: $("#sDepth").value, autoResearch: $("#sAuto").checked };
     await api("/api/settings", { method: "PUT", body });
@@ -1190,10 +1222,59 @@ async function openSettings() {
     renderNotice();
     toast("Settings saved");
   });
-  $("#sRecheck")?.addEventListener("click", async () => {
-    closeModal();
-    await recheckSignIn();
-  });
+  const live = await api("/api/login").catch(() => null);
+  if (live && live.mode === mode && ["starting", "waiting", "checking"].includes(live.state)) showLogin(live);
+}
+
+let loginTimer = 0;
+
+async function beginLogin(mode) {
+  const st = await api("/api/login", { method: "POST", body: { mode } });
+  showLogin(st);
+}
+
+function showLogin(st) {
+  const box = $("#loginBox");
+  if (!box) return;
+  clearTimeout(loginTimer);
+  if (st.state === "failed") {
+    box.innerHTML = `<p class="login-msg err">${esc(st.error || "The sign-in did not finish.")}</p>`;
+    return;
+  }
+  if (st.state === "done") {
+    box.innerHTML = `<p class="login-msg">Signed in.</p>`;
+    loadStatus().then(() => {
+      renderNotice();
+      toast("Signed in. Live research is on");
+      openSettings();
+    });
+    return;
+  }
+  const where = st.mode === "plan" ? "claude.ai" : "the Anthropic Console";
+  const linkReady = !!st.url;
+  if (!box.querySelector(".login-steps")) {
+    box.innerHTML = `
+      <div class="login-steps">
+        <p><b>1.</b> <a id="loginLink" target="_blank" rel="noopener">Open the sign-in page</a> and sign in with your ${where} account. ${st.mode === "plan" ? "A browser tab may also open by itself." : ""}</p>
+        <p><b>2.</b> If the page shows a code, copy it and paste it here:</p>
+        <div class="login-code"><input id="loginCode" type="text" autocomplete="off" spellcheck="false" placeholder="Paste the code" /><button class="btn primary small" id="loginSend">Finish sign-in</button></div>
+        <p class="login-msg faint" id="loginMsg"></p>
+      </div>`;
+    $("#loginSend").addEventListener("click", async () => {
+      const code = $("#loginCode").value.trim();
+      if (!code) return toast("Paste the code from the sign-in page", "err");
+      $("#loginCode").value = "";
+      showLogin(await api("/api/login/code", { method: "POST", body: { code } }));
+    });
+  }
+  const link = $("#loginLink");
+  if (linkReady) link.href = st.url;
+  link.classList.toggle("disabled", !linkReady);
+  $("#loginMsg").textContent = st.state === "checking" ? "Checking the code…" : linkReady ? "Waiting for you to sign in." : "Preparing the sign-in page…";
+  loginTimer = setTimeout(async () => {
+    const next = await api("/api/login").catch(() => null);
+    if (next && next.state !== "idle") showLogin(next);
+  }, 1500);
 }
 
 async function recheckSignIn() {
@@ -1201,7 +1282,7 @@ async function recheckSignIn() {
   await loadStatus();
   renderNotice();
   if (S.status?.signedIn) toast("Signed in. Live research is on");
-  else toast(`Still not signed in. Run ${S.status?.signInCommand || "claude auth login"} in a terminal`, "err");
+  else openSettings();
 }
 
 // ------------------------------------------------------------------ theme + glass sheen

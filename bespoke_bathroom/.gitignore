@@ -5,3 +5,6 @@ data/plan.json
 *.tmp
 data/server.pid
 data/server.log
+data/update-check.json
+.version
+bin/

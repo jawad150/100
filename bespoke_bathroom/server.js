@@ -9,7 +9,7 @@ import { ResearchEngine, MODELS, EngineError, scoreIdeas } from "./lib/research.
 import { windowDates } from "./lib/prompts.js";
 import { renderBriefPdf, renderStrategyPdf } from "./lib/pdf.js";
 import { PLATFORMS } from "./lib/schema.js";
-import { authStatus, SIGN_IN_COMMAND } from "./lib/auth.js";
+import { authStatus, signInCommand, startLogin, submitCode, cancelLogin, loginState } from "./lib/auth.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 try {
@@ -87,14 +87,16 @@ app.get("/api/status", async (req, res) => {
   const briefs = store.listBriefs();
   const todays = briefs.filter((b) => b.date === today && !b.sample);
   const cfg = store.getConfig();
-  const auth = await authStatus({ fresh: req.query.fresh === "1" });
+  const auth = await authStatus(cfg.authMode, { fresh: req.query.fresh === "1" });
   res.json({
     today,
     todayNice: windowDates("daily", today).label,
+    authMode: auth.mode,
     signedIn: auth.signedIn,
-    authSource: auth.source,
+    account: auth.account,
     plan: auth.plan,
-    signInCommand: SIGN_IN_COMMAND,
+    missingTool: auth.missing ?? null,
+    signInCommand: signInCommand(auth.mode),
     model: cfg.model,
     depth: cfg.depth,
     autoResearch: cfg.autoResearch,
@@ -278,12 +280,14 @@ app.delete("/api/plan/:id", (req, res) => {
 // Settings
 app.get("/api/settings", async (req, res) => {
   const cfg = store.getConfig();
-  const auth = await authStatus({ fresh: true });
+  const auth = await authStatus(cfg.authMode, { fresh: true });
   res.json({
+    authMode: auth.mode,
     signedIn: auth.signedIn,
-    authSource: auth.source,
+    account: auth.account,
     plan: auth.plan,
-    signInCommand: SIGN_IN_COMMAND,
+    missingTool: auth.missing ?? null,
+    signInCommand: signInCommand(auth.mode),
     model: cfg.model,
     depth: cfg.depth,
     autoResearch: cfg.autoResearch,
@@ -295,6 +299,7 @@ app.get("/api/settings", async (req, res) => {
 app.put("/api/settings", (req, res) => {
   const patch = {};
   const b = req.body ?? {};
+  if (["console", "plan"].includes(b.authMode)) patch.authMode = b.authMode;
   if (MODELS.some((m) => m.id === b.model)) patch.model = b.model;
   if (["standard", "deep"].includes(b.depth)) patch.depth = b.depth;
   if (typeof b.autoResearch === "boolean") patch.autoResearch = b.autoResearch;
@@ -304,8 +309,26 @@ app.put("/api/settings", (req, res) => {
   res.json({ ok: true });
 });
 
+// In-app sign-in: runs the sign-in command for the chosen mode, shows its link, and passes
+// the code the person pastes back to it. The code goes straight to the command, never stored.
+app.get("/api/login", (req, res) => res.json(loginState()));
+app.post("/api/login", (req, res) => {
+  const mode = ["console", "plan"].includes(req.body?.mode) ? req.body.mode : store.getConfig().authMode;
+  res.json(startLogin(mode));
+});
+app.post("/api/login/code", (req, res) => {
+  const code = String(req.body?.code ?? "").trim();
+  if (!code) return res.status(400).json({ error: "Paste the code from the sign-in page" });
+  res.json(submitCode(code));
+});
+app.delete("/api/login", (req, res) => {
+  cancelLogin();
+  res.json({ state: "idle" });
+});
+
 app.listen(PORT, HOST, async () => {
   const url = `http://localhost:${PORT}`;
   console.log(`\n  Bespoke Bathroom UK · Social Studio\n  Open ${url}\n`);
-  if (!(await authStatus()).signedIn) console.log(`  Claude Code is not signed in to a Claude plan yet: run ${SIGN_IN_COMMAND} once on this computer.\n`);
+  const mode = store.getConfig().authMode;
+  if (!(await authStatus(mode)).signedIn) console.log(`  Not signed in yet: open the studio and press Sign in (or run ${signInCommand(mode)}).\n`);
 });

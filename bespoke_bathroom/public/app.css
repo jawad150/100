@@ -544,3 +544,18 @@ code {
 [data-theme="light"] code {
   color: var(--gold-dark);
 }
+
+/* Settings: sign-in choice and in-app sign-in */
+.auth-modes { display: grid; gap: 8px; }
+.auth-mode { border: 1px solid var(--glass-border); border-radius: var(--radius-sm); padding: 10px 12px; }
+.auth-mode.on { border-color: rgba(228, 201, 155, 0.6); background: rgba(197, 161, 107, 0.1); }
+.signin-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.login-steps { margin-top: 10px; padding: 12px 14px; border-radius: var(--radius-sm); border: 1px solid var(--glass-border); background: var(--glass-bottom); }
+.login-steps p { margin: 0 0 8px; font-size: 13.5px; }
+.login-steps a { color: var(--gold-light); text-decoration: underline; cursor: pointer; }
+:root[data-theme="light"] .login-steps a { color: var(--gold-dark); }
+.login-steps a.disabled { opacity: 0.5; pointer-events: none; }
+.login-code { display: flex; gap: 8px; margin-bottom: 6px; }
+.login-code input { flex: 1; min-width: 0; }
+.login-msg { margin: 0; font-size: 12.5px; }
+.login-msg.err { color: #e8907f; }

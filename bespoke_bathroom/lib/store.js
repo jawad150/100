@@ -23,6 +23,8 @@ export function createStore(root) {
   };
 
   const DEFAULT_CONFIG = {
+    // "console" (Anthropic Console, billed per use; for teams) or "plan" (your own Claude plan).
+    authMode: "console",
     model: "claude-opus-5-5",
     depth: "standard",
     autoResearch: true,

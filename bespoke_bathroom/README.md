@@ -2,31 +2,42 @@
 
 A local web app that runs the brand's social media content desk. It researches what is trending on Instagram, TikTok, YouTube, Facebook and Pinterest, then turns it into reels, carousels, statics and pins written for Bespoke Bathroom UK, with full scripts, captions, hashtags, lead mechanics and a PDF you can download.
 
-## Start it
+## Install on Windows
 
-1. Install Node.js (LTS) from nodejs.org, once.
-2. Windows: double-click the **Social Studio** icon on the desktop. It starts the studio in the background if it is not already running and opens it in Chrome, with no terminal window.
-3. No icon yet? Open a terminal in this `bespoke_bathroom` folder and run `node launch.mjs --shortcut` once to put it on the desktop. Or double-click `Social Studio.vbs` in this folder, which does the same as the icon.
-4. Mac: double-click `start.command`. Linux: run `./start.sh`.
+1. Download **[Setup Social Studio.cmd](https://github.com/jawad150/social-studio/raw/main/Setup%20Social%20Studio.cmd)** and double-click it. If Windows warns about a downloaded file, choose **More info**, then **Run anyway**.
+2. The setup installs Node.js if it is missing (Windows may ask for permission), downloads the studio into `%LOCALAPPDATA%\SocialStudio`, and asks how to sign in:
+   - **1 Anthropic Console account** (recommended for teams): each person signs in with their own Console login and runs are billed per use to your organisation.
+   - **2 Your own Claude plan** (Pro or Max): uses your plan's allowance. For your own computer only: Anthropic does not allow plan sign-in in tools shared with other people.
+3. The studio opens. Press **Sign in**, open the sign-in page it links to, sign in, and paste the code back into the studio.
+4. From then on, double-click the **Social Studio** icon on your desktop. It starts the studio in the background if needed and opens it in Chrome.
 
-The studio keeps running in the background after you close the browser, so the next double-click opens it at once. To stop it, run `node launch.mjs --stop` (restarting the computer also stops it). If it does not open, the server's messages are in `data/server.log`.
+Instead of downloading the file, you can paste this into PowerShell:
 
-To open a particular Chrome profile, add a line such as `STUDIO_CHROME_PROFILE="Profile 4"` to a `.env` file in this folder (the profile's folder name is shown on `chrome://version` as the last part of "Profile Path").
+```powershell
+irm https://raw.githubusercontent.com/jawad150/social-studio/main/install.ps1 | iex
+```
+
+**Updates** install themselves: when you open the studio, it checks GitHub for a new version at most twice a day. Your briefs, planner, Brand Brain and settings are kept. Running the setup again does the same.
+
+**Uninstall:** run `node launch.mjs --stop` in `%LOCALAPPDATA%\SocialStudio` (or restart the computer), then delete that folder and the desktop icon.
+
+## Mac or Linux
+
+1. Install Node.js (LTS) from nodejs.org.
+2. Download this repository (green **Code** button, **Download ZIP**) and unzip it, or `git clone https://github.com/jawad150/social-studio.git`.
+3. Mac: double-click `start.command`. Linux: run `./start.sh`. The studio opens at http://localhost:4321.
+4. Press **Sign in** in the studio. Console sign-in on a Mac or Linux needs Anthropic's `ant` tool on the computer (`brew install anthropics/tap/ant` on a Mac); Claude plan sign-in needs nothing extra.
 
 To have Claude Code set everything up for you instead, paste the prompt in [OPEN-WITH-CLAUDE.md](OPEN-WITH-CLAUDE.md).
 
-## First time only
+## Signing in
 
-The studio has no API key. It runs on the Claude plan (Pro, Max or higher) signed in to Claude Code on this computer, so research uses the plan's allowance, not API credits.
+The studio never stores an API key. Choose the sign-in in **Settings** (the gear icon), under **Sign in with**:
 
-1. Install Claude Code, once, if it is not already installed (code.claude.com).
-2. Open a terminal and run `claude auth login` (on Windows PowerShell, `claude.cmd auth login`). Your browser opens; sign in with the account that has your Claude plan, and paste the code back into the terminal if it asks.
-3. Back in the studio, press **I've signed in**. Live research is now on.
-4. In Settings (the gear icon), leave "Daily auto-research" on.
+- **Anthropic Console:** signs in with Anthropic's `ant` tool, which the Windows setup installs. Each run's cost is shown live and saved with the brief.
+- **Claude plan:** signs in Claude Code (which comes with the studio) to your Pro or Max plan. Briefs show "Claude plan" instead of a price, and runs count towards the plan's usage limits.
 
-If research ever says Claude Code is not signed in, run the sign-in command again.
-
-Use the studio on your own computer with your own plan. Anthropic does not allow claude.ai plan sign-in in tools offered to other people, so a team that shares the studio needs each person on their own plan, or an API key set-up instead.
+Press **Sign in** (or **Switch account**), open the link, sign in, and paste the code if the page shows one. If research ever says the sign-in has expired, press Sign in again.
 
 ## Every day
 
@@ -46,6 +57,8 @@ Use the studio on your own computer with your own plan. Anthropic does not allow
 
 ## Good to know
 
-- Everything is stored in the `data` folder on this computer. No key is stored by the studio: the sign-in lives with Claude Code.
-- Runs count towards your Claude plan's usage limits, so briefs show "Claude plan" instead of a price. Settings lets you switch to Sonnet 5.5 for faster runs that use less of the allowance, or Deep research for more searches.
-- The three "launch" briefs from 26 November 2026 were researched by hand from sourced trend reports so the studio has real content before the first live run.
+- Everything is stored in the `data` folder of the studio on each computer. Briefs and the planner are not shared between computers.
+- The studio keeps running in the background after you close the browser, so the next double-click opens it at once. If it does not open, the server's messages are in `data/server.log`.
+- To open a particular Chrome profile, add a line such as `STUDIO_CHROME_PROFILE="Profile 4"` to a `.env` file in the studio folder (the profile's folder name is the last part of "Profile Path" on `chrome://version`).
+- Settings lets you switch to Sonnet 5.5 for faster runs that use less, or Deep research for more searches.
+- The studio only answers on this computer (http://localhost:4321); other devices on the network cannot open it.
