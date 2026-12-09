@@ -108,7 +108,10 @@ if (-not (Test-Path $antExe)) {
     New-Item -ItemType Directory -Path $t | Out-Null
     $azip = Join-Path $t $asset.name
     Invoke-WebRequest $asset.browser_download_url -OutFile $azip -Headers $headers -UseBasicParsing
-    $expected = ((Invoke-WebRequest $sums.browser_download_url -Headers $headers -UseBasicParsing).Content -split "`n" | Where-Object { $_ -match [regex]::Escape($asset.name) }) -replace '\s.*$', ''
+    # The checksum list arrives as bytes (application/octet-stream), so save it and read it as text.
+    $sumsFile = Join-Path $t 'checksums.txt'
+    Invoke-WebRequest $sums.browser_download_url -OutFile $sumsFile -Headers $headers -UseBasicParsing
+    $expected = (Get-Content $sumsFile | Where-Object { $_ -match [regex]::Escape($asset.name) } | Select-Object -First 1) -replace '\s.*$', ''
     $actual = (Get-FileHash $azip -Algorithm SHA256).Hash.ToLower()
     if (-not $expected -or $actual -ne $expected.Trim().ToLower()) { throw 'The download did not match its published checksum.' }
     Expand-Archive $azip -DestinationPath (Join-Path $t 'x') -Force
