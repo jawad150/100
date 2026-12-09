@@ -64,6 +64,10 @@ def put_add(c, spr, x, y, k=1.0):
     if X1 <= X0 or Y1 <= Y0:
         return c
     s = spr[Y0 - y0:Y1 - y0, X0 - x0:X1 - x0]
+    if c.shape[2] == 4:                                       # transparent layer: plain alpha blend instead
+        s = s.copy()
+        s[..., 3] = np.clip(s[..., 3] * k, 0, 1)
+        return paste(c, s, X0, Y0)
     c[Y0:Y1, X0:X1] += s[..., :3] * s[..., 3:4] * k
     return c
 
