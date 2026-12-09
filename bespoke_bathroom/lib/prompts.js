@@ -17,6 +17,20 @@ const SOURCE_TEXT = {
   pinterest: "Pinterest (Pinterest Trends, Pinterest Predicts, what bathroom pins are being saved)",
 };
 
+// The team's own request, typed in the studio. It steers the whole run.
+function requestBlock(request) {
+  return request ? `\nTHE TEAM'S REQUEST (top priority: shape everything around it, while keeping every brand and writing rule):\n<request>\n${request}\n</request>\n` : "";
+}
+
+// The UK area the team wants leads from.
+function areaBlock(location, stage) {
+  if (!location) return "";
+  const common = `Do not claim the fitting team covers ${location} unless the Brand Brain says so; products and the free 3D design studio are available UK-wide.`;
+  if (stage === "research")
+    return `\nTARGET AREA: ${location}. The team wants leads from homeowners in and around ${location}. Research what matters there: local news and moments in the date window (events, weather, school holidays, openings, local property and renovation news), the local housing stock (for example Victorian terraces, new-build estates, flats), local search and hashtag activity, and how local bathroom and home businesses are posting (formats only, never knock them). Note anything that makes content or an ad feel local (landmarks, place names, local phrases). ${common}\n`;
+  return `\nTARGET AREA: ${location}. At least half the ideas should carry a clear local angle for ${location} (place names, housing types, local moments), and every lead-gen idea should work as a local ad. ${common}\n`;
+}
+
 export function buildSystemPrompt(brand, strategy) {
   const pillars =
     strategy?.sections
@@ -77,7 +91,7 @@ export function windowDates(kind, today) {
   return { dates: [today], label: nice(base), days: [{ iso: today, nice: nice(base) }] };
 }
 
-export function researchTask({ kind, focus, sources, pinterest, today, depth }) {
+export function researchTask({ kind, focus, sources, pinterest, today, depth, location = "", request = "" }) {
   const win = windowDates(kind, today);
   const srcList = sources.map((s) => `- ${SOURCE_TEXT[s]}`).join("\n");
   const searches = depth === "deep" ? "25 to 35" : "12 to 18";
@@ -92,7 +106,7 @@ export function researchTask({ kind, focus, sources, pinterest, today, depth }) 
 ${when}
 
 Focus: ${FOCUS_TEXT[focus]}
-
+${requestBlock(request)}${areaBlock(location, "research")}
 Platforms to research:
 ${srcList}
 ${
@@ -111,7 +125,7 @@ Work method:
 Then write a RESEARCH DOSSIER in markdown (no JSON yet) with these sections:
 ## Trends (for each: name, platforms, kind, what it is, evidence of momentum with dates, how ${"Bespoke Bathroom UK"} could use it, brand fit 0-100, momentum, likely lifespan, source URLs)
 ## Moments in the window (dated)
-${pinterest ? "## Pinterest signals (aesthetics, searches, pin formats, moodboard search phrases)\n" : ""}## What is working for comparable brands
+${location ? `## Local signals for ${location} (moments, housing, searches, hashtags, ad targeting ideas)\n` : ""}${pinterest ? "## Pinterest signals (aesthetics, searches, pin formats, moodboard search phrases)\n" : ""}## What is working for comparable brands
 ## Lead-gen angles${focus === "leadgen" ? " (go deep: offers, objections, DM mechanics, formats that convert)" : ""}
 ## Watch-outs (licensing, claims, sensitivities)
 ## Sources (title and URL for every source used)
@@ -143,7 +157,7 @@ ${dossier}
 </dossier>`;
 }
 
-export function planTask({ kind, focus, pinterest, today, ideaCount }) {
+export function planTask({ kind, focus, pinterest, today, ideaCount, location = "", request = "" }) {
   const win = windowDates(kind, today);
   const forecastRules =
     kind === "forecast"
@@ -158,11 +172,13 @@ Rules:
 - ${formatMix(pinterest)}
 - ${forecastRules}
 - Trends: include the 6 to 10 strongest from the dossier with their source URLs.
+- ${location ? `local: fill it for ${location} from the dossier's local signals (insights with dates, recommended ad geo-targeting, local hashtags seen in use).` : "local: set it to null (this brief is UK-wide)."}
 - watch_outs: specific to today's ideas.
-- Follow every writing rule in the system prompt: British English, no em-dashes, no invented proof.`;
+- Follow every writing rule in the system prompt: British English, no em-dashes, no invented proof.
+${requestBlock(request)}${areaBlock(location, "plan")}`;
 }
 
-export function ideaTask({ focus, plan, outline }) {
+export function ideaTask({ focus, plan, outline, location = "", request = "" }) {
   const others = plan.idea_outlines
     .filter((o) => o.id !== outline.id)
     .map((o) => `- ${o.id}: ${o.title} (${o.format})`)
@@ -180,16 +196,28 @@ ${others || "- none"}
 
 Rules:
 - Focus: ${FOCUS_TEXT[focus]}
-${IDEA_RULES}`;
+${IDEA_RULES}
+${requestBlock(request)}${areaBlock(location, "plan")}`;
 }
 
-export function reworkTask({ idea, instruction, focus }) {
+export function localAdsTask({ location, ideas }) {
+  const list = ideas
+    .map((i) => `- ${i.id}: ${i.title} (${i.format}). Hook: ${i.hook} CTA: ${i.cta}. Lead capture: ${i.lead_capture ?? "none"}`)
+    .join("\n");
+  return `Write one paid social ad (Meta and TikTok) for each of these lead-gen ideas, targeting homeowners in and around ${location}. Use the dossier's local signals.
+
+${list}
+
+For each ad: idea_id, area, a headline of up to 40 characters, primary text of two to four short lines that names the area naturally, the ad button, targeting (a radius or postcode districts around ${location}, ages and interests that fit the audiences in the Brand Brain) and the creative (which part of the idea to cut into the ad, and the aspect ratio). Every ad points to one action: start a free 3D design. Do not claim the fitting team covers ${location} unless the Brand Brain says so. Follow every writing rule in the system prompt: British English, no em-dashes, no invented proof.`;
+}
+
+export function reworkTask({ idea, instruction, focus, location = "" }) {
   return `Rework this content idea for ${"Bespoke Bathroom UK"}.
 
 Instruction from the team: ${instruction}
 
 Focus: ${FOCUS_TEXT[focus] ?? FOCUS_TEXT.balanced}
-
+${location ? `Target area: ${location}. Keep the idea's local angle for ${location}.\n` : ""}
 Current idea (JSON):
 ${JSON.stringify(idea, null, 2)}
 

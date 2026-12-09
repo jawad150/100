@@ -1,0 +1,12 @@
+node_modules
+.git
+.env
+bin
+data/config.json
+data/plan.json
+data/server.log
+data/server.pid
+data/update-check.json
+.version
+deliverables
+*.log

@@ -2,8 +2,8 @@
 // structured, brand-trained brief. It runs on one of two sign-ins, chosen in Settings:
 //   console: an Anthropic Console account (`ant auth login`), billed per use. For teams.
 //   plan:    the Claude plan signed in to Claude Code on this computer. Personal use only.
-import { BriefSchema, BriefPlanSchema, SingleIdeaSchema, BrandUpdateSchema } from "./schema.js";
-import { buildSystemPrompt, researchTask, dossierBlock, planTask, ideaTask, reworkTask, brandLearnTask, brandUpdateTask } from "./prompts.js";
+import { BriefSchema, BriefPlanSchema, SingleIdeaSchema, BrandUpdateSchema, LocalAdsSchema } from "./schema.js";
+import { buildSystemPrompt, researchTask, dossierBlock, planTask, ideaTask, localAdsTask, reworkTask, brandLearnTask, brandUpdateTask } from "./prompts.js";
 import { EngineError, emptyUsage } from "./backends/common.js";
 import { createConsoleBackend } from "./backends/console.js";
 import { createPlanBackend } from "./backends/plan.js";
@@ -67,18 +67,20 @@ export class ResearchEngine {
 
   settings() {
     const cfg = this.getConfig();
-    const backend = this.backends[cfg.authMode] ?? this.backends.console;
+    const hosted = process.env.STUDIO_HOSTED === "1" || !["127.0.0.1", "localhost", "::1"].includes(process.env.HOST || "127.0.0.1");
+    const backend = hosted ? this.backends.console : this.backends[cfg.authMode] ?? this.backends.console;
     return { model: cfg.model || "claude-opus-5-5", deep: cfg.depth === "deep", backend };
   }
 
-  async runBrief({ kind, focus, sources, pinterest, today, onEvent, signal }) {
+  // location: the UK area to target ("" = UK-wide). request: the team's own words for this run.
+  async runBrief({ kind, focus, sources, pinterest, today, location = "", request = "", onEvent, signal }) {
     const { model, deep, backend } = this.settings();
     const usage = emptyUsage(backend.billing);
     onEvent({ kind: "stage", stage: "research", text: kind === "forecast" ? "Scanning trends for the next three days" : "Scanning today's trends" });
     const dossier = await backend.web({
       model,
       effort: deep ? "high" : "medium",
-      prompt: researchTask({ kind, focus, sources, pinterest, today, depth: deep ? "deep" : "standard" }),
+      prompt: researchTask({ kind, focus, sources, pinterest, today, depth: deep ? "deep" : "standard", location, request }),
       maxSearches: deep ? 35 : 18,
       maxFetches: deep ? 15 : 8,
       onEvent,
@@ -96,7 +98,7 @@ export class ResearchEngine {
       model,
       effort: "high",
       shared,
-      prompt: planTask({ kind, focus, pinterest, today, ideaCount }),
+      prompt: planTask({ kind, focus, pinterest, today, ideaCount, location, request }),
       schema: BriefPlanSchema,
       onEvent: onUsage,
       signal,
@@ -111,7 +113,7 @@ export class ResearchEngine {
         model,
         effort: "high",
         shared,
-        prompt: ideaTask({ focus, plan, outline }),
+        prompt: ideaTask({ focus, plan, outline, location, request }),
         schema: SingleIdeaSchema,
         onEvent: onUsage,
         signal,
@@ -126,6 +128,22 @@ export class ResearchEngine {
     const [first, ...rest] = plan.idea_outlines;
     const ideas = backend.billing === "api" ? [await writeIdea(first), ...(await mapLimit(rest, 3, writeIdea))] : await mapLimit(plan.idea_outlines, 3, writeIdea);
 
+    // With a target area, write a local ad for each lead-gen idea and attach it.
+    const leadIdeas = ideas.filter((i) => i.goal === "lead_gen");
+    if (location && leadIdeas.length) {
+      onEvent({ kind: "stage", stage: "ideas", text: `Writing local ads for ${location}` });
+      try {
+        const { ads } = await backend.structured({ model, effort: "medium", shared, prompt: localAdsTask({ location, ideas: leadIdeas }), schema: LocalAdsSchema, onEvent: onUsage, signal, usage });
+        for (const { idea_id, ...ad } of ads) {
+          const idea = ideas.find((i) => i.id === idea_id);
+          if (idea) idea.local_ad = ad;
+        }
+      } catch (err) {
+        if (err.code === "cancelled") throw err;
+        console.error(`  Local ads skipped (${err.code ?? "unknown"}): ${err.message}`);
+      }
+    }
+
     const { idea_outlines, ...frame } = plan;
     const parsed = BriefSchema.safeParse({ ...frame, ideas });
     if (!parsed.success) throw new EngineError("The brief did not match the expected structure. Try again.", "schema");
@@ -134,10 +152,11 @@ export class ResearchEngine {
     return { brief, dossier, usage, model };
   }
 
-  async rework({ idea, instruction, focus, signal }) {
+  async rework({ idea, instruction, focus, location = "", signal }) {
     const { model, backend } = this.settings();
     const usage = emptyUsage(backend.billing);
-    const data = await backend.structured({ model, effort: "medium", prompt: reworkTask({ idea, instruction, focus }), schema: SingleIdeaSchema, signal, usage });
+    const { local_ad, ...current } = idea;
+    const data = await backend.structured({ model, effort: "medium", prompt: reworkTask({ idea: current, instruction, focus, location }), schema: SingleIdeaSchema, signal, usage });
     return { idea: data.idea, usage };
   }
 

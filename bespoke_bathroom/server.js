@@ -20,6 +20,16 @@ try {
 
 const PORT = Number(process.env.PORT) || 4321;
 const HOST = process.env.HOST || "127.0.0.1";
+// Hosted mode: the studio is reachable by other people (a server on a subdomain). It then
+// needs STUDIO_PASSWORD, signs in only with the server's Anthropic API key
+// (ANTHROPIC_API_KEY, set in the host's dashboard), and offers no Claude plan sign-in.
+const LOCAL_HOSTS = ["127.0.0.1", "localhost", "::1"];
+const HOSTED = process.env.STUDIO_HOSTED === "1" || !LOCAL_HOSTS.includes(HOST);
+const PASSWORD = process.env.STUDIO_PASSWORD || "";
+if (HOSTED && PASSWORD.length < 8) {
+  console.error("\n  Hosted mode needs STUDIO_PASSWORD (at least 8 characters) so strangers cannot use the studio. Not starting.\n");
+  process.exit(1);
+}
 const store = createStore(here);
 const engine = new ResearchEngine({
   getConfig: () => store.getConfig(),
@@ -71,6 +81,19 @@ const jobInfo = (j) => j && { id: j.id, type: j.type, meta: j.meta, status: j.st
 
 // ---------- App ----------
 const app = express();
+app.disable("x-powered-by");
+// For the host's health check; answers before the password gate and reveals nothing.
+app.get("/healthz", (req, res) => res.type("text").send("ok"));
+if (PASSWORD) {
+  // Browser sign-in box (HTTP Basic): any user name, the studio password.
+  const want = crypto.createHash("sha256").update(PASSWORD).digest();
+  app.use((req, res, next) => {
+    const [scheme, encoded] = String(req.headers.authorization || "").split(" ");
+    const given = scheme === "Basic" && encoded ? Buffer.from(encoded, "base64").toString("utf8").split(":").slice(1).join(":") : "";
+    if (given && crypto.timingSafeEqual(crypto.createHash("sha256").update(given).digest(), want)) return next();
+    res.set("WWW-Authenticate", 'Basic realm="Social Studio", charset="UTF-8"').status(401).send("Password required");
+  });
+}
 app.use(express.json({ limit: "2mb" }));
 app.use(express.static(path.join(here, "public"), { extensions: ["html"] }));
 app.use("/fonts/inter", express.static(path.join(here, "node_modules/@fontsource/inter/files")));
@@ -87,11 +110,12 @@ app.get("/api/status", async (req, res) => {
   const briefs = store.listBriefs();
   const todays = briefs.filter((b) => b.date === today && !b.sample);
   const cfg = store.getConfig();
-  const auth = await authStatus(cfg.authMode, { fresh: req.query.fresh === "1" });
+  const auth = await authStatus(HOSTED ? "console" : cfg.authMode, { fresh: req.query.fresh === "1" });
   res.json({
     today,
     todayNice: windowDates("daily", today).label,
     authMode: auth.mode,
+    hosted: HOSTED,
     signedIn: auth.signedIn,
     account: auth.account,
     plan: auth.plan,
@@ -99,6 +123,7 @@ app.get("/api/status", async (req, res) => {
     signInCommand: signInCommand(auth.mode),
     model: cfg.model,
     depth: cfg.depth,
+    defaultLocation: cfg.defaultLocation ?? "",
     autoResearch: cfg.autoResearch,
     defaultFocus: cfg.defaultFocus,
     defaultSources: cfg.defaultSources,
@@ -152,12 +177,15 @@ app.post("/api/research", (req, res) => {
   if (!sources.length) sources = ["instagram", "tiktok", "youtube", "facebook"];
   const today = londonDate();
   const win = windowDates(kind, today);
-  const job = createJob("research", { kind, focus, pinterest, sources, date: today, window: win.label });
+  // The UK area to target (empty means UK-wide) and the team's own request for this run.
+  const location = String(req.body.location ?? store.getConfig().defaultLocation ?? "").trim().slice(0, 80);
+  const request = String(req.body.request ?? "").trim().slice(0, 1500);
+  const job = createJob("research", { kind, focus, pinterest, sources, date: today, window: win.label, location, request });
   res.json({ job: jobInfo(job) });
 
   const t0 = Date.now();
   engine
-    .runBrief({ kind, focus, sources, pinterest, today, onEvent: (e) => emit(job, e), signal: job.controller.signal })
+    .runBrief({ kind, focus, sources, pinterest, today, location, request, onEvent: (e) => emit(job, e), signal: job.controller.signal })
     .then(({ brief, dossier, usage, model }) => {
       const record = store.saveBrief({
         id: store.newBriefId({ date: today, kind, focus, pinterest }),
@@ -165,6 +193,8 @@ app.post("/api/research", (req, res) => {
         focus,
         pinterest,
         sources,
+        location,
+        request,
         date: today,
         window: { label: win.label, dates: win.dates },
         created_at: new Date().toISOString(),
@@ -212,7 +242,9 @@ app.post(
     const idx = record?.brief?.ideas?.findIndex((i) => i.id === ideaId) ?? -1;
     if (idx < 0) return res.status(404).json({ error: "Idea not found" });
     try {
-      const { idea, usage } = await engine.rework({ idea: record.brief.ideas[idx], instruction: String(instruction || "Make it stronger"), focus: record.focus });
+      const before = record.brief.ideas[idx];
+      const { idea, usage } = await engine.rework({ idea: before, instruction: String(instruction || "Make it stronger"), focus: record.focus, location: record.location ?? "" });
+      if (before.local_ad) idea.local_ad = before.local_ad;
       idea.id = ideaId;
       idea.day = record.brief.ideas[idx].day;
       record.brief.ideas[idx] = idea;
@@ -280,9 +312,10 @@ app.delete("/api/plan/:id", (req, res) => {
 // Settings
 app.get("/api/settings", async (req, res) => {
   const cfg = store.getConfig();
-  const auth = await authStatus(cfg.authMode, { fresh: true });
+  const auth = await authStatus(HOSTED ? "console" : cfg.authMode, { fresh: true });
   res.json({
     authMode: auth.mode,
+    hosted: HOSTED,
     signedIn: auth.signedIn,
     account: auth.account,
     plan: auth.plan,
@@ -290,6 +323,7 @@ app.get("/api/settings", async (req, res) => {
     signInCommand: signInCommand(auth.mode),
     model: cfg.model,
     depth: cfg.depth,
+    defaultLocation: cfg.defaultLocation ?? "",
     autoResearch: cfg.autoResearch,
     defaultFocus: cfg.defaultFocus,
     defaultSources: cfg.defaultSources,
@@ -299,9 +333,10 @@ app.get("/api/settings", async (req, res) => {
 app.put("/api/settings", (req, res) => {
   const patch = {};
   const b = req.body ?? {};
-  if (["console", "plan"].includes(b.authMode)) patch.authMode = b.authMode;
+  if (["console", "plan"].includes(b.authMode) && !HOSTED) patch.authMode = b.authMode;
   if (MODELS.some((m) => m.id === b.model)) patch.model = b.model;
   if (["standard", "deep"].includes(b.depth)) patch.depth = b.depth;
+  if (typeof b.defaultLocation === "string") patch.defaultLocation = b.defaultLocation.trim().slice(0, 80);
   if (typeof b.autoResearch === "boolean") patch.autoResearch = b.autoResearch;
   if (["balanced", "leadgen", "brand"].includes(b.defaultFocus)) patch.defaultFocus = b.defaultFocus;
   if (Array.isArray(b.defaultSources)) patch.defaultSources = b.defaultSources.filter((s) => PLATFORMS.includes(s));
@@ -311,6 +346,8 @@ app.put("/api/settings", (req, res) => {
 
 // In-app sign-in: runs the sign-in command for the chosen mode, shows its link, and passes
 // the code the person pastes back to it. The code goes straight to the command, never stored.
+// Hosted: sign-in comes from the server's environment, never from a visitor.
+app.use("/api/login", (req, res, next) => (HOSTED ? res.status(403).json({ error: "This hosted studio signs in with the server's Anthropic API key." }) : next()));
 app.get("/api/login", (req, res) => res.json(loginState()));
 app.post("/api/login", (req, res) => {
   const mode = ["console", "plan"].includes(req.body?.mode) ? req.body.mode : store.getConfig().authMode;
@@ -329,6 +366,7 @@ app.delete("/api/login", (req, res) => {
 app.listen(PORT, HOST, async () => {
   const url = `http://localhost:${PORT}`;
   console.log(`\n  Bespoke Bathroom UK · Social Studio\n  Open ${url}\n`);
-  const mode = store.getConfig().authMode;
+  const mode = HOSTED ? "console" : store.getConfig().authMode;
+  if (HOSTED) console.log(`  Hosted mode: password required${process.env.STUDIO_DATA_DIR ? `, data in ${process.env.STUDIO_DATA_DIR}` : ""}.`);
   if (!(await authStatus(mode)).signedIn) console.log(`  Not signed in yet: open the studio and press Sign in (or run ${signInCommand(mode)}).\n`);
 });

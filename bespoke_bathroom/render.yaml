@@ -1,0 +1,17 @@
+# Render Blueprint for a hosted Social Studio (render.com: New, Blueprint, pick this repository).
+# Render asks for the two secret values when the Blueprint is created; they are never stored in the repository.
+services:
+  - type: web
+    name: social-studio
+    runtime: docker
+    plan: starter            # a persistent disk needs a paid instance
+    healthCheckPath: /healthz
+    envVars:
+      - key: STUDIO_PASSWORD
+        sync: false          # entered in Render's dashboard
+      - key: ANTHROPIC_API_KEY
+        sync: false          # entered in Render's dashboard
+    disk:
+      name: studio-data
+      mountPath: /data
+      sizeGB: 1

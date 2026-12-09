@@ -1,0 +1,1201 @@
+{
+  "id": "2026-12-09-daily-leadgen-103344",
+  "kind": "daily",
+  "focus": "leadgen",
+  "pinterest": false,
+  "sources": [
+    "instagram",
+    "tiktok",
+    "youtube",
+    "facebook"
+  ],
+  "location": "Manchester",
+  "request": "Lead ads for walk-in showers aimed at families with young children, for January renovations",
+  "date": "2026-12-09",
+  "window": {
+    "label": "Wednesday 9 December 2026",
+    "dates": [
+      "2026-12-09"
+    ]
+  },
+  "created_at": "2026-12-09T10:33:44.865Z",
+  "duration_s": 742,
+  "model": "claude-opus-5-5",
+  "usage": {
+    "billing": "plan",
+    "input": 538200,
+    "output": 165218,
+    "cacheWrite": 265119,
+    "cacheRead": 414935,
+    "searches": 23,
+    "fetches": 4,
+    "cost": null
+  },
+  "brief": {
+    "headline": "Young families will not give up the only bath, so sell the walk-in shower as \"see both, priced, before you choose\" and build Manchester lead ads towards the first school run on Monday 4 January.",
+    "summary": "Walk-in showers are rising in search, but parents and estate agents push back hard on losing the only bath. The honest hook nobody else is using is to design the room both ways, with the bath and without, and price each to the pound in the free studio. December's trend formats (Wipe the Lens, In This Town, 5 Stages, Wrapped) are live now. Use them as organic Reels and carousels to build Manchester video-viewer audiences between 9 and 24 December. Then retarget those viewers with Instant Form lead ads from 26 December, and push hardest for Manchester schools returning on Monday 4 January. Every ad should sell the free 3D design and supply, which are UK-wide, and say \"Ask about fitting in your area\" until coverage of Greater Manchester is confirmed.",
+    "trends": [
+      {
+        "name": "Walk-in shower or keep the bath (family demand signal)",
+        "platforms": [
+          "youtube",
+          "pinterest",
+          "facebook",
+          "instagram"
+        ],
+        "kind": "search",
+        "what_it_is": "Homeowners are choosing bigger and walk-in showers, while families are told to keep at least one bath. Parents on Mumsnet are split over losing it.",
+        "why_now": "Houzz UK search data shows walk-in showers up 37% and wet rooms up 19%. UK 2027 forecasts from Homes & Gardens, Homebuilding and JTP call out functional zoning and say built-in baths are back. Bath-or-shower is the January planning question.",
+        "how_we_use_it": "Make it the core lead-ad offer: 'Walk-in shower or keep the bath? See both, priced, before you choose.' Add an Instant Form question: Keep a bath? Yes / No / Not sure, show me both.",
+        "brand_fit": 95,
+        "momentum": "rising",
+        "lifespan": "evergreen",
+        "sources": [
+          "https://www.houzz.co.uk/press/998/Showers-Get-Bigger-During-Renovations-Houzz-Study-Finds",
+          "https://www.houzz.co.uk/magazine/2026-houzz-uk-emerging-trends-report-stsetivw-vs~185312726",
+          "https://www.homesandgardens.com/uk/decor/bathrooms/bathroom-trends-2027",
+          "https://www.homebuilding.co.uk/ideas/bathroom-trends",
+          "https://bathroomandkitchenupdate.com/jtp-reveals-the-bathroom-trends-set-to-define-2027/",
+          "https://www.mumsnet.com/talk/property/2190841-Do-kids-need-a-bath-or-will-a-shower-do",
+          "https://www.bathroommountain.co.uk/inspiration-and-advice/walk-in-shower-vs-bathtub/"
+        ]
+      },
+      {
+        "name": "Wipe the Lens reveal",
+        "platforms": [
+          "tiktok",
+          "instagram",
+          "facebook",
+          "youtube"
+        ],
+        "kind": "format",
+        "what_it_is": "A blurry 'before' is wiped clean on camera to show the 'after'.",
+        "why_now": "SocialPilot lists #wipethelens among TikTok trends for 1 to 10 December 2026. It usually reaches Reels within one to two weeks.",
+        "how_we_use_it": "A hand wipes a steamed-up bathroom mirror and the reflection shows the studio design: walk-in shower, bath kept. Use original audio of running water, then quiet. The same clip runs as the main lead ad.",
+        "brand_fit": 95,
+        "momentum": "rising",
+        "lifespan": "weeks",
+        "sources": [
+          "https://www.socialpilot.co/blog/tiktok-trends"
+        ]
+      },
+      {
+        "name": "In This Town (local storytelling)",
+        "platforms": [
+          "tiktok",
+          "instagram",
+          "facebook"
+        ],
+        "kind": "format",
+        "what_it_is": "Creators open with a deadpan 'In this town...' premise. Local businesses tie the story to where they are.",
+        "why_now": "SocialPilot lists #inthistown as rising (1 to 10 December 2026). The 'Numbers' sound behind it is rising with 435.2K videos, but it is a licensed track.",
+        "how_we_use_it": "Write a warm Manchester terrace premise, read as a voiceover, then cut to a long narrow room redesigned with a walk-in shower and the bath kept. Do not claim local fitting.",
+        "brand_fit": 74,
+        "momentum": "rising",
+        "lifespan": "weeks",
+        "sources": [
+          "https://www.socialpilot.co/blog/tiktok-trends",
+          "https://virlo.ai/trends/2026-12"
+        ]
+      },
+      {
+        "name": "5 Stages of Being...",
+        "platforms": [
+          "instagram",
+          "facebook",
+          "tiktok"
+        ],
+        "kind": "meme",
+        "what_it_is": "Five numbered clips that go from confident to chaotic in under 15 seconds, usually with original audio.",
+        "why_now": "Listed in New Engen's Instagram trends, updated 4 December 2026.",
+        "how_we_use_it": "Make it '5 stages of bath time with a toddler', ending on the studio screen and a walk-in shower designed for both of you. Show hands, toys and towels only. Keep it warm, never slapstick.",
+        "brand_fit": 78,
+        "momentum": "peaking",
+        "lifespan": "weeks",
+        "sources": [
+          "https://newengen.com/insights/instagram-trends/"
+        ]
+      },
+      {
+        "name": "2026 Wrapped carousel",
+        "platforms": [
+          "instagram",
+          "facebook"
+        ],
+        "kind": "format",
+        "what_it_is": "A Spotify Wrapped-style carousel of year-end 'stats'. It needs no audio, so business accounts can use it safely.",
+        "why_now": "New Engen, updated 4 December 2026. It runs until about 3 January.",
+        "how_we_use_it": "'Your family bathroom, Wrapped', using the viewer's own relatable stats, never brand stats. The final slide points to 2027 planning and the PLAN keyword.",
+        "brand_fit": 82,
+        "momentum": "peaking",
+        "lifespan": "weeks",
+        "sources": [
+          "https://newengen.com/insights/instagram-trends/"
+        ]
+      },
+      {
+        "name": "Pinterest Predicts 2027: Room Service",
+        "platforms": [
+          "pinterest",
+          "instagram",
+          "facebook"
+        ],
+        "kind": "aesthetic",
+        "what_it_is": "Hotel touches at home, from plush towels to the hotel-style shower.",
+        "why_now": "Pinterest Predicts 2027 was published 8 December 2026. 'Hotel like bedroom' searches are up 70%, and Gen X and Boomers lead the home trends, which matches our 30 to 65 homeowner. Predicts trends usually run through the year.",
+        "how_we_use_it": "Make keyword-led pins and a carousel titled 'Hotel-style walk-in shower for a family bathroom', linking to the studio.",
+        "brand_fit": 90,
+        "momentum": "rising",
+        "lifespan": "evergreen",
+        "sources": [
+          "https://www.yahoo.com/lifestyle/food-drink/articles/pinterest-just-revealed-2027-trend-110100131.html",
+          "https://business.pinterest.com/pinterest-predicts/about/",
+          "https://particle.news/story/pinterest-releases-its-predicts-2027-trend-report-with-21-fashion-and-beauty-looks"
+        ]
+      },
+      {
+        "name": "Pinterest Predicts 2027: Ancient Abodes",
+        "platforms": [
+          "pinterest",
+          "instagram",
+          "youtube"
+        ],
+        "kind": "aesthetic",
+        "what_it_is": "Homes that look centuries old, with raw plaster, exposed stone and weathered metals.",
+        "why_now": "Published 8 December 2026. 'Integrated stone sink' searches are up 85% and 'rust patina' up 320%.",
+        "how_we_use_it": "Use it as retargeting fuel for Victorian terrace owners: the Artize Stone Counter Top Basin in Bottocino Classico Beige (£1,243) beside a stone-look walk-in shower wall. It builds saves more than leads.",
+        "brand_fit": 92,
+        "momentum": "rising",
+        "lifespan": "evergreen",
+        "sources": [
+          "https://www.yahoo.com/lifestyle/food-drink/articles/pinterest-just-revealed-2027-trend-110100131.html"
+        ]
+      },
+      {
+        "name": "YouTube Shorts-first, mixed formats",
+        "platforms": [
+          "youtube"
+        ],
+        "kind": "format",
+        "what_it_is": "YouTube's year-end report says this year's fast-growing newcomers were mostly Shorts-first channels that mix in long-form.",
+        "why_now": "YouTube Culture & Trends report and Tubefilter, both 1 December 2026.",
+        "how_we_use_it": "Cut every Reel into a Short with a pinned studio link. Build one search-led long-form video: 'Walk-in shower vs bath with a toddler (UK, 2027 prices)'.",
+        "brand_fit": 85,
+        "momentum": "steady",
+        "lifespan": "evergreen",
+        "sources": [
+          "https://blog.youtube/culture-and-trends/youtube-2026-top-creators-songs-podcasts-trends/",
+          "https://www.tubefilter.com/2026/12/01/youtube-annual-recap-2026/"
+        ]
+      },
+      {
+        "name": "Wrapping Paper Reveal",
+        "platforms": [
+          "instagram",
+          "tiktok"
+        ],
+        "kind": "moment",
+        "what_it_is": "Hands tear through festive paper to reveal a product or offer in 6 to 12 seconds. No set sound is needed.",
+        "why_now": "New Engen, 4 December 2026. It lasts until 25 December.",
+        "how_we_use_it": "Tear cream and gold paper to reveal an iPad showing a walk-in shower render, with the line 'The best present this year is a plan.' A quick filler for building the retargeting pool.",
+        "brand_fit": 80,
+        "momentum": "peaking",
+        "lifespan": "weeks",
+        "sources": [
+          "https://newengen.com/insights/instagram-trends/"
+        ]
+      },
+      {
+        "name": "Dear Santa, I'm a...",
+        "platforms": [
+          "instagram",
+          "facebook",
+          "tiktok"
+        ],
+        "kind": "meme",
+        "what_it_is": "A holiday wishlist joke where the last line is something that does not come in sizes.",
+        "why_now": "New Engen, 4 December 2026. It peaks until about 24 December. The usual sound is a licensed Wham! instrumental.",
+        "how_we_use_it": "Optional top-of-funnel text post: 'Dear Santa. I'm a 1200 mm walk-in shower, a heated towel rail, and twenty minutes alone.' Original audio or voiceover only.",
+        "brand_fit": 75,
+        "momentum": "peaking",
+        "lifespan": "weeks",
+        "sources": [
+          "https://newengen.com/insights/instagram-trends/"
+        ]
+      }
+    ],
+    "ideas": [
+      {
+        "id": "i1",
+        "title": "Wipe the Lens: bath for the kids, walk-in for you",
+        "format": "reel",
+        "platforms": [
+          "instagram",
+          "facebook",
+          "tiktok",
+          "youtube"
+        ],
+        "goal": "lead_gen",
+        "pillar": "The Reveal",
+        "trend": "Wipe the Lens reveal",
+        "day": null,
+        "hook": "(Steamed-up mirror, running water, a hand coming into frame) On-screen: \"The 7.40am school run.\"",
+        "concept": "A 15-second Wipe the Lens reveal. It opens on a steamed-up mirror in a long, narrow terrace bathroom. A hand wipes it clear, and the reflection cuts to the studio design: a walk-in shower with the family bath kept. A quick toggle shows the same room without the bath, priced, and the reel closes on 'Bath for the kids. Walk-in for you. See both, priced.' The same clip has three jobs. It is an organic Reel that builds Manchester video-viewer audiences from 10 to 24 December. It is Lead ad A, with a higher-intent Instant Form, from 26 December. And it gets its biggest push for the first school run on Monday 4 January. Version two keeps the reveal but swaps the hand wipe for the Dell LED Mirror Demister Round 600 mm (£263.84) clearing by itself.",
+        "why_it_works": "Wipe the Lens is on SocialPilot's TikTok trend list for 1 to 10 December 2026 and usually reaches Reels within one to two weeks, so posting now catches it while it rises. It needs no licensed audio, which matters for a business account. The format is a before and after, and our offer is a before and after you can see before you pay, so the trend and the offer match. The reveal also goes straight at the objection that loses families. Houzz UK shows 'walk-in showers' searches up 37%, but parents on Mumsnet and estate-agent guidance push back on losing the only bath. Showing the bath kept beside the walk-in, then the no-bath version priced, turns that fear into a reason to start a design. Manchester has 60,020 terraced and 68,528 semi-detached homes (Census 2021), and a long, narrow terrace room is a layout local families will recognise. The Instant Form question 'Keep a bath? Yes / No / Not sure, show me both' qualifies each lead and gives the designer a starting point. Retargeting 50% viewers from December into the Q5 window, with the push on 4 January, gives a believable path from a 15-second view to a designer call.",
+        "scores": {
+          "reach": 72,
+          "business": 88,
+          "ease": 70,
+          "brand_fit": 94,
+          "overall": 84
+        },
+        "reel": {
+          "duration_seconds": 15,
+          "audio": "Original audio only. Recorded sound of a shower running (0:00 to 0:04), the soft squeak of a palm on glass at the wipe, then the water stops and the room goes quiet. A low room tone continues under the studio screens. One calm voiceover line on the end card. No commercial music: business accounts cannot use most licensed tracks. If the team wants a bed under the end card, use a soft piano or ambient track from Meta's Sound Collection or a TikTok Creative Center track marked 'Approved for Business Use'.",
+          "shots": [
+            {
+              "time": "0:00-0:02",
+              "visual": "Extreme close-up of a fully steamed-up mirror, lit warm from behind. Only soft shapes show through the fog. An adult hand (sleeve pushed up, no face) comes in from frame right. A rubber duck sits blurred on the basin edge in the foreground.",
+              "on_screen_text": "The 7.40am school run.",
+              "voiceover": ""
+            },
+            {
+              "time": "0:02-0:04",
+              "visual": "In one slow, steady stroke the palm wipes a wide clear band across the mirror. On the wipe, a hidden cut matches into the studio photograph: a walk-in shower with framed glass, a brushed-gold rain head and warm stone walls.",
+              "on_screen_text": "One shower. No queue for the bath.",
+              "voiceover": ""
+            },
+            {
+              "time": "0:04-0:07",
+              "visual": "Screen recording of the 3D room in the studio, with a slow controlled walk along the long, narrow terrace bathroom: the bath kept along the side wall, the walk-in shower at the far end. Then cut to a real-world close-up of a hand putting a small hooded towel and the rubber duck on a bath rim.",
+              "on_screen_text": "Bath kept for the kids. Walk-in for you.",
+              "voiceover": ""
+            },
+            {
+              "time": "0:07-0:10",
+              "visual": "Studio screen recording: tap the shower screen tag and it shows 'Jaquar walk-in shower screen, laminated framed, £1,162'. Then a slow scroll down the tagged product list to the room total inside the set budget.",
+              "on_screen_text": "Every piece tagged and priced. VAT included.",
+              "voiceover": ""
+            },
+            {
+              "time": "0:10-0:12",
+              "visual": "Quick toggle in the studio between Design A (bath and walk-in) and Design B (no bath, larger walk-in shower) for the same room, shown full frame at the same angle with each total on screen.",
+              "on_screen_text": "Or without the bath. See both before you choose.",
+              "voiceover": ""
+            },
+            {
+              "time": "0:12-0:15",
+              "visual": "End card on deep navy-teal (#081C26) with a thin brushed-gold rule. A cream Cormorant Garamond headline, then a small Inter line underneath. The water sound has stopped. The room is quiet.",
+              "on_screen_text": "Bath for the kids. Walk-in for you. See both, priced. | Free 3D design, no sign-up. Comment SHOWER.",
+              "voiceover": "See both, priced, before you choose. Free, from your sofa."
+            }
+          ],
+          "edit_notes": "Hide the cut inside the wipe motion (mask along the palm edge) so the studio photograph appears to sit in the mirror. Slow, controlled moves only, with no whip pans and no zoom punches. Grade warm: cream highlights and gold in the brass. Burn in captions (Inter, cream on a soft navy shadow) for sound-off viewing, and keep every line on screen for at least 1.5 seconds. Keep all text inside the 4:5 safe zone so one edit serves both crops. Export 9:16 (Reels, TikTok, Shorts) and 4:5 (Facebook and Instagram feed ads). For the paid version, cut the end card to 'Bath for the kids. Walk-in for you. See both, priced.' and let the Instant Form button do the CTA. Version two: replace shots 1 and 2 with the Dell LED Mirror Demister Round 600 mm (£263.84) clearing on its own, with an extra on-screen line 'Dell LED demister mirror, £263.84'. Run A and B as separate ads in the same ad set. Add an AI label or disclosure if the studio's room photographs are AI-generated or AI-assisted."
+        },
+        "slides": null,
+        "static_design": null,
+        "pinterest": null,
+        "moodboard_searches": [
+          "steamy mirror wipe reveal bathroom",
+          "narrow bathroom walk in shower and bath",
+          "victorian terrace family bathroom walk in shower",
+          "brushed brass rain shower stone bathroom"
+        ],
+        "caption": "The 7.40am school run, and everyone needs the bathroom at once. You don't have to lose the bath to get a proper walk-in shower. Many long terrace bathrooms have room for both. The studio shows you whether yours does. Design it both ways in our free 3D studio, with the bath and without. Every piece is priced to the pound, VAT included. A designer checks stock and lead times before you pay anything. Design and supply UK-wide. Ask about fitting in your area. Comment SHOWER and we'll send the free studio link and our walk-in shower checklist for homes with young children.",
+        "hashtags": [
+          "#bespokebathroom",
+          "#bathroomdesign",
+          "#walkinshower",
+          "#familybathroom",
+          "#wipethelens",
+          "#manchesterhomes",
+          "#homerenovationuk",
+          "#ukbathrooms",
+          "#3Ddesign"
+        ],
+        "cta": "Comment SHOWER for the free 3D studio link (organic). Paid: 'See both, priced' Instant Form, which opens the studio.",
+        "lead_capture": "ORGANIC (Instagram and Facebook): comment SHOWER and an automated DM (Manychat or Meta's native tools) is sent at once. The first message includes the studio link (https://bespokebathroomsuk.co.uk) and the walk-in shower with young children planning checklist (the [PLAN] lead magnet). One follow-up after 24 hours: 'Want a designer to check it? Reply YES.' TikTok: studio link in bio plus a pinned comment 'Comment SHOWER or tap the link in bio to design both versions free'. YouTube Short: pinned comment with the studio link. PAID (Lead ad A, Meta): the same 15-second clip in 9:16 and 4:5, geo-targeted to Manchester plus a radius covering Trafford, Stockport, Salford, Bury and Tameside. Retarget 50% video viewers of the December trend Reels, plus a broad or Advantage+ audience. Use the higher-intent Instant Form with a review screen. Questions: Which room (family bathroom / en-suite / both); Keep a bath? (Yes / No / Not sure, show me both); Roughly when (January to March / spring / later); Budget band (under £8k / £8k to £15k / £15k to £30k / £30k+); Postcode (to check fitting coverage); opt-in for a designer call. The thank-you screen says 'Your designer will be in touch. Start your design now' and links to the studio. Turn on SMS phone verification if the account has it. A designer reviews the design, confirms stock, lead times and delivery, then quotes fitting where it is available.",
+        "post_time": "Organic Reel: Thursday 10 December, 7.30pm UK (Instagram and Facebook), then TikTok at 8.30pm the same evening and the YouTube Short on Friday 11 December, 12.30pm. Paid Lead ad A: live Saturday 26 December, paused or low on Friday 25 December. Raise budget from Sunday 3 January for the Monday 4 January school return, weighted to 6.30am to 8.30am and 8pm to 10pm.",
+        "production": "WHO: one team member films (hands only) and one edits. No children and no faces on camera. FILM: in a bathroom the team controls, such as a showroom set, a fitted project with the client's written permission, or a team member's own home with consent. Run the hot shower for about five minutes with the door shut until the mirror is fully fogged. Phone on a tripod, 4K at 60fps so the wipe can be slowed slightly. Warm practical light behind the mirror. Take three or four wipe passes and pick the steadiest. Record clean room sound: water running, the palm on glass, the water stopping, 20 seconds of quiet. PROPS: rubber duck, small hooded child's towel, a child's toothbrush beside an adult one, a folded cream towel. STUDIO: in the free 3D studio, drag a long, narrow terrace-style room to size. Design A keeps the bath and adds a walk-in shower with the Jaquar walk-in shower screen, laminated framed (£1,162), a warm stone mood and brushed-gold finish. Design B removes the bath for a larger walk-in. Export the room photographs and screen-record the 3D walkaround and product tags. Show only real tagged prices, VAT included, exactly as the website shows them. [ADD: real studio totals for Design A and Design B]. AI LABEL: confirm how the studio creates its room photographs. If they are AI-generated or AI-assisted, add Instagram's AI label (reach for unlabelled realistic AI images has been limited since 2 December) and the matching disclosure on TikTok and Meta ads. VERSION TWO: film the Dell LED Mirror Demister Round 600 mm (£263.84) clearing on its own after a hot shower, timed so the clear patch lands on 0:02. AD COPY: Primary text: 'Keep the bath for the kids and add a walk-in shower for you. See your room designed both ways, priced to the pound, VAT included. Free 3D design, no sign-up. Design and supply UK-wide. Ask about fitting in your area.' Headline: 'Walk-in shower or keep the bath? See both.' Button: Learn more. COMPLIANCE: before building audiences, check in Ads Manager whether Meta puts the campaign in the Housing special ad category, which would limit age and postcode targeting. Make no 'safe for children' or 'anti-slip' claims. Don't imply Manchester fitting until coverage is confirmed [ADD: confirm fitting coverage for Greater Manchester]. Don't promise January fitting dates. TIME: about 2 hours to set up and film, 1 hour to build the studio designs and screen-record, 2 to 3 hours to edit both versions, and 1 hour to build the Instant Form, ads and DM automation. SOURCES: https://www.socialpilot.co/blog/tiktok-trends, https://www.houzz.co.uk/press/998/Showers-Get-Bigger-During-Renovations-Houzz-Study-Finds, https://www.mumsnet.com/talk/property/2190841-Do-kids-need-a-bath-or-will-a-shower-do, https://www.manchester.gov.uk/info/500388/census_2021/8582/census_2021_-_housing_summary, https://www.manchester.gov.uk/termdates, https://www.socialsamosa.com/news-2/meta-updates-lead-generation-tools-10609345, https://www.contentgrip.com/instagram-ai-disclosure-organic-reach/",
+        "local_ad": {
+          "area": "Manchester and surrounding boroughs (Trafford, Stockport, Salford, Bury, Tameside)",
+          "headline": "Bath for the kids. Walk-in for you.",
+          "primary_text": "The 7.40am school run. One shower, no queue for the bath.\nKeep the bath for the kids and add a walk-in shower for you.\nSee your Manchester bathroom designed both ways, priced to the pound with VAT. Free, no sign-up.\nDesign and supply UK-wide. Ask about fitting in your area.",
+          "cta_button": "Sign up",
+          "targeting": "Meta: Manchester city centre pin with a radius of about 15 to 20 miles, covering Trafford, Stockport, Salford, Bury and Tameside. If Ads Manager does not put the campaign in the Housing special ad category, also test postcode districts M20 (Didsbury), M21 (Chorlton), M25 (Prestwich), M33 (Sale), M41 (Urmston), SK1 to SK4 (Stockport), WA14 and WA15 (Altrincham), BL9 (Bury) and OL6 and OL7 (Ashton). Ages 28 to 50, with interests in home improvement, bathroom design, interior design, Houzz, Pinterest and parenting, if your account still offers them. If the Housing category applies, age, gender and postcode targeting are locked: use all ages, an Advantage+ audience and the 15 mile minimum radius, and let the creative find young families. Retarget people who watched 50% of the December trend Reels, plus a broad audience. Run from 26 December to 4 January, with the biggest push on Monday 4 January. TikTok: the same geography, ages 28 to 50, Home Improvement and Parenting interests, and a TikTok Instant Form or a link to the studio.",
+          "creative": "Use the full 15-second Wipe the Lens clip in 9:16 (Reels, Stories, TikTok) and 4:5 (feeds). 0 to 2s: a steamed-up mirror, running water and a hand entering the frame, with the on-screen text 'The 7.40am school run.' 2 to 6s: the wipe reveals a walk-in shower with the bath still in the room. 6 to 11s: a cut to the Dell LED Mirror Demister Round 600 mm (£263.84) clearing by itself. 11 to 15s: the studio screen showing both versions, with the end card 'See both, priced. Free.' Show hands, towels and a rubber duck only, and no faces. Use original audio of water, then quiet. Add an AI label if the studio renders are AI-generated. The Instant Form is the higher-intent type with a review screen and SMS verification if available. Its thank-you screen says 'Your designer will be in touch. Start your design now' and links to https://bespokebathroomsuk.co.uk."
+        }
+      },
+      {
+        "id": "i2",
+        "title": "Keep the bath? One Manchester terrace bathroom, designed both ways",
+        "format": "carousel",
+        "platforms": [
+          "instagram",
+          "facebook"
+        ],
+        "goal": "lead_gen",
+        "pillar": "Know Before You Renovate",
+        "trend": "Walk-in shower or keep the bath (family demand signal)",
+        "day": null,
+        "hook": "Walk-in shower or keep the bath? You do not have to guess.",
+        "concept": "We design one long, narrow terrace bathroom twice in the free 3D studio. Version A keeps the bath and adds a walk-in shower. Version B takes the bath out for a large walk-in. Each version shows its total with VAT, and the Jaquar walk-in shower screen, laminated framed (£1,162), is tagged in both. The carousel answers the objection that stalls young families, losing the only bath. Then it invites them to design their own room both ways, free and with no sign-up. It runs organically with comment SHOWER and as Lead ad B with a Meta Instant Form, retargeting Manchester viewers from 26 December through the first school run on Monday 4 January.",
+        "why_it_works": "Demand is real. Houzz UK search data shows 'walk-in showers' up 37%, and 58% of UK renovators enlarged their shower. Parents are split on losing the only bath (Mumsnet), though, and retail and estate guidance says families expect one. Ads that say 'swap your bath' lose these families. This carousel removes the either/or by showing both versions, priced, side by side, an honest hook nobody else is using. Local showrooms in Stockport sell 3D design as an appointment. Ours needs no appointment and no sign-up. The terrace room reflects Manchester's housing stock: 60,020 terraced homes in Census 2021, and Greater Manchester's strategy notes older terraces that need updating. Comparison carousels earn saves, and saves feed retargeting. The form question 'Keep a bath? Yes / No / Not sure, show me both' qualifies each lead and gives the designer a reason to call. Sources: houzz.co.uk/press/998, mumsnet.com/talk/property/2190841, bathroommountain.co.uk/inspiration-and-advice/walk-in-shower-vs-bathtub, manchester.gov.uk census 2021 housing summary, socialmediatoday.com Meta lead gen updates.",
+        "scores": {
+          "reach": 55,
+          "business": 90,
+          "ease": 68,
+          "brand_fit": 94,
+          "overall": 82
+        },
+        "reel": null,
+        "slides": [
+          {
+            "slide": 1,
+            "headline": "Walk-in shower or keep the bath? You do not have to guess.",
+            "body": "One terrace bathroom. Designed twice. Priced both ways.",
+            "visual": "A split image of the same long, narrow room from the same camera angle: left, the bath with a walk-in at the far end, right, a large walk-in only. These are studio room photographs in warm stone with gold fittings. A thin gold (#C5A16B) rule divides them. Cormorant Garamond headline in cream (#F5F2ED) on a navy-teal (#081C26) band at the top. Small 'A' and 'B' tags. Add an AI label if the studio images are AI-generated or AI-assisted."
+          },
+          {
+            "slide": 2,
+            "headline": "The room",
+            "body": "A long, narrow bathroom at the back of a terrace. The kind you find from Didsbury terraces to Prestwich semis. Small children, one bath, and a shower that never quite works. [ADD: room dimensions used in the studio]",
+            "visual": "A top-down studio floor plan of the empty room, drawn in teal (#174A5C) lines on cream, with the dimensions marked in Inter. A small window at the end. No people."
+          },
+          {
+            "slide": 3,
+            "headline": "Version A: keep the bath, add a walk-in",
+            "body": "Bath along the long wall for bath time. A walk-in shower at the far end for school-day mornings. Total: [ADD: real studio total, VAT included]. Tagged: Jaquar walk-in shower screen, laminated framed, £1,162. [ADD: other tagged products and prices]",
+            "visual": "A studio room photograph of Version A, eye level from the door. A folded towel and one rubber duck on the bath edge (props only, no children). Price tags are shown as small cream labels with gold text, styled like the studio's own tags."
+          },
+          {
+            "slide": 4,
+            "headline": "Version B: one large walk-in shower",
+            "body": "No bath. A wider walk-in and more floor to move around. Total: [ADD: real studio total, VAT included]. Tagged: Jaquar walk-in shower screen, laminated framed, £1,162. [ADD: other tagged products and prices]",
+            "visual": "The Version B studio room photograph from the same angle as slide 3, so a swipe reads as a before-and-after of the decision. The same tag styling."
+          },
+          {
+            "slide": 5,
+            "headline": "Side by side",
+            "body": "Bath time: A yes, B no. Shower width: [ADD] vs [ADD]. Total with VAT: [ADD] vs [ADD]. Difference: [ADD]. Same room, same finish, your choice.",
+            "visual": "A clean two-column comparison table on deep navy-teal (#081C26). Cream Inter text, gold column headers 'A' and 'B', and a thumbnail of each room above its column."
+          },
+          {
+            "slide": 6,
+            "headline": "Three questions worth asking first",
+            "body": "1. Will you want a bath when you come to sell? Estate agents often advise keeping one in a family home. 2. Which tray and mixer suit small children? Ask your designer about slip-rated trays and thermostatic mixers. 3. What are the lead times? A designer confirms them before you pay anything.",
+            "visual": "Cream (#F5F2ED) background with a large Cormorant numeral for each question in gold (#8A6A3B). A moody close-up crop of a brass mixer and water in the corner."
+          },
+          {
+            "slide": 7,
+            "headline": "Do the same with your room tonight",
+            "body": "Set a budget from £1,000 to £100,000. Drag the room to size or upload photos. You get up to four photographs of your designed room and a 3D room to walk around, with every product priced, VAT included. A designer checks stock, lead times and delivery before you pay.",
+            "visual": "A phone screen recording still of the studio's budget slider and style picker, on a teal (#174A5C) background. A hand holds the phone, with a mug of tea out of focus."
+          },
+          {
+            "slide": 8,
+            "headline": "See both, priced to the pound.",
+            "body": "Free, no sign-up. Design and supply UK-wide. Ask about fitting in your area. Comment SHOWER for the studio link and a family walk-in shower checklist.",
+            "visual": "Deep navy-teal (#081C26) with the Bespoke Bathrooms wordmark in cream and a gold rule. The headline in Cormorant, the rest in Inter. In the ad version, replace the comment line with 'Tap below to start your free design'."
+          }
+        ],
+        "static_design": null,
+        "pinterest": null,
+        "moodboard_searches": [
+          "long narrow bathroom walk in shower and bath",
+          "family bathroom bath and walk in shower layout",
+          "warm stone bathroom brushed brass",
+          "terrace house bathroom renovation uk"
+        ],
+        "caption": "Walk-in shower or keep the bath? With little ones, it is the question that stalls the whole plan. So we designed one long, narrow terrace bathroom twice in our free 3D studio. Bath plus walk-in. Walk-in only. Every piece tagged and priced, VAT included. Swipe to compare, then try it with your own room. From Didsbury terraces to Prestwich semis, it takes an evening and a brew. Design and supply UK-wide. Ask about fitting in your area. Comment SHOWER and we will send you the free studio link and our walk-in shower checklist for families.",
+        "hashtags": [
+          "#bespokebathroom",
+          "#bathroomdesign",
+          "#walkinshower",
+          "#familybathroom",
+          "#bathroomrenovation",
+          "#3Ddesign",
+          "#homerenovationuk",
+          "#manchesterhomes"
+        ],
+        "cta": "Design your bathroom in 3D (free)",
+        "lead_capture": "Organic: comment SHOWER triggers a DM (Manychat or Meta native) with the studio link in the first message plus the [PLAN] family walk-in shower checklist. One follow-up after 24 hours: 'Want a designer to check it? Reply YES.' Paid (Lead ad B): a Meta Instant Form, higher intent with a review screen, asking room (family bathroom / en-suite / both), keep a bath (Yes / No / Not sure, show me both), timing (January to March / spring / later), budget band (under £8k / £8k to £15k / £15k to £30k / £30k+), postcode (to check fitting coverage) and a designer call opt-in. The thank-you screen opens the studio. Turn on SMS verification if it is available.",
+        "post_time": "Organic: Sunday 13 December 2026, 7.30pm UK (evening planning scroll). Ad: live from Saturday 26 December 2026, with spend weighted towards Sunday 3 and Monday 4 January 2027, 6.30am to 8.30am and 7pm to 9.30pm UK. Pause on Friday 25 December.",
+        "production": "Designer, about 2 hours: build both versions in the studio on identical room dimensions and the same finish (warm stone, gold), then export up to four photographs each from matched angles. Note the VAT-inclusive totals and tagged prices exactly as the website shows them, and fill every [ADD]. Check that the Jaquar screen (£1,162) is the right size for both layouts. Social lead, about 2 hours: lay out the slides at 1080 x 1350 in Cormorant Garamond and Inter, plus 1080 x 1080 cuts of slides 1, 3, 4 and 8 for Facebook placements. Add an AI label if the studio images are AI-generated or AI-assisted. Props: one folded towel and a rubber duck, with no children or customer homes. Ads setup, about 1 hour: build the Instant Form and set up the SHOWER automation. Check in Ads Manager whether the Housing special ad category applies. Set the geo to Manchester plus Trafford, Stockport, Salford, Bury and Tameside, or use Advantage+ if the category restricts targeting. Retarget 50% viewers of i1, i3 and i5 from 9 to 24 December. Check #manchesterhomes in the app before posting. Never say 'we fit in Manchester' until coverage is confirmed [ADD: confirm fitting coverage for Greater Manchester]. Total: about half a day.",
+        "local_ad": {
+          "area": "Manchester terraces: Didsbury, Chorlton, Levenshulme, Stockport, Salford",
+          "headline": "Keep the bath? See it both ways",
+          "primary_text": "Walk-in shower or keep the bath? You do not have to guess.\nWe designed one Manchester-style terrace bathroom two ways, each priced to the pound with VAT.\nDesign yours both ways in 3D, free, with no sign-up.",
+          "cta_button": "Sign up",
+          "targeting": "Meta: a 15 to 20 mile radius around central Manchester, covering Trafford, Stockport, Salford, Bury and Tameside. If the Housing special ad category does not apply, weight the budget to terrace-heavy districts: M14, M19, M20, M21, M6, M7, SK4 and SK5. Ages 30 to 55, with interests in home improvement, bathroom renovation, interior design and Pinterest, plus parents of young children if that option is still available. If the Housing category applies, use all ages, an Advantage+ audience and the 15 mile minimum radius. Retarget 50% viewers of the December Reels and people who engaged with the organic carousel. Run from 26 December to 4 January and beyond. TikTok: a carousel (photo mode) ad with the same geography, ages 30 to 55 and Home Improvement interests.",
+          "creative": "A 4:5 carousel of 5 slides, with a 1:1 version for the right column and a 9:16 photo-mode version for TikTok. Slide 1 is the hook on cream with a gold rule: 'Walk-in shower or keep the bath?' Slide 2 shows the long, narrow terrace room before, as a plan view from the studio. Slide 3 is version A, the bath plus a walk-in shower, with total price [ADD: real studio price with VAT]. Slide 4 is version B, a large walk-in shower with no bath, with total price [ADD: real studio price with VAT] and the Jaquar walk-in shower screen, laminated framed (£1,162), tagged. Slide 5 says 'Design yours both ways. Free.' and shows the studio screen. Use studio renders only (label them as AI if they are), and do not show a real customer's home. The Instant Form is the higher-intent type with a review screen, and its thank-you screen opens the studio."
+        }
+      },
+      {
+        "id": "i3",
+        "title": "In this town, every terrace has a bath nobody likes",
+        "format": "reel",
+        "platforms": [
+          "tiktok",
+          "instagram",
+          "facebook",
+          "youtube"
+        ],
+        "goal": "lead_gen",
+        "pillar": "Designed in 3D",
+        "trend": "In This Town (local storytelling)",
+        "day": null,
+        "hook": "In this town, every terrace has a bathroom at the back of the kitchen.",
+        "concept": "A warm, deadpan 'In this town' voiceover sets up a room every Manchester terrace family knows: the bathroom at the back of the kitchen, the bath nobody likes and a shower that is really a hose. Then the studio takes over. The long, narrow room is dragged to size and redesigned with a walk-in shower at the far end and the bath kept for the children, and every product is tagged and priced with VAT. It closes on 'Design your own, free, from your sofa. Put the kettle on first.' On TikTok and Instagram it drives SHOWER comments, and the Facebook cut runs as a Greater Manchester Instant Form ad.",
+        "why_it_works": "SocialPilot lists #inthistown as a rising TikTok format for 1 to 10 December 2026, and the 'Numbers' sound behind it is rising (435.2K videos). The format is built for local businesses, so it gives us a Manchester hook without claiming anything we cannot back up. The premise matches real housing stock: Manchester has 60,020 terraced homes (Census 2021), and the Greater Manchester housing strategy describes older terraces that need updating. The payoff deals with the biggest objection in the research. Mumsnet parents and family-home guidance push back on losing the only bath, so the walk-in shower is shown with the bath kept. Local showrooms sell 3D design as an in-person appointment. Our honest difference is in the CTA: your own room, priced with VAT, from your sofa tonight, with no sign-up. The 50% video viewers become the warm audience for the i4 school-run lead ad from 26 December. Sources: socialpilot.co/blog/tiktok-trends, virlo.ai/trends/2026-12, manchester.gov.uk Census 2021 housing summary, mumsnet.com/talk/property/2190841, houzz.co.uk/press/998.",
+        "scores": {
+          "reach": 72,
+          "business": 82,
+          "ease": 70,
+          "brand_fit": 76,
+          "overall": 78
+        },
+        "reel": {
+          "duration_seconds": 25,
+          "audio": "Original audio only. A calm, deadpan voiceover from a team member, with a natural local voice if one is on the team (no put-on accent, no caricature). Under it, quiet room tone: a dripping tap, then a running shower, then silence on the reveal. Do not use the 'Numbers' sound or any other commercial track unless TikTok Creative Center shows it as 'Approved for Business Use'. Business accounts cannot use most commercial music, so on Instagram and Facebook use the original voiceover or Meta's licensed library.",
+          "shots": [
+            {
+              "time": "0:00-0:03",
+              "visual": "A slow, steady push down a red-brick terraced street on a grey morning, filmed from the public pavement. No house numbers, faces or number plates in focus. Hard cut to a narrow kitchen with a door at the far end, partly open onto a bathroom.",
+              "on_screen_text": "In this town…",
+              "voiceover": "In this town, every terrace has a bathroom at the back of the kitchen."
+            },
+            {
+              "time": "0:03-0:06",
+              "visual": "Close-up of a tired white bath edge. A rubber duck and a plastic jug sit on the rim. A hand moves the jug, and no child is shown.",
+              "on_screen_text": "A bath nobody likes.",
+              "voiceover": "A bath nobody likes."
+            },
+            {
+              "time": "0:06-0:08",
+              "visual": "Tight shot of a push-on shower hose hanging off the bath taps and dripping.",
+              "on_screen_text": "And a shower that's really a hose.",
+              "voiceover": "And a shower that's really a hose."
+            },
+            {
+              "time": "0:08-0:12",
+              "visual": "Screen recording of the free 3D Design Studio. The room is dragged out long and narrow, then a hand picks warm stone as the mood and brushed gold as the metal finish and sets a budget.",
+              "on_screen_text": "So we drew it. Long, narrow, to size.",
+              "voiceover": "So we put it in the studio. Long and narrow, dragged to size."
+            },
+            {
+              "time": "0:12-0:17",
+              "visual": "The studio render appears: a walk-in shower with glass at the far end and the bath kept along the long wall. Slow, controlled pan across the room.",
+              "on_screen_text": "Walk-in shower for you. Bath kept for the kids.",
+              "voiceover": "Walk-in shower for you. The bath stays for the kids."
+            },
+            {
+              "time": "0:17-0:21",
+              "visual": "Screen recording scrolling through the tagged product list in the studio. Each price shows with VAT included. The two shown here are only examples, and the designer confirms they fit the room.",
+              "on_screen_text": "Jaquar walk-in shower screen £1,162 · Dell LED demister mirror £263.84 · Room total [ADD: real studio total, VAT included]",
+              "voiceover": "Every piece priced to the pound, before you pay a thing."
+            },
+            {
+              "time": "0:21-0:25",
+              "visual": "Slow walk-around of the 3D room. Cut to an end card on deep navy-teal with cream Cormorant Garamond text and a thin gold rule. A hand puts a mug of tea down at the edge of the frame.",
+              "on_screen_text": "Design your own, free, from your sofa. Comment SHOWER for the link. Design and supply UK-wide. Ask about fitting in your area.",
+              "voiceover": "Design your own, free, from your sofa. Put the kettle on first."
+            }
+          ],
+          "edit_notes": "9:16, about 25 seconds. The hook and 'In this town…' must land inside the first two seconds, so no logo at the start. Make a hard cut on each beat of the voiceover for the deadpan rhythm, then slow down for the studio reveal. On-screen text: Cormorant Garamond headlines and Inter for the small print, cream #F5F2ED on navy-teal #081C26 with gold #C5A16B accents. Burn in captions for sound-off viewing. Keep the tone warm and never mock terraces or their owners: the joke is the hose, not the people. If the studio's room images are AI-generated or AI-assisted, apply Instagram's AI label (Instagram has limited reach for unlabelled realistic AI images since 2 December). Cut-downs: (1) TikTok and Instagram with the comment SHOWER end card. (2) Facebook Instant Form ad: same edit, but the end card reads 'Design your own, free. Tap Start your design.' and the fitting line stays. (3) YouTube Short with the studio link in a pinned comment. Before building audiences, check whether Meta puts the ad in the Housing special ad category."
+        },
+        "slides": null,
+        "static_design": null,
+        "pinterest": null,
+        "moodboard_searches": [
+          "manchester red brick terraced street",
+          "long narrow bathroom walk in shower and bath",
+          "terraced house bathroom renovation uk",
+          "warm stone bathroom brushed gold"
+        ],
+        "caption": "In this town, the bathroom is at the back of the kitchen.\nLong, narrow, and built around a bath nobody likes.\nWe put one in the studio, kept the bath for the kids and added a walk-in shower for you.\nEvery piece priced to the pound, VAT included. A designer checks stock and lead times before you pay anything.\nComment SHOWER and we'll send you the free 3D studio link. No sign-up. Design and supply UK-wide. Ask about fitting in your area.",
+        "hashtags": [
+          "#inthistown",
+          "#walkinshower",
+          "#familybathroom",
+          "#bathroomdesign",
+          "#bespokebathroom",
+          "#3Ddesign",
+          "#manchesterhomes",
+          "#ukbathrooms",
+          "#homerenovationuk"
+        ],
+        "cta": "Comment SHOWER for the free 3D studio link (Facebook ad: Start your design)",
+        "lead_capture": "TikTok and Instagram: comment SHOWER to get an automated DM (Manychat or Meta native tools). The first DM carries the studio link and the 'walk-in shower with young children' planning checklist ([PLAN] lead magnet). One follow-up after 24 hours: 'Want a designer to check it? Reply YES.' Facebook: higher-intent Instant Form with a review screen, geo-targeted to Manchester plus Trafford, Stockport, Salford, Bury and Tameside. Questions: room (family bathroom / en-suite / both), keep a bath? (Yes / No / Not sure, show me both), timing, budget band, postcode (to check fitting coverage) and opt-in for a designer call. The thank-you screen opens the studio. Turn on SMS verification if your account has it. Everyone who watches 50% or more joins the retargeting pool for the i4 lead ad from 26 December to 4 January.",
+        "post_time": "Organic: Thursday 10 December, 8.15pm UK on TikTok and Instagram Reels (after children's bedtime, the 'from your sofa' moment). YouTube Short: Friday 11 December, 12.30pm UK. Facebook Instant Form ad: low budget from Monday 14 December, paused on Friday 25 December, scaled from Saturday 26 December through Monday 4 January.",
+        "production": "Team: one person filming on a phone, one voiceover, one editor. About 3 hours of filming and screen capture, 2 to 3 hours of editing, and 1 hour to set up the Instant Form and DM automation. Shots: (1) Street B-roll from a public pavement, with no house numbers, faces or plates in focus. (2) The 'before' bathroom must be a team member's own home or a client project with written permission, or a dressed set. Never show a customer's home or face without written permission, and never show a child. Props: rubber duck, plastic jug, a push-on shower hose, a kettle and a mug for the end card. (3) Screen-record the studio: drag a long, narrow room to size, pick warm stone and brushed gold, set the budget, show the render with the walk-in shower and the bath kept, then scroll the priced product list and the 3D walk-around. Before posting: [ADD: real studio total, VAT included, for this design], have a designer confirm that the Jaquar screen (£1,162) and Dell mirror (£263.84) suit the room, confirm how the studio images are made (for AI labelling), [ADD: confirm fitting coverage for Greater Manchester] and keep 'Ask about fitting in your area' until it is confirmed. Check that #manchesterhomes is active in the app before using it.",
+        "local_ad": {
+          "area": "Greater Manchester: Manchester, Trafford, Stockport, Salford, Bury, Tameside",
+          "headline": "Your terrace bathroom, designed free",
+          "primary_text": "In this town, every terrace has a bathroom at the back of the kitchen.\nFrom Didsbury to Stockport, see yours redesigned in 3D with a walk-in shower, and the bath kept if you want it.\nFree and priced to the pound. Do it from the sofa with a brew.",
+          "cta_button": "Sign up",
+          "targeting": "Facebook and Instagram: a radius of about 15 to 20 miles around Manchester, covering Trafford, Stockport, Salford, Bury and Tameside. Ages 30 to 60 (Facebook skews to older local homeowners), with interests in home improvement, DIY, interior design and bathroom renovation. If the Housing special ad category applies, use all ages, an Advantage+ audience and the 15 mile minimum radius. Use a broad audience plus retargeting of December Reel viewers. Everyone who watches 50% or more joins the retargeting pool for the i4 lead ad from 26 December to 4 January. TikTok: the same geography, ages 28 to 50, Home Improvement interests and a link to the studio.",
+          "creative": "The 12 to 15-second 'In this town' Reel in 9:16, with a 4:5 cut for Facebook feed. 0 to 2s: a deadpan voiceover over the hallway towards the kitchen, with on-screen text 'In this town, every terrace has a bathroom at the back of the kitchen.' 2 to 7s: 'a bath nobody likes, and a shower that's really a hose', played warm and not mocking, on generic studio footage, not a real home. 7 to 13s: a cut to the long, narrow room redesigned in the studio, with a walk-in shower and the bath kept. End card: 'Design your own, free.' Use a voiceover, not the 'Numbers' sound, unless TikTok Creative Center marks it as approved for business use. Do not say or imply 'we fit in Manchester'. The Instant Form has a review screen, and its thank-you screen opens the studio."
+        }
+      },
+      {
+        "id": "i4",
+        "title": "First school run of 2027. Twenty quiet minutes first.",
+        "format": "static",
+        "platforms": [
+          "facebook",
+          "instagram"
+        ],
+        "goal": "lead_gen",
+        "pillar": "Offer & Invite",
+        "trend": "Manchester schools return, Monday 4 January 2027",
+        "day": null,
+        "hook": "First school run of 2027. Twenty quiet minutes first.",
+        "concept": "A calm static lead ad (Lead ad C) for Manchester parents that opens on the first school morning of the new year, not on a product. A close-up of walk-in shower glass and brushed brass sits above a cream panel with a gold rule and a Cormorant headline. The offer handles the main objection directly: plan the walk-in shower in January, with the bath kept or not, designed and priced free before you pay anything. It runs from 26 December as retargeting to people who watched i1, i3 and i5, gets the most budget from Sunday 3 January into Monday 4 January, and sends every lead through a higher-intent Instant Form whose thank-you screen opens the studio.",
+        "why_it_works": "Manchester schools go back on Monday 4 January (manchester.gov.uk term dates). The ad lands the night before and that morning, when the queue for one bathroom is most real. The dossier's biggest objection is losing the only bath (Mumsnet threads, estate agent and retail guidance). This ad makes keeping the bath an option rather than a casualty, while Houzz data shows walk-in showers up 37% in search. Retargeting the December trend Reels means the form reaches people who have already watched the room come together. That raises lead quality, and the higher-intent form with a review screen and SMS verification raises it further. Comparable local showrooms in Stockport sell 3D design as an appointment. 'Free, no sign-up, from home tonight' is an honest difference, and we never need to name them. A static is also the cheapest creative to test and the easiest to read for the older Facebook homeowner. Meta frames late December to January as a lead-gen window ('Q5'), but treat that as background (October 2025 source).",
+        "scores": {
+          "reach": 42,
+          "business": 88,
+          "ease": 86,
+          "brand_fit": 93,
+          "overall": 80
+        },
+        "reel": null,
+        "slides": null,
+        "static_design": {
+          "headline": "First school run of 2027. Twenty quiet minutes first.",
+          "subline": "Plan your walk-in shower in January, with the bath kept or not. Designed and priced free, before you pay anything.",
+          "visual": "Tight, moody close-up of clear walk-in shower glass with water beading on it, a brushed gold rain head and thermostatic mixer in soft focus behind, a little steam, early-morning window light from one side. A child-sized hooded towel hangs out of focus on a heated towel rail at the frame edge. It is the only sign of a family: no child, no face, no identifiable customer home. Source: a fitted project photo with written permission [ADD: confirm permission] or a studio render. If the render is AI-generated or AI-assisted, apply Meta's AI label, because unlabelled realistic AI images now get fewer recommendations. Optional price chip in the image corner, Inter 11pt: 'Jaquar walk-in shower screen, laminated framed, £1,162 inc. VAT'. Use it only if that screen is the one pictured.",
+          "layout": "Master size 4:5 (1080 x 1350) for Instagram and Facebook feed, plus a 1:1 crop and a 9:16 Stories version with the top 250px and bottom 340px kept clear. The photo fills the top 58%. Below it is a cream (#F5F2ED) panel. A 1px brushed gold (#C5A16B) rule, 120px wide, sits centred at the top of the panel. Headline in Cormorant Garamond Medium, deep navy-teal (#081C26), two lines broken after '2027.' Subline in Inter Regular 16pt, teal (#174A5C), up to three lines. Footer in Inter 10pt, #8A6A3B: 'Design and supply UK-wide. Ask about fitting in your area.' The 'Bespoke Bathrooms' wordmark sits small, bottom right, in #081C26, never at the top. There is no button drawn in the image, because Meta's CTA button does that job. Keep the panel at least 40% empty space.",
+          "palette": [
+            "#F5F2ED",
+            "#081C26",
+            "#174A5C",
+            "#C5A16B",
+            "#E4C99B",
+            "#8A6A3B"
+          ]
+        },
+        "pinterest": null,
+        "moodboard_searches": [
+          "walk-in shower glass brass close up",
+          "family bathroom walk-in shower and bath",
+          "cream and gold minimal advert layout serif",
+          "steamy shower morning light moody"
+        ],
+        "caption": "First school run of 2027. Twenty quiet minutes first. A walk-in shower for you. The bath kept for the kids, or not. You decide once you've seen both.\nYour own room, designed both ways, every piece priced to the pound with VAT, inside the budget you set.\nFree, no sign-up. A designer checks stock and lead times before you pay anything.\nFrom Didsbury terraces to Prestwich semis, plan it in January. Design and supply UK-wide. Ask about fitting in your area. Start your free design below.",
+        "hashtags": [
+          "#bathroomdesign",
+          "#bathroomrenovation",
+          "#bespokebathroom",
+          "#3Ddesign",
+          "#walkinshower",
+          "#familybathroom",
+          "#manchesterhomes",
+          "#homerenovationuk"
+        ],
+        "cta": "Start your design: see your walk-in shower designed free, with the bath and without (Meta button: 'Sign up')",
+        "lead_capture": "Meta Instant Form, higher-intent type with a review screen. Intro headline: 'See your walk-in shower designed both ways'. Intro text: 'With the bath and without, priced to the pound with VAT. Free, no sign-up.' Questions: (1) Which room? Family bathroom / En-suite / Both. (2) Keep a bath? Yes / No / Not sure, show me both. (3) Roughly when? January to March / Spring / Later. (4) Budget? Under £8k / £8k to £15k / £15k to £30k / £30k+. (5) Postcode (so we can tell you whether we fit in your area). (6) Name, email, phone, with SMS verification on if the account has it. (7) Opt-in: 'I'd like a designer to call me.' Link the privacy policy [ADD: privacy policy URL]. Thank-you screen headline: 'Your studio is open.' Text: 'Start with your room size or a photo. A designer will be in touch to check stock and lead times.' Button: 'Open the free studio' linking to https://bespokebathroomsuk.co.uk. Follow-up: a designer calls or emails within one working day [ADD: confirm response time the team can keep], and fitting is answered only once coverage for the postcode is confirmed.",
+        "post_time": "Ad flight: pause or switch to soft brand content on Friday 25 December. Go live Saturday 26 December at 7.00am UK time. Run through Monday 28 December (substitute bank holiday). Raise the budget from Sunday 3 January at 7.00pm to Monday 4 January at 9.30am, then hold through January. Organic Instagram feed version: Sunday 3 January, 7.30pm.",
+        "production": "Design: one designer, about 2 hours in Figma or Canva for the 4:5, 1:1 and 9:16 sizes, plus one subline variant to test against ('Bath for the kids. Walk-in for you. See both, priced.'). Image: reuse a permitted fitted-project close-up or export a studio render (30 minutes). Props if shooting: spray bottle for water beads, kettle steam, a small hooded towel. Form build in Ads Manager: about 1 hour. Targeting: ad set 1 retargets 50% video viewers of i1, i3 and i5 (9 to 24 December) plus Instagram engagers of i2 and i6. Ad set 2 is broad or Advantage+ prospecting. Both use a geo radius over Manchester, Trafford, Stockport, Salford, Bury and Tameside, and exclude people who have already submitted the form. Before launch: [ADD: confirm whether Meta puts this in the Housing special ad category, which would restrict age and postcode targeting]; [ADD: confirm fitting coverage for Greater Manchester, and keep the footer wording until then]; [ADD: confirm how studio images are made, for AI labelling]. Make no safety or anti-slip claims anywhere in the ad or form. Do not promise a finished bathroom in January; the copy says 'plan'.",
+        "local_ad": {
+          "area": "Manchester and surrounding boroughs, school-run families",
+          "headline": "Twenty quiet minutes before school",
+          "primary_text": "First school run of 2027. Twenty quiet minutes first.\nFor Manchester families: see your walk-in shower designed with the bath and without, priced to the pound with VAT.\nFree, no sign-up. Design and supply UK-wide. Ask about fitting in your area.",
+          "cta_button": "Sign up",
+          "targeting": "Meta, Facebook first: a radius of about 15 to 20 miles around Manchester, covering Trafford, Stockport, Salford, Bury and Tameside. Ages 30 to 50, with interests in home improvement, bathroom design, interior design and parenting, if the option is still available. If the Housing special ad category applies, use all ages, an Advantage+ audience and the 15 mile minimum radius. The core audience is retargeting: 50% viewers of the i1 and i3 Reels and engagers with the i6 Wrapped post, plus a broad audience. Run from Saturday 26 December to Monday 4 January (Manchester schools return), with the budget concentrated from 1 to 4 January. Pause on 25 December. TikTok: the same geography and ages, using a still image or a 6-second motion version.",
+          "creative": "A static image in 4:5 for feeds, 1:1 as a backup, and a 9:16 version for Stories and TikTok. Cream (#F5F2ED) background with a brushed gold rule. The Cormorant Garamond headline reads 'First school run of 2027. Twenty quiet minutes first.' Beneath it sits a moody close-up of a walk-in shower with brass fittings and steam, and a folded towel on a heated rail. The Inter subline reads 'See it designed both ways. Free.' Small wordmark at the bottom. No people and no children. The Instant Form is the higher-intent type. Intro headline: 'See your walk-in shower designed both ways'. Intro text: 'With the bath and without, priced to the pound with VAT. Free, no sign-up.' It asks the 7 questions in the brief, links the privacy policy [ADD: privacy policy URL] and uses SMS verification if available. Thank-you screen: 'Your studio is open', with the button 'Open the free studio' linking to https://bespokebathroomsuk.co.uk. A designer follows up within [ADD: confirm response time the team can keep]."
+        }
+      },
+      {
+        "id": "i5",
+        "title": "5 stages of bath time with a toddler",
+        "format": "reel",
+        "platforms": [
+          "instagram",
+          "facebook",
+          "tiktok",
+          "youtube"
+        ],
+        "goal": "viral",
+        "pillar": "Designed in 3D",
+        "trend": "5 Stages of Being...",
+        "day": null,
+        "hook": "On screen at 0:00: \"5 stages of bath time with a toddler\" over a close-up of adult knees on cold tiles beside a rubber duck. Label: \"1. Kneeling on cold tiles\"",
+        "concept": "A warm, 14-second take on the '5 Stages of Being...' meme. Stages one to four run from calm to chaotic: kneeling on cold tiles, the jug, the flood, and your own shower that runs cold after 90 seconds. Stage five cuts to the free 3D studio, where a Manchester-style terrace bathroom is designed for both of you: the bath kept for the children and a walk-in shower added for the adults. It answers the biggest objection (losing the only bath), asks viewers to comment SHOWER, and builds the 50% video-viewer audience that i4 retargets from 26 December.",
+        "why_it_works": "New Engen's Instagram trends list (updated 4 December 2026) has '5 Stages of Being...' as a peaking format that runs on original audio, so a business account can use it without music licensing risk. Relatable parenting pain gets shares and 'this is me' comments, which builds reach and the video-viewer pool that the January Instant Form ads need. The payoff is the dossier's strongest business angle. Houzz shows 'walk-in showers' searches up 37%, but Mumsnet parents and estate-agent guidance push back on losing the only bath. Stage five says you don't have to choose and shows both, priced. Local showrooms sell 3D design as an appointment. This sells it as free, from the sofa, with no sign-up. The business score is below i1 to i4 because this is top-of-funnel, but the SHOWER keyword and the Facebook Instant Form give it a real path to enquiry.",
+        "scores": {
+          "reach": 80,
+          "business": 72,
+          "ease": 80,
+          "brand_fit": 78,
+          "overall": 76
+        },
+        "reel": {
+          "duration_seconds": 14,
+          "audio": "Original audio only. Use real bathroom sound: a tap filling the bath, a jug pour, a splash, a shower hiss that cuts to a sharp breath as it runs cold. Then near-silence at stage five, with soft room tone or a calm piano bed from Meta's licensed library. Do not use a trending commercial track. On TikTok, use a sound only if Creative Center marks it Approved for Business Use. Never record a child's voice.",
+          "shots": [
+            {
+              "time": "0:00-0:02",
+              "visual": "Low, tight shot of adult knees on pale, cold floor tiles at the side of a filling bath. A hand rests a rubber duck on the bath edge. Cool, slightly flat grade.",
+              "on_screen_text": "5 stages of bath time with a toddler\n1. Kneeling on cold tiles",
+              "voiceover": ""
+            },
+            {
+              "time": "0:02-0:04",
+              "visual": "An adult hand tips a plastic jug of water over the bath, catching the light. Framed so only the jug, the water and the bath edge are visible.",
+              "on_screen_text": "2. The jug",
+              "voiceover": ""
+            },
+            {
+              "time": "0:04-0:06",
+              "visual": "Water slops over the bath rim onto the tiles. A folded towel is dropped on the puddle and soaks through. The duck floats past.",
+              "on_screen_text": "3. The flood",
+              "voiceover": ""
+            },
+            {
+              "time": "0:06-0:09",
+              "visual": "An adult under a tired, dated shower head. Close-up of a hand under the spray as the steam thins, then the hand pulls back sharply.",
+              "on_screen_text": "4. Your own shower. 90 seconds. Then cold.",
+              "voiceover": ""
+            },
+            {
+              "time": "0:09-0:12",
+              "visual": "Hard cut and warm grade. Phone filming the free 3D studio on a laptop or iPad. A slow push-in on a long, narrow terrace-style bathroom with the bath kept against one wall and a glass walk-in shower at the far end. A product tag is visible, for example the Jaquar walk-in shower screen, laminated framed, £1,162, if it is used in the design.",
+              "on_screen_text": "5. Designed for both of you. Bath kept.\nA Manchester terrace, designed both ways",
+              "voiceover": "Keep the bath. Add the shower."
+            },
+            {
+              "time": "0:12-0:14",
+              "visual": "End card on deep navy-teal with a thin brushed-gold rule. The Bespoke Bathrooms wordmark sits small at the bottom.",
+              "on_screen_text": "See it with the bath and without. Priced to the pound. Free.\nComment SHOWER",
+              "voiceover": "See both, priced, before you choose."
+            }
+          ],
+          "edit_notes": "9:16, 14 seconds. Hard cuts on the natural sounds (pour, splash, cold-water breath). Stages one to four last about 2 seconds each and use a cooler, flatter grade. Stage five warms to cream, walnut and gold with a slow, controlled push-in. Stage numbers in Cormorant Garamond, cream #F5F2ED, on a navy-teal #081C26 lower band. Body text in Inter. Burn in subtitles for sound-off viewing and keep text inside the safe zones. Never show a child, a child's face or a customer's home. Hands, duck, jug and towels only, filmed in a team member's bathroom or a showroom with written permission. If the studio's room photographs are AI-generated or AI-assisted, apply Instagram's AI label (reach is limited for unlabelled realistic AI images since 2 December). Versions: (a) Instagram and TikTok end card says 'Comment SHOWER'. (b) Facebook ad version swaps the end card to 'Tap Learn more: see both, priced' and links to the Instant Form, geo-targeted to Greater Manchester. (c) YouTube Short end card says 'Free studio link in the pinned comment'. Add the small line 'Design and supply UK-wide. Ask about fitting in your area.' to every end card until Manchester fitting coverage is confirmed."
+        },
+        "slides": null,
+        "static_design": null,
+        "pinterest": null,
+        "moodboard_searches": [
+          "terraced house bathroom with bath and walk in shower",
+          "moody walk in shower brass rain head steam",
+          "rubber duck bath time close up aesthetic",
+          "narrow family bathroom layout bath and shower"
+        ],
+        "caption": "Stage 4 is the one nobody talks about. Bath time is for them. Your own shower is ninety seconds, then cold.\nYou don't have to choose. Keep the bath and add a walk-in shower.\nThe free 3D studio designs your room both ways, priced to the pound with VAT, before you decide. From Didsbury terraces to Prestwich semis, no sign-up needed. Comment SHOWER and we'll send the studio link and our planning checklist. Design and supply UK-wide. Ask about fitting in your area.",
+        "hashtags": [
+          "#bespokebathroom",
+          "#bathroomdesign",
+          "#bathroomrenovation",
+          "#walkinshower",
+          "#familybathroom",
+          "#ukbathrooms",
+          "#homerenovationuk",
+          "#manchesterhomes",
+          "#3Ddesign"
+        ],
+        "cta": "Comment SHOWER for the free 3D studio link (Facebook ad: tap Learn more to see both, priced)",
+        "lead_capture": "Instagram and TikTok: comment SHOWER. An automated DM (Manychat or Meta native) sends the free studio link first, plus the 'walk-in shower with young children' planning checklist ([PLAN] lead magnet). One follow-up after 24 hours: 'Want a designer to check it? Reply YES.' Facebook paid version: Meta Instant Form (higher intent, review screen) asking which room, 'Keep a bath? Yes / No / Not sure, show me both', timing, budget band, postcode and designer-call opt-in. The thank-you screen opens the studio. YouTube Short: studio link in the pinned comment. Save everyone who watches 50% from 10 to 24 December as the retargeting audience for i4 from Saturday 26 December.",
+        "post_time": "Thursday 10 December 2026, 20:15 UK (after bath and bedtime, when parents scroll). Boost the Facebook and Instagram version to Greater Manchester from Friday 11 to Thursday 24 December. Re-share to Stories on Friday 18 December, when Manchester schools break up.",
+        "production": "Small team, one phone, about 2 hours to film and 1.5 hours to edit. Props: rubber duck, plastic jug, two cream towels, a kneeling pad left out of shot, an older shower head for stage four (not a product we sell). Location: a team member's own bathroom with their written consent, or a showroom or fitted project with written permission. Adult hands and knees only, never a child. Stage five: in the studio, build a long, narrow terrace-style room with the bath kept and a walk-in shower added. Pick a budget inside the £1,000 to £100,000 range and screen-record a slow walk-around with the product tags and VAT-inclusive prices visible. Only show the £1,162 Jaquar screen tag if it is in that design. Check whether studio images need an AI label before posting. Before publishing: set up the SHOWER comment automation and the checklist PDF, and build the Facebook Instant Form. In Ads Manager, check whether the Housing special ad category applies. Confirm Greater Manchester fitting coverage [ADD] before any copy implies we fit locally."
+      },
+      {
+        "id": "i6",
+        "title": "Your family bathroom, Wrapped",
+        "format": "carousel",
+        "platforms": [
+          "instagram",
+          "facebook"
+        ],
+        "goal": "lead_gen",
+        "pillar": "Know Before You Renovate",
+        "trend": "2026 Wrapped carousel",
+        "day": null,
+        "hook": "Your family bathroom, Wrapped. 2026 edition.",
+        "concept": "A Wrapped-style carousel in navy-teal and gold that plays back the parent's year in the family bathroom: the bath tap running for 11 minutes, the jug, zero minutes alone. These are the viewer's own relatable 'stats', never brand numbers. Halfway through it turns into a planning guide for 2027: keep the bath or not, what it costs, when to plan and who fits it. It ends on '2027: designed before you pay a penny' and a comment keyword. Viewers who comment PLAN get the walk-in shower planning checklist and the free 3D studio link by DM. The same carousel then runs as a Manchester lead ad with an Instant Form from 26 December until about 3 January.",
+        "why_it_works": "New Engen's Instagram trends list (updated 4 December 2026) has the Wrapped carousel peaking until about 3 January, and it needs no audio, so a business account can use it safely. Recognition gets the swipe. Every parent of a toddler knows the jug and the kneeling towel, so slides 2 to 4 earn saves and shares without showing a child or a home. Slides 6 to 9 then answer the objections in the dossier in order. Losing the only bath (Mumsnet, estate agent guidance): design it both ways. Cost: budgets from £1,000 to £100,000 with VAT-inclusive prices, for example the £1,162 Jaquar screen. Timescales: a designer confirms lead times before you pay. Fitting: ask about your area. The PLAN keyword exchanges a useful checklist for a DM conversation, and the 24-hour 'Reply YES' follow-up passes warm leads to a designer. The post goes up on 13 December, before schools break up on 18 December, so it builds an engaged Manchester audience in time to retarget with lead forms from 26 December. That push peaks for the first school run on Monday 4 January.",
+        "scores": {
+          "reach": 62,
+          "business": 78,
+          "ease": 80,
+          "brand_fit": 82,
+          "overall": 76
+        },
+        "reel": null,
+        "slides": [
+          {
+            "slide": 1,
+            "headline": "Your family bathroom, Wrapped. 2026 edition.",
+            "body": "Swipe for your year in the room everyone queues for.",
+            "visual": "Deep navy-teal (#081C26) background. Large Cormorant Garamond headline in warm cream (#F5F2ED), with 'Wrapped' in brushed gold (#C5A16B). Overlapping rounded colour blocks in teal (#174A5C) and soft gold (#E4C99B) nod to the Wrapped layout without copying Spotify branding. Small 'Bespoke Bathrooms' wordmark bottom right, kept quiet."
+          },
+          {
+            "slide": 2,
+            "headline": "Top song: the bath tap. 11 minutes, on repeat.",
+            "body": "Played every evening at bath time. Still not quite warm enough at the end.",
+            "visual": "Moody close-up photo of a tap running into a white bath. Steam, low warm light, no people. Text sits in a cream (#F5F2ED) Wrapped-style card with '#1' in gold."
+          },
+          {
+            "slide": 3,
+            "headline": "Most-used item: the jug.",
+            "body": "Hair rinse. Tidal wave. Repeat. Runner-up: the towel you kneel on.",
+            "visual": "Hands only: an adult hand holding a plastic jug over bath water, a rubber duck floating and a folded cream towel on the floor. No child in shot. Teal (#174A5C) card overlay."
+          },
+          {
+            "slide": 4,
+            "headline": "Minutes alone in the bathroom: 0.",
+            "body": "Your own shower: 90 seconds, somewhere between the toast and the school bags.",
+            "visual": "Steamed-up glass with four toothbrushes in a cup in soft focus behind. A big '0' in gold (#C5A16B) Cormorant numerals fills half the slide."
+          },
+          {
+            "slide": 5,
+            "headline": "Top genre: the 7.40am queue.",
+            "body": "Two adults. Small children. One bath with a shower over it. One school run.",
+            "visual": "Flat graphic on navy-teal (#081C26): a minimal clock at 7.40 in gold line art, with a simple queue of four towel icons on hooks. Cream type."
+          },
+          {
+            "slide": 6,
+            "headline": "2027, question one: keep the bath?",
+            "body": "With little ones, a bath still earns its place. You don't have to choose blind. Design the room both ways in the studio, bath plus walk-in shower or one larger walk-in, and compare them side by side.",
+            "visual": "Two studio room photographs side by side of the same long, narrow terrace bathroom: version A keeps a bath and adds a walk-in shower, version B has one larger walk-in. Thin gold rule between them, labels 'With the bath' and 'Without'. Add an AI or render label if the studio images are AI-assisted."
+          },
+          {
+            "slide": 7,
+            "headline": "Question two: what will it cost?",
+            "body": "Set any budget from £1,000 to £100,000. Every product in your design is tagged and priced inside it, VAT included. For scale: a Jaquar walk-in shower screen, laminated framed, is £1,162.",
+            "visual": "Screen recording still of the studio's budget slider and a product tag reading 'Jaquar walk-in shower screen, laminated framed, £1,162'. Cream (#F5F2ED) background with the screen in a slim navy device frame."
+          },
+          {
+            "slide": 8,
+            "headline": "Question three: when?",
+            "body": "Plan in January. A designer confirms stock, lead times and delivery before you pay anything. Nothing is ordered until you approve it. One order, one delivery plan, so the bath doesn't arrive three weeks before the taps.",
+            "visual": "Close-up of the printable design sheet showing tile quantities, on a walnut surface with a brass pen and a brew. Warm, shallow focus."
+          },
+          {
+            "slide": 9,
+            "headline": "From Didsbury terraces to Prestwich semis.",
+            "body": "Drag your room to size or upload photos from the sofa. You get up to four photographs of your own room plus a 3D room you can walk around. Design and supply UK-wide. Ask about fitting in your area.",
+            "visual": "Studio render of a family bathroom with warm stone, walnut and gold: a Onsen Light Walnut vanity, a round Dell LED demister mirror and a walk-in shower with the bath kept. Small Manchester label in gold small caps: 'Designed for Manchester homes'."
+          },
+          {
+            "slide": 10,
+            "headline": "2027: designed before you pay a penny.",
+            "body": "Comment PLAN and we'll send the walk-in shower planning checklist and your free 3D studio link. No sign-up.",
+            "visual": "Deep navy-teal (#081C26) with a single brushed gold (#C5A16B) rule. Headline in cream Cormorant Garamond. 'Comment PLAN' in a gold-outlined pill. For the ad version, swap this line for 'Tap Get started to see yours, priced'."
+          }
+        ],
+        "static_design": null,
+        "pinterest": null,
+        "moodboard_searches": [
+          "wrapped style carousel design editorial",
+          "navy and gold serif typography instagram",
+          "family bathroom walk in shower and bath",
+          "moody brass bath tap close up"
+        ],
+        "caption": "Your 2026 in the family bathroom: one jug, one queue, zero minutes alone. 2027 can start differently. Design the room both ways, with the bath and without, and see every piece priced to the pound, VAT included.\nIt's free with no sign-up, from your sofa in Manchester or anywhere in the UK.\nA designer checks stock and lead times before you pay anything. Comment PLAN and we'll send the planning checklist and your free 3D studio link.",
+        "hashtags": [
+          "#bespokebathroom",
+          "#bathroomdesign",
+          "#bathroomrenovation",
+          "#walkinshower",
+          "#familybathroom",
+          "#manchesterhomes",
+          "#homerenovationuk",
+          "#ukbathrooms",
+          "#2026wrapped"
+        ],
+        "cta": "Comment PLAN for the checklist and your free 3D design link",
+        "lead_capture": "Organic: a comment keyword PLAN triggers an automated DM (Manychat or Meta's native tools). The first message has the free 3D studio link (https://bespokebathroomsuk.co.uk) and the walk-in shower planning checklist (the [PLAN] lead magnet). Twenty-four hours later, one follow-up: 'Want a designer to check it? Reply YES.' YES replies go to a designer. Paid: the same carousel runs as a Facebook and Instagram lead ad from Saturday 26 December to Sunday 3 January. Target Manchester plus a radius covering Trafford, Stockport, Salford, Bury and Tameside, and retarget people who engaged with the organic post and the December trend Reels. Use a higher-intent Instant Form asking: which room (family bathroom / en-suite / both), keep a bath? (yes / no / not sure, show me both), timing, budget band, postcode, and an opt-in for a designer call. The thank-you screen opens the studio.",
+        "post_time": "Organic: Sunday 13 December, 7.30pm UK, while Wrapped is peaking and before schools break up on Friday 18 December. Paid: promote from Saturday 26 December, 8pm UK, through Sunday 3 January, ahead of the first school run on Monday 4 January.",
+        "production": "Design: one designer builds 10 slides at 1080 x 1350 in Figma or Canva, with Cormorant Garamond headlines, Inter body and the brand palette (#081C26, #174A5C, #F5F2ED, #C5A16B, #E4C99B). About 3 hours. Photos (slides 2 to 4 and 8): shoot hands only in a team member's own bathroom with their permission, or on a styled set. Props: plastic jug, rubber duck, cream towels, four toothbrushes, a brass pen, the printed design sheet and a mug. Never show a child or a customer's home. About 1 hour on a phone in warm, low light. Studio assets (slides 6, 7 and 9): design one long, narrow terrace bathroom twice in the studio (with the bath and without) and screen-capture the budget slider and the £1,162 Jaquar screen tag. About 1 hour. Do not reuse i2's exact renders. Before posting: (1) Confirm how the studio images are made and add AI labels if they are AI-generated or AI-assisted (Instagram has limited reach for unlabelled realistic AI images since 2 December). (2) Write the [PLAN] checklist if it doesn't exist yet. It should cover bath or no bath, budget bands, lead times confirmed before paying, asking your designer about slip-rated trays and thermostatic mixers (claim no product spec until confirmed), and 'Ask about fitting in your area'. (3) Set up the PLAN keyword automation and test it. (4) For the ad, check in Ads Manager whether the Housing special ad category applies, as it limits age and postcode targeting. (5) Don't state or imply fitting in Manchester until coverage is confirmed [ADD: confirm fitting coverage for Greater Manchester]. (6) Check #2026wrapped and #manchesterhomes in the app before using them. The 'stats' on slides 2 to 5 are written as the viewer's own experience. Do not add brand figures, as proof is still [ADD].",
+        "local_ad": {
+          "area": "Manchester and surrounding boroughs",
+          "headline": "Your family bathroom, Wrapped",
+          "primary_text": "Your family bathroom, Wrapped. 2026 edition.\nMost-used item: the jug. Minutes alone in there: 0.\nManchester families, make 2027 the year it gets designed, with or without the bath, priced before you pay a penny.\nStart your free 3D design.",
+          "cta_button": "Sign up",
+          "targeting": "Meta: a radius of about 15 to 20 miles around Manchester, covering Trafford, Stockport, Salford, Bury and Tameside. Ages 28 to 50, with interests in home improvement, interior design, Pinterest and parenting, if available. If the Housing special ad category applies, use all ages, an Advantage+ audience and the 15 mile minimum radius. Retarget people who engaged with the organic Wrapped post, PLAN commenters and 50% viewers of the December trend Reels. Run from Saturday 26 December to Sunday 3 January, when the Wrapped format expires. TikTok: a photo-mode carousel with the same geography and ages.",
+          "creative": "A 4:5 carousel of 6 slides, with a 9:16 photo-mode version for TikTok. Use a Wrapped-style layout in brand navy-teal and gold, with no audio. The stats are the viewer's, not the brand's. Slide 1: 'Your family bathroom, Wrapped. 2026 edition.' Slide 2: 'Top song: the bath tap running for 11 minutes.' Slide 3: 'Most-used item: the jug.' Slide 4: 'Minutes alone in the bathroom: 0.' Slide 5: the studio screen showing a walk-in shower with the bath kept. Slide 6: '2027: designed before you pay a penny. Start free.' Use no brand stats until they are counted. Props only (a jug, a duck, towels), and no children's faces. The Instant Form is the higher-intent type, and its thank-you screen opens the studio."
+        }
+      },
+      {
+        "id": "i7",
+        "title": "Budget Ladder, family edition: one Prestwich-style semi, three budgets",
+        "format": "short",
+        "platforms": [
+          "youtube",
+          "instagram",
+          "tiktok"
+        ],
+        "goal": "lead_gen",
+        "pillar": "Designed in 3D",
+        "trend": "Evergreen (Budget Ladder signature series) on YouTube Shorts-first behaviour",
+        "day": null,
+        "hook": "One family bathroom. The bath stays. Three budgets. Which is which?",
+        "concept": "The same family bathroom in a typical semi is designed three times in the free 3D studio. All three versions keep the bath and add a walk-in shower, at three budgets [ADD: confirm the three figures from the studio]. Viewers put the three in order before the reveal, and then each one is shown priced to the pound with VAT included. The video ends with 'Set your own budget, free.' It sends viewers to the studio and also feeds the monthly long-form video 'Walk-in shower vs bath with a toddler (UK, 2027 prices)'.",
+        "why_it_works": "It tackles the two biggest family objections in one video. Parents on Mumsnet are split over losing the only bath, and estate agents expect families to have one, so every version here keeps it. National cost figures also vary widely: Checkatrade gives about £4,500 and Drench gives £5,000 to £8,000. Real studio totals with VAT included answer 'what will it cost' better than an average. Demand is there: Houzz UK reports searches for 'walk-in showers' up 37%. The guessing game gets people commenting, and comments become DESIGN keywords and studio clicks. YouTube's year-end report (1 December 2026) says this year's fast-growing channels were mostly Shorts-first with mixed formats, so a Short that leads into a long-form video matches how the platform is behaving now. Prestwich makes it local without overclaiming. Census 2021 counts 68,528 semi-detached homes in Manchester, the largest housing type, and a semi often has one family bathroom that has to work for everyone. Local showrooms in Stockport sell 3D design as part of an appointment. Our honest difference is that you need no appointment and no sign-up: you can design your own room tonight, from home.",
+        "scores": {
+          "reach": 66,
+          "business": 86,
+          "ease": 70,
+          "brand_fit": 92,
+          "overall": 82
+        },
+        "reel": {
+          "duration_seconds": 40,
+          "audio": "A calm voiceover from one of our designers, recorded on a phone in a quiet room. Under it, soft room tone and running water, with no music. If you want a music bed, use Meta's licensed library on Instagram, a track marked Approved for Business Use in TikTok Creative Center, or the YouTube Audio Library. Business accounts cannot use most commercial music.",
+          "shots": [
+            {
+              "time": "0:00-0:02",
+              "visual": "A three-way vertical split of the same bathroom render, shot from the same angle. Each version has the bath and a walk-in shower. The tiles are labelled A, B and C in gold.",
+              "on_screen_text": "One family bathroom. The bath stays. Three budgets. Which is which?",
+              "voiceover": "One family bathroom. The bath stays. Three budgets. Which is which?"
+            },
+            {
+              "time": "0:02-0:06",
+              "visual": "A screen recording of the studio: the room is dragged to size, then the budget slider, mood, metal finish and style are picked. The cursor moves slowly.",
+              "on_screen_text": "A typical semi layout, designed in our free 3D studio",
+              "voiceover": "Same room, same layout. Designed three times in our free studio."
+            },
+            {
+              "time": "0:06-0:12",
+              "visual": "Design A, full screen. A slow walk-around in the 3D room, from the doorway to the walk-in shower, then a pan to the bath.",
+              "on_screen_text": "A: [ADD: two-word mood, e.g. warm stone] · [ADD: metal finish] · walk-in shower + bath",
+              "voiceover": "A. [ADD: one line describing design A, e.g. Warm stone, brushed gold, a framed walk-in screen.]"
+            },
+            {
+              "time": "0:12-0:18",
+              "visual": "Design B, full screen, with the same walk-around path and angle as A so the differences are easy to see.",
+              "on_screen_text": "B: [ADD: mood] · [ADD: metal finish] · walk-in shower + bath",
+              "voiceover": "B. [ADD: one line describing design B.]"
+            },
+            {
+              "time": "0:18-0:24",
+              "visual": "Design C, full screen, with the same walk-around path and angle.",
+              "on_screen_text": "C: [ADD: mood] · [ADD: metal finish] · walk-in shower + bath",
+              "voiceover": "C. [ADD: one line describing design C.]"
+            },
+            {
+              "time": "0:24-0:27",
+              "visual": "Back to the three-way split with no prices. Hold it still.",
+              "on_screen_text": "Put them in order, lowest to highest. Comment before the reveal.",
+              "voiceover": "Put them in order. Comment your guess."
+            },
+            {
+              "time": "0:27-0:34",
+              "visual": "Each tile turns over, one by one, to show its studio price sheet with the products tagged and the total shown.",
+              "on_screen_text": "A: £[ADD: studio total] · B: £[ADD: studio total] · C: £[ADD: studio total]. Every piece priced to the pound, VAT included.",
+              "voiceover": "Every piece tagged and priced, VAT included. All inside the budget we set."
+            },
+            {
+              "time": "0:34-0:40",
+              "visual": "The studio's budget slider moves slowly from £1,000 to £100,000, then the shot settles on the start screen.",
+              "on_screen_text": "Set your own budget. Free, no sign-up. Design and supply UK-wide. Ask about fitting in your area.",
+              "voiceover": "Set your own budget, from a thousand to a hundred thousand pounds. It's free, with no sign-up. Link's pinned."
+            }
+          ],
+          "edit_notes": "9:16 format, burned-in captions. Labels A, B and C in Cormorant Garamond, brushed gold #C5A16B. Prices and body text in Inter, cream #F5F2ED, on a deep navy-teal #081C26 band. Shuffle the order of the three designs (for example, A is the middle budget, B the highest and C the lowest) so the guess is a real challenge. Keep the walk-around path and camera angle the same in all three designs. Show no price until 0:27. Hold the guess frame still for a full three seconds. Add a small cream lower-third at 0:02: 'Studio design of a typical semi layout. Not a customer's home.' If the studio's room photos are AI-generated or AI-assisted, apply the platform AI label, because Instagram has limited reach for unlabelled realistic AI images since 2 December. Platform end-cards: on YouTube, 'Link pinned in comments' plus the related-video link to the long-form. On Instagram and TikTok, swap the last voiceover line for 'Comment DESIGN and we'll send the link.' Export a 16:9 cut of shots 3 to 7 as a chapter for the long-form video."
+        },
+        "slides": null,
+        "static_design": null,
+        "pinterest": null,
+        "moodboard_searches": [
+          "family bathroom bath and walk in shower",
+          "semi detached bathroom renovation UK",
+          "warm stone bathroom brushed brass",
+          "walk in shower next to bath layout"
+        ],
+        "caption": "One family bathroom in a semi. The bath stays in all three.\nWe designed it three times in our free 3D studio. Each version has a walk-in shower, at three budgets.\nPut them in order before the reveal. Every piece is priced to the pound, VAT included.\nThen set your own budget, from £1,000 to £100,000. No sign-up.\nComment DESIGN and we'll send you the studio link.\nDesign and supply UK-wide. Ask about fitting in your area.",
+        "hashtags": [
+          "#bespokebathroom",
+          "#bathroomdesign",
+          "#walkinshower",
+          "#familybathroom",
+          "#bathroomrenovation",
+          "#3Ddesign",
+          "#homerenovationuk",
+          "#manchesterhomes",
+          "#prestwich"
+        ],
+        "cta": "Set your own budget and start your free 3D design (Comment DESIGN on Instagram and TikTok; link pinned on YouTube)",
+        "lead_capture": "YouTube: a pinned comment with the studio link, plus the related-video link to the long-form 'Walk-in shower vs bath with a toddler (UK, 2027 prices)'. Instagram: comment DESIGN triggers an automatic DM (Manychat or Meta's own tools). The first DM carries the studio link. A second message invites people to apply for 'Your Bathroom, Redesigned', and their photos are used only with written consent. One follow-up after 24 hours: 'Want a designer to check it? Reply YES.' TikTok: reply to each DESIGN comment and point to the link in bio, unless your automation tool is confirmed to support TikTok DMs. Paid, from Saturday 26 December to Monday 4 January: run the Instagram and Facebook cut as a Meta Instant Form lead ad (higher-intent form) in Manchester plus a radius covering Trafford, Stockport, Salford, Bury and Tameside. Retarget people who watched 50% of the December trend Reels. Form questions: which room / keep a bath? (Yes / No / Not sure, show me both) / roughly when / budget band / postcode / opt-in for a designer call. The thank-you screen opens the studio. Check the Housing special ad category in Ads Manager before you build audiences.",
+        "post_time": "Sunday 27 December 2026, 7.30pm UK, when families are planning between Christmas and New Year. Repost the Short on YouTube on Sunday 3 January 2027, 7.30pm, the night before Manchester schools go back.",
+        "production": "No filming of homes or people, so the team can make it this week. 1) In the studio, drag a typical semi family bathroom to size [ADD: room dimensions used]. Design it three times on the same layout, with the bath kept and a walk-in shower added each time. Suggested budgets that match the Instant Form bands: about £8,000, £15,000 and £30,000 [ADD: confirm the figures and use the real studio totals]. Use hero pieces only if the studio actually picks them, for example the Jaquar walk-in shower screen, laminated framed (£1,162), the Onsen Vanity Unit 2D W.120, Light Walnut (£950) or the Dell LED Mirror Demister Round 600 mm (£263.84). About 2 hours. 2) A designer checks each design, confirms stock, lead times and VAT-inclusive totals, and writes the three one-line descriptions. About 1 hour. 3) Screen-record the 3D walk-arounds and price sheets on a laptop at 60fps, following the same path each time. About 1 hour. 4) The designer records the voiceover on a phone in a quiet room. 15 minutes. 5) Edit in CapCut or Edits with brand fonts and colours. About 2 hours. 6) Set up the DESIGN automation, the YouTube pinned comment and the Meta Instant Form. About 1 hour. Rules: make no safety or anti-slip claims, and if asked, say 'ask your designer about tray finishes and thermostatic mixers'. Promise no January fitting dates. Never imply we fit in Manchester until coverage is confirmed [ADD: confirm fitting coverage for Greater Manchester]. Check the #manchesterhomes and #prestwich tags in-app before posting.",
+        "local_ad": {
+          "area": "North and south Manchester semis: Prestwich, Whitefield, Sale, Urmston, Stockport",
+          "headline": "Same bathroom, three budgets. Which?",
+          "primary_text": "One family bathroom. The bath stays. Three budgets. Which is which?\nWe designed a Prestwich-style semi three ways in the studio, every piece priced to the pound with VAT.\nSet your own budget, from £1,000 to £100,000, and start your free 3D design.",
+          "cta_button": "Sign up",
+          "targeting": "Meta: a radius of about 15 to 20 miles around Manchester, covering Trafford, Stockport, Salford, Bury and Tameside. If the Housing special ad category does not apply, weight the budget to semi-heavy districts: M25 (Prestwich), M45 (Whitefield), M33 (Sale), M41 (Urmston), SK7 and SK8 (Bramhall, Cheadle) and BL9 (Bury). Ages 32 to 55, with interests in home improvement, bathroom renovation, interior design and Houzz. If the Housing category applies, use all ages, an Advantage+ audience and the 15 mile minimum radius. Retarget 50% viewers of the December trend Reels. Run from Saturday 26 December to Monday 4 January. TikTok: the same geography, ages 30 to 50 and Home Improvement interests, linking to the studio.",
+          "creative": "The Budget Ladder short in 9:16 (Reels, TikTok), with a 4:5 feed cut, 20 to 25 seconds long. 0 to 2s: the hook text 'One family bathroom. The bath stays. Three budgets.' 2 to 15s: three studio renders of the same semi bathroom, each with a walk-in shower and the bath kept, labelled A, B and C. 15 to 20s: a pause on 'Which is which?' 20 to 25s: the reveal, with budgets [ADD: confirm the three budget figures from the studio] and tagged hero pieces, then the end card 'Set your own budget. Free.' Use a calm voiceover or original audio, and an AI label if the renders are AI-generated. The Instant Form is the higher-intent type, and its thank-you screen opens the studio. Check the Housing special ad category in Ads Manager before you build audiences."
+        }
+      },
+      {
+        "id": "i8",
+        "title": "Hotel-style walk-in shower for a family bathroom",
+        "format": "pin",
+        "platforms": [
+          "pinterest",
+          "instagram"
+        ],
+        "goal": "lead_gen",
+        "pillar": "Material & Mood",
+        "trend": "Pinterest Predicts 2027: Room Service",
+        "day": null,
+        "hook": "Hotel-style walk-in shower for a family bathroom",
+        "concept": "A set of keyword-led pins that bring back the walk-in shower you loved on holiday, redesigned for a house with small children: clear glass, a rain head, a low niche that keeps bath toys tidy, a higher one for your own things, and warm towels on a heated rail. In the main pin the bath stays in the room, which answers the biggest family objection before anyone raises it. Every pin links straight to the free 3D studio. An Instagram carousel version uses the same renders and ends on 'Comment HOTEL' to capture the lead now, while the pins keep collecting saves from spring planners.",
+        "why_it_works": "Pinterest Predicts 2027 was published on 8 December 2026 and names 'Room Service' (small hotel touches at home) as a trend. 'Hotel like bedroom' searches are up 70%. Predicts trends usually run for 6 to 12 months, so these pins will keep turning up in search through the January to spring planning season. Pinterest says Gen X and Boomers lead its home trends. That fits our 30 to 65 homeowner and includes older parents and the grandparents who help pay for renovations. Search demand is there: Houzz UK shows 'walk-in showers' up 37%. The dossier also shows parents on Mumsnet and estate agents pushing back on losing the only bath. Keeping the bath in the hero pin turns that objection into the selling point: 'keep the bath, add the walk-in, see both priced'. Pinterest users save months before they renovate, so a direct studio link catches people at the planning stage. The Instagram carousel adds a comment keyword for leads this week. Carousel engagers then join the Meta retargeting pool for the 26 December to 4 January Instant Form push.",
+        "scores": {
+          "reach": 62,
+          "business": 72,
+          "ease": 80,
+          "brand_fit": 93,
+          "overall": 75
+        },
+        "reel": null,
+        "slides": null,
+        "static_design": {
+          "headline": "Hotel-style walk-in shower for a family bathroom",
+          "subline": "Clear glass, a rain head and a low niche for the bath toys. The bath stays. Design yours free, priced to the pound.",
+          "visual": "Hero pin: a studio render of a long, narrow terrace-style family bathroom from the doorway. A walk-in shower with a clear Jaquar walk-in screen (laminated, framed, £1,162 VAT included) sits at the far end, with a rain head from the Showers range and brushed gold brassware. Two tiled niches: a low one holding three bath toys and a small jug, a higher one with amber glass bottles. A built-in bath runs along the side wall. Thick cream towels are folded on a heated towel rail, and one has a discreet gold monogram as a hotel touch. Warm stone tiles, walnut vanity, soft morning light. Variant pins from the same render: (2) a close-up of the two niches, with the overlay 'A niche at their height, one at yours'; (3) a towel rail and folded towel detail, with the overlay 'Warm towels, every morning'; (4) a semi en-suite version with no bath, titled for en-suite searches; (5) a Manchester variant on the terrace render, with the overlay 'Hotel-style walk-in shower for a terrace family bathroom'. No faces, no children, no customer homes.",
+          "layout": "Vertical 1000 x 1500 px (2:3). The render fills the top 68%. Below it, a cream panel with a thin brushed-gold rule across the top edge. Headline in Cormorant Garamond, deep navy-teal, two lines, left-aligned. Subline in Inter, teal, three short lines. Small 'Bespoke Bathrooms' wordmark in gold at bottom right, with 'Free 3D design. No sign-up.' in small Inter at bottom left. Keep the overlay text short enough to read at thumbnail size in the Pinterest feed.",
+          "palette": [
+            "#F5F2ED",
+            "#081C26",
+            "#174A5C",
+            "#C5A16B",
+            "#E4C99B",
+            "#8A6A3B"
+          ]
+        },
+        "pinterest": {
+          "pin_title": "Hotel-Style Walk-In Shower for a Family Bathroom (and Keep the Bath)",
+          "pin_description": "Hotel-style walk-in shower ideas for a family bathroom with young children. Clear glass, a rain shower head, a low niche that keeps bath toys tidy and a higher one for yours, plus warm towels on a heated towel rail. Keep the bath for bath time and add the walk-in shower for you. Design your own room free in our 3D studio: set a budget, upload photos, and see every product priced with VAT inside it. No sign-up. Ideas for terraces, semis and en-suites.",
+          "board": "Hotel-Style Bathrooms at Home",
+          "keywords": [
+            "hotel style bathroom",
+            "walk in shower ideas",
+            "family bathroom ideas",
+            "walk in shower and bath",
+            "bathroom with bath and shower",
+            "shower niche ideas",
+            "rain shower",
+            "heated towel rail",
+            "terrace bathroom ideas",
+            "UK bathroom ideas"
+          ],
+          "alt_text": "A narrow family bathroom with a walk-in shower behind clear framed glass at the far end, a rain shower head and brushed gold taps. Two tiled niches hold bath toys low down and glass bottles higher up. A built-in bath runs along one wall and cream towels hang on a heated towel rail. Warm stone tiles and a walnut vanity."
+        },
+        "moodboard_searches": [
+          "hotel walk in shower niche",
+          "family bathroom walk in shower and bath",
+          "boutique hotel bathroom brass rain shower",
+          "monogrammed towels bathroom styling"
+        ],
+        "caption": "The hotel shower you still think about. Redesigned for a house with a toddler in it. Clear glass. A rain head. A niche low enough for the bath toys, one high enough for yours.\nWarm towels on a heated rail. And the bath stays, if you want it to.\nDesign it both ways in our free 3D studio, every piece priced to the pound with VAT, before you choose. Comment HOTEL and we'll send the studio link and a planning checklist. Design and supply UK-wide. Ask about fitting in your area.",
+        "hashtags": [
+          "#bespokebathroom",
+          "#bathroomdesign",
+          "#bathroomideas",
+          "#walkinshower",
+          "#familybathroom",
+          "#hotelstylebathroom",
+          "#ukbathrooms",
+          "#homerenovationuk",
+          "#manchesterhomes"
+        ],
+        "cta": "Design your bathroom in 3D (free)",
+        "lead_capture": "Pinterest: every pin links straight to the studio (https://bespokebathroomsuk.co.uk) with a UTM per pin variant, e.g. utm_source=pinterest&utm_campaign=roomservice_familyshower. Instagram carousel: comment HOTEL and an automated DM (Manychat or Meta native) sends the studio link in the first message plus the [PLAN] walk-in shower with young children planning checklist, then one follow-up after 24 hours: 'Want a designer to check it? Reply YES.' Carousel engagers and HOTEL commenters go into a Meta custom audience for the Instant Form lead ad (26 December to 4 January). The form asks 'Keep a bath? Yes / No / Not sure, show me both' and collects a postcode to check fitting coverage.",
+        "post_time": "Pins: first set on Sunday 13 December, 8pm UK, then one fresh pin variant every Sunday evening (8pm to 9pm UK) through January. Instagram carousel version: Tuesday 15 December, 7.30pm UK.",
+        "production": "Time: about half a day for one person. (1) Build the room in the 3D studio: a long, narrow terrace family bathroom, mid-range budget (use the real studio budget and prices it produces; [ADD: confirm studio budget and total for this render]), warm stone mood, gold finish, walk-in shower at the far end, built-in bath along the side wall. Export up to four photographs. Then do a second version without the bath for the en-suite pin. (2) Design five pins in Canva or Figma using the layout above. Cormorant Garamond headlines, Inter body, brand palette. (3) Optional real-life detail shot on a phone: folded cream towels, one with a gold monogram, three bath toys in a niche or on a stone ledge in the showroom or a permitted fitted project. Hands only, no faces, no customer home without written permission. (4) Instagram carousel (6 slides, same renders): 'The hotel shower, at home. With a toddler.' / clear glass and rain head / two niches / warm towels on a heated rail / the bath stays, or not: see both priced / 'Comment HOTEL for the free studio link and a planning checklist.' (5) Local use: run the Manchester variant pin as a promoted pin if Pinterest Ads location options cover Greater Manchester (check in Ads Manager). Run the Instagram carousel as a Meta ad geo-targeted to Manchester plus Trafford, Stockport, Salford, Bury and Tameside. Before building audiences, check whether Meta places it in the Housing special ad category. Watch-outs: if the studio photographs are AI-generated or AI-assisted, add Pinterest's and Instagram's AI labels (Instagram has limited reach for unlabelled realistic AI images since 2 December). Make no anti-slip or 'safer for children' claims. Only show prices that match the website with VAT included (Jaquar screen £1,162). Use 'hotel-style', never 'luxury'. Do not imply fitting in Manchester; keep 'Ask about fitting in your area' on every version. Write the [PLAN] checklist before the carousel goes live. Check #manchesterhomes in the app before using it.",
+        "local_ad": {
+          "area": "Manchester and surrounding boroughs",
+          "headline": "A hotel-style shower. The bath stays.",
+          "primary_text": "The walk-in shower you loved on holiday, in your Manchester family bathroom.\nRain head, clear glass and a shelf at child height that stays tidy. The bath can stay too.\nSee it designed free, priced to the pound with VAT.",
+          "cta_button": "Sign up",
+          "targeting": "Meta: a radius of about 15 to 20 miles around Manchester, covering Trafford, Stockport, Salford, Bury and Tameside. Ages 30 to 60 (Pinterest says Gen X and Boomers lead the hotel-at-home trend), with interests in interior design, Pinterest, boutique hotels, spa and wellness, and home improvement. If the Housing special ad category applies, use all ages, an Advantage+ audience and the 15 mile minimum radius. Retarget carousel engagers and HOTEL commenters through a Meta custom audience. Run from 26 December to 4 January. TikTok: the same geography, ages 30 to 55, with Home Decor and Travel interests. Organic pins keep linking straight to the studio, using the UTM utm_source=pinterest&utm_campaign=roomservice_familyshower.",
+          "creative": "A 4:5 carousel of 4 slides, with a 9:16 slow push-in video version for Reels, Stories and TikTok. Slide 1: a hotel-style walk-in shower close-up with rain head, brass and steam, and the Cormorant headline 'Hotel-style walk-in shower for a family bathroom'. Slide 2: the Jaquar walk-in shower screen, laminated framed (£1,162). Slide 3: a wider view showing the bath kept in the same room, with plush towels on a heated rail. Slide 4: the studio screen with 'Design yours free.' Use studio renders only, with an AI label if needed, and make no safety or anti-slip claims. The Instant Form asks 'Keep a bath? Yes / No / Not sure, show me both' and collects a postcode to check fitting coverage. Its thank-you screen opens the studio."
+        }
+      }
+    ],
+    "days": null,
+    "local": {
+      "area": "Manchester and Greater Manchester (Trafford, Stockport, Salford, Bury, Tameside)",
+      "insights": [
+        "Housing stock (Census 2021, Manchester): 68,528 semi-detached, 60,020 terraced and 60,411 purpose-built flats. Greater Manchester's housing strategy says the stock is dominated by older terraces and suburban semis, with Victorian housing that needs updating.",
+        "Creative fit by home type (general observation, not sourced data): terraces have long, narrow rooms, often at the back, so show the walk-in and bath fitting together. Semis have a family bathroom plus an en-suite or box room, so put the walk-in in the en-suite and keep the family bath. City-centre and new-build flats (for example Victoria North, 15,000 planned homes) suit a walk-in instead of a bath, but are a smaller part of the family audience.",
+        "Property: the ONS provisional average price for Manchester is £255,000 (September 2026), up 1.4% in a year. Manchester led UK price growth over the decade (Rightmove, June 2026). 'Improve, don't move' is an inference, not a surveyed finding.",
+        "Thu 17 December: coldest night in the 14-day forecast, -2°C (forecast, may change). Use it as a 'cold tiles, cold mornings' hook for heated towel rails.",
+        "Fri 18 December: Manchester schools break up (council term dates). The morning bathroom queue grows as the house fills up.",
+        "Tue 22 December: most Manchester Christmas Markets close. Albert Square and Cathedral Gardens trade until Sun 3 January.",
+        "Fri 25 December: pause or soften ads. Sat 26 December and Mon 28 December (substitute bank holiday): launch the lead ads in Meta's post-holiday window ('Q5' framing dates from October 2025).",
+        "Thu 31 December and Fri 1 January 2027: New Year planning content, '2027: the year the bathroom gets designed'.",
+        "Mon 4 January 2027: Manchester schools return. This is the main lead-ad push ('First school run of 2027').",
+        "Comparable local brands: Stockport showrooms sell 3D design as part of an appointment. Our honest difference is no appointment and no sign-up: your own room, priced with VAT, from home tonight. Do not name or knock them. Local wet room and walk-in specialists in South Manchester and Stockport show demand for the category.",
+        "Local tags to check in-app before use (no verified volume found): #manchesterhomes, #manchesterinteriors, #didsbury, #chorlton, #stockport, #sale, #altrincham, #prestwich, #urmston.",
+        "Local copy cues: 'From Didsbury terraces to Prestwich semis'. Albert Square and the Stockport Viaduct as B-roll or references. A light touch of local speech is fine ('a brew while you design it'), with no caricature.",
+        "Local Facebook community and parents' groups: listen only, do not post ads, and follow each group's rules."
+      ],
+      "ad_targeting": "Meta: geo-target Manchester plus a radius covering Trafford, Stockport, Salford, Bury and Tameside. Use a broad or Advantage+ audience and let the family-focused creative do the steering, rather than narrow parent targeting. First, check in Ads Manager whether the campaign falls under the Housing special ad category (home repair can), which would restrict age, gender and postcode targeting. Sequence: 9 to 24 December, organic and boosted trend Reels (i1, i3, i5) to build 50% video-viewer audiences. 25 December, pause or soft brand content only. 26 December to 4 January, retarget viewers with Lead ads A, B and C (i1, i2, i4) on a higher-intent Instant Form with a postcode field, then keep running through January. Use 'Talk to a designer' only on retargeting to people who have started a design. TikTok: geo-target Greater Manchester for the In This Town and Wipe the Lens cuts, with the studio link as the destination.",
+      "hashtags": [
+        "#inthistown",
+        "#wipethelens"
+      ]
+    },
+    "watch_outs": [
+      "Fitting coverage for Greater Manchester is not confirmed [ADD: confirm fitting coverage]. No ad, caption or voiceover may say or imply 'we fit in Manchester'. Use 'Design and supply UK-wide. Ask about fitting in your area.' and collect a postcode in the form.",
+      "Before building any audience, check in Ads Manager whether Meta puts these lead ads in the Housing special ad category. If it does, age, gender and postcode targeting will be restricted.",
+      "Children: never show a child's face, and never show a customer's home without written permission. Use hands, bath toys and towels. Keep 5 Stages and In This Town warm, never mocking parents or Manchester terraces. Instagram's 8 December parent-safety launch means child-related content is closely watched.",
+      "No safety claims: do not say 'safer for children', 'anti-slip' or 'non-slip' unless product specs back them (ASA needs evidence, and BS EN 16165 has replaced older slip standards). Use 'Ask your designer about slip-rated trays and thermostatic mixers' [ADD: confirm slip ratings and thermostatic specs per product].",
+      "Audio: do not use 'Numbers', Wham! or other commercial tracks on business accounts. Use original audio (running water), voiceover or Meta's licensed library, and check 'Approved for Business Use' in TikTok Creative Center.",
+      "AI labels: since 2 December, Instagram has limited reach for realistic AI images that are missing a required label. Confirm how the studio creates its room photographs and label i1, i2, i3 and i7 renders if they are AI-generated or AI-assisted.",
+      "Prices must be VAT-inclusive and match the website: Jaquar walk-in shower screen, laminated framed, £1,162; Dell LED Mirror Demister Round 600 mm £263.84; Artize Stone Counter Top Basin £1,243. The i2 two-version totals and the i7 three budgets are [ADD] until pulled from the studio.",
+      "Timescales: say 'plan in January', never 'fitted by January'. Lead times are confirmed by a designer before payment.",
+      "Wrapped (i6) uses the viewer's relatable stats only. No brand stats, project counts or reviews, as all proof is still [ADD].",
+      "Comment-to-DM: the first DM must contain the studio link. Send only one follow-up after 24 hours. DESIGN entries for 'Your Bathroom, Redesigned' need written consent before any photo of a home is shown.",
+      "Do not copy competitors' discount-code language and do not name local showrooms. Use our own prices, not Checkatrade or other national averages.",
+      "Local hashtags are unverified: check each in-app before use. Do not post ads in Facebook community or parents' groups.",
+      "Copy rules: no em-dashes, no 'luxury' as a bare adjective (use 'hotel-style'), and no elevate, seamless or solutions."
+    ],
+    "sources": [
+      {
+        "title": "SocialPilot: TikTok trends December 2026",
+        "url": "https://www.socialpilot.co/blog/tiktok-trends"
+      },
+      {
+        "title": "Virlo: TikTok trends December 2026",
+        "url": "https://virlo.ai/trends/2026-12"
+      },
+      {
+        "title": "New Engen: Instagram trends (updated 4 Dec 2026)",
+        "url": "https://newengen.com/insights/instagram-trends/"
+      },
+      {
+        "title": "Real Simple via Yahoo: Pinterest Predicts 2027 (8 Dec 2026)",
+        "url": "https://www.yahoo.com/lifestyle/food-drink/articles/pinterest-just-revealed-2027-trend-110100131.html"
+      },
+      {
+        "title": "Pinterest Predicts about",
+        "url": "https://business.pinterest.com/pinterest-predicts/about/"
+      },
+      {
+        "title": "Particle: Pinterest Predicts 2027",
+        "url": "https://particle.news/story/pinterest-releases-its-predicts-2027-trend-report-with-21-fashion-and-beauty-looks"
+      },
+      {
+        "title": "YouTube Culture & Trends 2026",
+        "url": "https://blog.youtube/culture-and-trends/youtube-2026-top-creators-songs-podcasts-trends/"
+      },
+      {
+        "title": "Tubefilter: YouTube annual recap 2026",
+        "url": "https://www.tubefilter.com/2026/12/01/youtube-annual-recap-2026/"
+      },
+      {
+        "title": "Houzz: Showers get bigger during renovations",
+        "url": "https://www.houzz.co.uk/press/998/Showers-Get-Bigger-During-Renovations-Houzz-Study-Finds"
+      },
+      {
+        "title": "Houzz UK 2026 Emerging Trends",
+        "url": "https://www.houzz.co.uk/magazine/2026-houzz-uk-emerging-trends-report-stsetivw-vs~185312726"
+      },
+      {
+        "title": "Homes & Gardens: bathroom trends 2027",
+        "url": "https://www.homesandgardens.com/uk/decor/bathrooms/bathroom-trends-2027"
+      },
+      {
+        "title": "Homebuilding: bathroom trends",
+        "url": "https://www.homebuilding.co.uk/ideas/bathroom-trends"
+      },
+      {
+        "title": "JTP: bathroom trends set to define 2027",
+        "url": "https://bathroomandkitchenupdate.com/jtp-reveals-the-bathroom-trends-set-to-define-2027/"
+      },
+      {
+        "title": "Mumsnet: Do kids need a bath or will a shower do",
+        "url": "https://www.mumsnet.com/talk/property/2190841-Do-kids-need-a-bath-or-will-a-shower-do"
+      },
+      {
+        "title": "Bathroom Mountain: walk-in shower vs bathtub",
+        "url": "https://www.bathroommountain.co.uk/inspiration-and-advice/walk-in-shower-vs-bathtub/"
+      },
+      {
+        "title": "Drench: anti-slip ratings explained",
+        "url": "https://www.drench.co.uk/blog/latest-news/what-are-anti-slip-ratings-explained"
+      },
+      {
+        "title": "Sanctuary: anti-slip shower trays explained",
+        "url": "https://www.sanctuary-bathrooms.co.uk/guides/anti-slip-vs-slip-resistant-vs-non-slip-shower-trays-explained"
+      },
+      {
+        "title": "ContentGrip: Instagram AI disclosure and organic reach",
+        "url": "https://www.contentgrip.com/instagram-ai-disclosure-organic-reach/"
+      },
+      {
+        "title": "PPC Land: Instagram parent alerts",
+        "url": "https://ppc.land/instagrams-new-sextortion-alert-goes-to-the-parent-not-just-the-teen/"
+      },
+      {
+        "title": "Socialsamosa: Meta lead gen updates and Q5",
+        "url": "https://www.socialsamosa.com/news-2/meta-updates-lead-generation-tools-10609345"
+      },
+      {
+        "title": "Social Media Today: Meta lead gen updates",
+        "url": "https://www.socialmediatoday.com/news/meta-lead-gen-updates-ai-targeting-verification-crm-expansion/804301/"
+      },
+      {
+        "title": "Manchester City Council: school term dates",
+        "url": "https://www.manchester.gov.uk/termdates"
+      },
+      {
+        "title": "Visit Manchester: What's on this Christmas",
+        "url": "https://www.visitmanchester.com/whats-on/whats-on-this-christmas-in-manchester/"
+      },
+      {
+        "title": "Day Out With The Kids: Manchester Christmas Markets",
+        "url": "https://www.dayoutwiththekids.co.uk/hub/things-to-do/manchester-christmas-markets"
+      },
+      {
+        "title": "14caster: Manchester forecast",
+        "url": "https://www.14caster.com/united-kingdom/manchester"
+      },
+      {
+        "title": "Met Office: Manchester forecast",
+        "url": "https://weather.metoffice.gov.uk/forecast/gcw2hzs1u"
+      },
+      {
+        "title": "Manchester Census 2021 housing summary",
+        "url": "https://www.manchester.gov.uk/info/500388/census_2021/8582/census_2021_-_housing_summary"
+      },
+      {
+        "title": "Greater Manchester housing strategy 2019 to 2024",
+        "url": "https://greatermanchester-ca.gov.uk/media/2257/gm-housing-strategy-2019-2024.pdf"
+      },
+      {
+        "title": "ONS: Manchester house prices",
+        "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/E08000003"
+      },
+      {
+        "title": "Mortgage Solutions: Manchester tops decade of house price growth",
+        "url": "https://www.mortgagesolutions.co.uk/mortgage-news/2026/06/16/manchester-tops-decade-of-house-price-growth-with-60-inflation/"
+      },
+      {
+        "title": "Victoria North, Manchester",
+        "url": "https://en.wikipedia.org/wiki/Victoria_North,_Manchester"
+      },
+      {
+        "title": "The Bathroom Showroom Stockport",
+        "url": "https://www.bathrooms.com/branch/9172"
+      },
+      {
+        "title": "ECPC Bathrooms (Heaton Moor and Cheadle)",
+        "url": "https://www.trustatrader.com/traders/ecpc-bathrooms-wetroom-specialists-heaton-moor-and-cheadle"
+      }
+    ],
+    "top_picks": [
+      "i1",
+      "i2",
+      "i7"
+    ]
+  },
+  "dossier": "# Research dossier: walk-in shower lead ads for young families, Manchester, January renovations\n\n**Bespoke Bathroom UK. Researched Wednesday 9 December 2026.**\n\n**Summary for the team:**\n- **The biggest objection is losing the bath.** Parents and estate agents push back hard on taking out the only bath when children are small. Ads that say \"rip out the bath\" will lose these families. Ads that say \"see your walk-in shower designed both ways, with the bath and without, priced, before you decide\" give us a hook no one else has. It is also an honest one.\n- **January leads come in through the free studio.** The best path is a Meta Instant Form or a comment keyword. Both lead to the free studio, and a designer follows up. Fitting is a separate question (see the next point).\n- **We don't know if the fitting team covers Manchester.** The Brand Brain doesn't say. Every Manchester ad should sell the free 3D design and supply, which are UK-wide. Fitting should be phrased as \"Ask about fitting in your area\" until someone confirms the area. **[ADD: confirm fitting coverage for Greater Manchester]**\n\n---\n\n## Trends\n\nBusiness score means how directly the trend can produce an enquiry. I weighted it most, as you asked.\n\n### 1. Pinterest Predicts 2027: \"Room Service\" (hotel-style home)\n- **Platforms:** Pinterest first, then Instagram carousels and Facebook\n- **Kind:** Aesthetic and search trend\n- **What it is:** Small hotel touches at home, such as plush towels and monogrammed linens.\n- **Evidence:** The report was published 8 December 2026. \"Hotel like bedroom\" searches are up 70% and \"door tassel\" up 215%. Pinterest says Gen X and Boomers lead the home trends, which matches our core 30 to 65 homeowner.\n- **How we use it:** \"The hotel shower, at home, with a toddler.\" Carousel: the walk-in shower you loved on holiday, redesigned for a family bathroom, with the glass, rain head and a shelf at child height that stays tidy. Pins titled \"Hotel-style walk-in shower for a family bathroom\" link to the studio.\n- **Lead mechanic:** Pin and carousel go to the studio. The final slide says \"Comment HOTEL and we'll send the free studio link and a planning checklist\".\n- **Scores:** brand fit 90, business 75\n- **Momentum:** Rising, just announced. Lifespan: 6 to 12 months (Pinterest Predicts trends usually run through the year).\n- **Sources:** [Real Simple via Yahoo](https://www.yahoo.com/lifestyle/food-drink/articles/pinterest-just-revealed-2027-trend-110100131.html), [Pinterest Predicts about](https://business.pinterest.com/pinterest-predicts/about/), [Particle summary](https://particle.news/story/pinterest-releases-its-predicts-2027-trend-report-with-21-fashion-and-beauty-looks)\n\n### 2. Pinterest Predicts 2027: \"Ancient Abodes\" (stone, plaster, patina)\n- **Platforms:** Pinterest, Instagram, YouTube Shorts\n- **Kind:** Aesthetic\n- **What it is:** Homes that look centuries old, with raw plaster, exposed stone and weathered metals.\n- **Evidence:** Published 8 December 2026. \"Integrated stone sink\" searches are up 85% and \"rust patina\" up 320%.\n- **How we use it:** A Material & Mood post that fits Manchester's Victorian terraces. Reel: a slow push-in on the Artize Stone Counter Top Basin in Bottocino Classico Beige (£1,243), then a stone-look walk-in shower wall. Hook: \"Your terrace is 120 years old. Let the bathroom look like it belongs.\" (This is general framing. Do not state a build year for a viewer's house.)\n- **Lead mechanic:** Shop the look, then \"Start your design\".\n- **Scores:** brand fit 92, business 60 (it builds saves more than leads, so use it as retargeting fuel)\n- **Momentum:** Rising. Lifespan: 6 to 12 months.\n- **Sources:** [Real Simple via Yahoo](https://www.yahoo.com/lifestyle/food-drink/articles/pinterest-just-revealed-2027-trend-110100131.html)\n\n### 3. \"Wipe the Lens\" reveal (#wipethelens)\n- **Platforms:** TikTok (live now), reaching Reels within one to two weeks\n- **Kind:** Transition format\n- **What it is:** A blurry \"before\" gets wiped clean to show the \"after\".\n- **Evidence:** It is listed in SocialPilot's TikTok trends for 1 to 10 December 2026.\n- **How we use it:** This is the strongest fit for the brand. Film a steamed-up mirror. A hand wipes it and the reflection shows the new walk-in shower. Version two: the Dell LED Mirror Demister Round 600 mm (£263.84) clears by itself, a quiet product moment. On-screen text: \"The 7.40am school run. One shower, no queue for the bath.\" Use original audio: running water, then quiet.\n- **Lead mechanic:** \"Comment SHOWER and we'll DM you the free 3D studio link.\" In ads, the same clip runs as the creative with an Instant Form.\n- **Scores:** brand fit 95, business 85\n- **Momentum:** Rising on TikTok. Lifespan: 2 to 4 weeks as a trend, evergreen as a format.\n- **Sources:** [SocialPilot TikTok trends](https://www.socialpilot.co/blog/tiktok-trends)\n\n### 4. \"5 Stages of Being…\" (original audio)\n- **Platforms:** Instagram Reels, Facebook Reels, TikTok\n- **Kind:** Meme format\n- **What it is:** Five numbered clips that go from confident to chaotic, kept under 15 seconds. Original audio is usually allowed for business accounts.\n- **Evidence:** New Engen's Instagram trends list, updated 4 December 2026.\n- **How we use it:** \"5 stages of bath time with a toddler in a bath you never use for yourself\": (1) kneeling on cold tiles (2) the jug (3) the flood (4) your own shower, 90 seconds, cold (5) a walk-in shower designed for both of you. Show hands, a rubber duck and towels, never a child's face. It ends on the studio screen.\n- **Lead mechanic:** Comment SHOWER to get the DM. The Facebook version links to the lead form.\n- **Scores:** brand fit 78 (keep it warm, not slapstick), business 80\n- **Momentum:** Peaking. Lifespan: 1 to 3 weeks.\n- **Sources:** [New Engen Instagram trends](https://newengen.com/insights/instagram-trends/)\n\n### 5. \"Dear Santa, I'm a…\" wishlist joke\n- **Platforms:** Instagram Reels, Facebook, TikTok\n- **Kind:** Seasonal meme\n- **What it is:** A holiday wishlist joke. The last line is something that doesn't come in sizes. The licensed sound is the Wham! instrumental, but original audio versions exist.\n- **Evidence:** New Engen, updated 4 December 2026.\n- **How we use it:** \"Dear Santa. I'm a 1200 mm walk-in shower, a heated towel rail, and twenty minutes alone.\" Text on a slow shot of glass and brass. Use original audio or a voiceover only.\n- **Lead mechanic:** \"Santa's busy. The studio's free\" goes to the studio link. This is a light top-of-funnel post. Retarget its viewers with the January lead ad.\n- **Scores:** brand fit 75, business 60\n- **Momentum:** Peaking. **Lifespan: until about 24 December only.**\n- **Sources:** [New Engen](https://newengen.com/insights/instagram-trends/)\n\n### 6. \"2026 Wrapped\" carousel\n- **Platforms:** Instagram carousels, Facebook\n- **Kind:** Year-end format\n- **What it is:** A Spotify Wrapped-style carousel of year-end stats. It needs no audio, so business accounts can use it safely.\n- **Evidence:** New Engen, 4 December 2026.\n- **How we use it:** \"Your family bathroom, Wrapped.\" The stats are the viewer's own, not invented ones: \"Top song: the bath tap running for 11 minutes. Most-used item: the jug. Minutes alone in the bathroom: 0.\" The last slide says \"2027: designed before you pay a penny.\" **Do not publish brand stats unless they are counted** (Brand Brain proof is still [ADD]).\n- **Lead mechanic:** Comment PLAN to receive the bathroom planning checklist and the studio link.\n- **Scores:** brand fit 82, business 78\n- **Momentum:** Peaking. Lifespan: until about 3 January.\n- **Sources:** [New Engen](https://newengen.com/insights/instagram-trends/)\n\n### 7. \"In This Town\" stories (#inthistown)\n- **Platforms:** TikTok (rising), then Reels and Facebook\n- **Kind:** Local storytelling format\n- **What it is:** Creators open with a deadpan \"In this town…\" premise. Local businesses tie the story to their location.\n- **Evidence:** SocialPilot lists #inthistown as rising (1 to 10 December 2026), and the \"Numbers\" sound behind it is rising with 435.2K videos. Check the sound is approved for business use in Creative Center. Otherwise use a voiceover.\n- **How we use it:** The best local hook for Manchester. \"In this town, every terrace has a bathroom at the back of the kitchen, a bath nobody likes, and a shower that's really a hose.\" Cut to a long, narrow terrace room redesigned with a walk-in shower and the bath kept. Do not say \"we fit in Manchester\" unless that is confirmed.\n- **Lead mechanic:** \"Design your own, free, from your sofa\" goes to the studio. The Facebook version links to the lead form, targeted to Greater Manchester.\n- **Scores:** brand fit 74 (keep it warm, not mocking), business 82\n- **Momentum:** Rising. Lifespan: 2 to 4 weeks.\n- **Sources:** [SocialPilot TikTok trends](https://www.socialpilot.co/blog/tiktok-trends), [Virlo December tracker](https://virlo.ai/trends/2026-12)\n\n### 8. Wrapping Paper Reveal\n- **Platforms:** Reels, TikTok\n- **Kind:** Seasonal reveal\n- **What it is:** Hands tear through festive paper to reveal a product or offer in 6 to 12 seconds. No set sound is needed.\n- **Evidence:** New Engen, 4 December 2026.\n- **How we use it:** Hands tear cream and gold paper (brand colours) to show an iPad with a walk-in shower render. Text: \"The best present this year is a plan.\" This works as a Screen to Room teaser.\n- **Lead mechanic:** \"Start your design\" via the studio link. Comment DESIGN to request a \"Your Bathroom, Redesigned\" feature.\n- **Scores:** brand fit 80, business 70\n- **Momentum:** Peaking. Lifespan: until 25 December.\n- **Sources:** [New Engen](https://newengen.com/insights/instagram-trends/)\n\n### 9. Walk-in showers and wet rooms rising, but families keep a bath (search and editorial trend)\n- **Platforms:** YouTube (search), Pinterest, Facebook\n- **Kind:** Category demand signal\n- **What it is:** Walk-in showers and wet rooms are growing, while families are told to keep at least one bath.\n- **Evidence:** Houzz UK search data shows \"walk-in showers\" up 37% and \"wet rooms\" up 19%. In the 2025 UK study, 58% of renovators enlarged their shower and 29% chose low-threshold walk-ins. The 2026 Houzz coverage says baths still matter. UK 2027 forecasts from Homes & Gardens, Homebuilding and JTP call out functional zoning and say built-in baths are back. On Mumsnet, parents are split over losing the only bath. Retail and estate guidance says families expect one.\n- **How we use it:** This is the core lead-ad angle: **\"Walk-in shower or keep the bath? See both, priced, before you choose.\"** YouTube Short plus a monthly long-form: \"Walk-in shower with young children: what to plan\".\n- **Lead mechanic:** Instant Form question: \"Keep the bath? Yes / No / Not sure, show me both.\"\n- **Scores:** brand fit 95, business 95\n- **Momentum:** Steady and rising. Lifespan: evergreen.\n- **Sources:** [Houzz press](https://www.houzz.co.uk/press/998/Showers-Get-Bigger-During-Renovations-Houzz-Study-Finds), [Houzz UK 2026 emerging trends](https://www.houzz.co.uk/magazine/2026-houzz-uk-emerging-trends-report-stsetivw-vs~185312726), [Stacker 2026 bathroom trends](https://stacker.com/stories/home-garden/room-unwind-8-biggest-bathroom-trends-2026), [Homes & Gardens 2027](https://www.homesandgardens.com/uk/decor/bathrooms/bathroom-trends-2027), [Homebuilding 2027](https://www.homebuilding.co.uk/ideas/bathroom-trends), [JTP 2027](https://bathroomandkitchenupdate.com/jtp-reveals-the-bathroom-trends-set-to-define-2027/), [Mumsnet thread](https://www.mumsnet.com/talk/property/2190841-Do-kids-need-a-bath-or-will-a-shower-do), [Bathroom Mountain](https://www.bathroommountain.co.uk/inspiration-and-advice/walk-in-shower-vs-bathtub/)\n\n### 10. YouTube: Shorts-first channels that mix formats\n- **Platforms:** YouTube\n- **Kind:** Platform behaviour\n- **What it is:** YouTube's year-end report says this year's fast-growing newcomers were mostly Shorts-first and mixed their formats.\n- **Evidence:** YouTube Culture & Trends report, 1 December 2026, and Tubefilter, 1 December 2026.\n- **How we use it:** Cut every Reel above into a Short. Pin a comment linking to the studio. Then build one long-form video that answers search: \"Walk-in shower vs bath with a toddler (UK, 2027 prices)\".\n- **Scores:** brand fit 85, business 65\n- **Sources:** [YouTube blog](https://blog.youtube/culture-and-trends/youtube-2026-top-creators-songs-podcasts-trends/), [Tubefilter](https://www.tubefilter.com/2026/12/01/youtube-annual-recap-2026/)\n\n**Dropped:**\n- Kung Fu bottle stack and the \"Housewife\" choreo: they look cheap and need licensed audio.\n- \"My Moon My Man\": a couples format, a weak fit.\n- Brr baskets: gifting, not relevant.\n\n---\n\n## Moments in the window\n\n| Date | Moment | Use |\n|---|---|---|\n| Wed 9 to Sat 12 Dec | Hanukkah (4 to 12 Dec) | Not core. Optional warm greeting only. |\n| Now to about 24 Dec | \"Dear Santa\", Wrapping Paper and Wrapped formats live | Top-of-funnel posts that feed retargeting audiences |\n| Thu 17 Dec | Coldest night in the 14-day forecast, -2°C in Manchester (forecast, may change) | \"Cold tiles, cold mornings\" hook for heating and towel rails |\n| **Fri 18 Dec** | Manchester schools break up (council dates) | Busy-family pain: the morning queue starts again when the house fills up |\n| Tue 22 Dec | Most Manchester Christmas Markets close. Albert Square and Cathedral Gardens trade to Sun 3 Jan | Local reference: \"After the markets, before the school run\" |\n| Fri 25 Dec | Christmas Day | Pause ads, or switch to soft brand content |\n| Sat 26 Dec and Mon 28 Dec (substitute bank holiday) | Boxing Day, sales browsing | Meta's \"Q5\" begins: launch the lead ads |\n| Thu 31 Dec | New Year's Eve (Warehouse Project, Freight Island and others) | \"2027: the year the bathroom gets designed\" |\n| Fri 1 Jan 2027 | New Year's Day | Resolution-planning content |\n| **Mon 4 Jan 2027** | Manchester schools return | The best lead-ad push: \"First school run of the year\" |\n| Mon 18 Jan 2027 | Blue Monday (my calculation: third Monday; not confirmed by a source) | \"Quiet mornings\" spa and walk-in content |\n\n**Meta \"Q5\":** Meta describes late December through January as a post-holiday window for lead generation. That framing is from October 2025, not this month, so treat it as background.\n\nSources: [Manchester term dates](https://www.manchester.gov.uk/termdates), [Visit Manchester Christmas](https://www.visitmanchester.com/whats-on/whats-on-this-christmas-in-manchester/), [Day Out With The Kids](https://www.dayoutwiththekids.co.uk/hub/things-to-do/manchester-christmas-markets), [14caster forecast](https://www.14caster.com/united-kingdom/manchester), [Met Office](https://weather.metoffice.gov.uk/forecast/gcw2hzs1u), [DesignMyNight NYE](https://www.designmynight.com/manchester/whats-on/new-years-eve-events-manchester), [Skiddle NYE](https://www.skiddle.com/whats-on/Manchester/new-years-eve-events/), [Socialsamosa, Q5](https://www.socialsamosa.com/news-2/meta-updates-lead-generation-tools-10609345)\n\n---\n\n## Local signals for Manchester\n\n**Housing stock:**\n- Census 2021 counts in Manchester: 68,528 semi-detached homes, 60,020 terraced and 60,411 purpose-built flats.\n- Greater Manchester's housing strategy says the stock is dominated by older terraces and suburban semis, with Victorian housing that needs updating.\n- **Creative implications:**\n  - Terraces: long, narrow rooms, often at the back. Show the walk-in shower and bath both fitting in one room.\n  - Semis: family bathroom plus a box room or en-suite. Offer a walk-in shower in the en-suite and keep the family bath.\n  - City-centre and new-build flats (for example the Victoria North programme of 15,000 planned homes): walk-in shower instead of a bath. This is a smaller part of the family audience.\n- **Caveat:** the room layouts above are general observation, not sourced data.\n\n**Property:**\n- The ONS provisional average for Manchester is £255,000 (September 2026), up 1.4% in a year.\n- Manchester led UK price growth over the decade (Rightmove, June 2026).\n- Possible angle: \"improve, don't move\" for families who have outgrown the bathroom but not the house. That is an inference; there's no Manchester survey behind it.\n\n**Local news:**\n- Moss Side plans for 64 homes (Manchester Evening News, 2 December 2026).\n- These are context only. There's nothing to post about.\n\n**Searches and hashtags:**\n- I found no verified volume data. Suggested tags to check in-app before use: #manchesterhomes, #manchesterinteriors, #didsbury, #chorlton, #stockport, #sale, #altrincham, #prestwich, #urmston, plus core and UK tags.\n- On Facebook, local groups (area community and parents' groups) are a place for the brand to listen, not to post ads. Follow each group's rules.\n\n**Making it feel local, without overclaiming:**\n- Place names in copy: \"From Didsbury terraces to Prestwich semis\".\n- Landmarks for B-roll or reference: Albert Square, the Stockport Viaduct.\n- A light touch of local speech is fine (\"a brew while you design it\"). Avoid caricature.\n\n**Ad targeting ideas:**\n1. Meta geo: Manchester plus a radius covering Trafford, Stockport, Salford, Bury and Tameside.\n2. Broad or Advantage+ audience, steered by creative that speaks to young families, rather than relying on narrow parent targeting. Check which detailed targeting options are still available in your account.\n3. **Check whether Meta puts this campaign in the Housing special ad category** (home repair can fall under it). If it does, age, gender and postcode targeting will be restricted. Verify this in Ads Manager. I didn't confirm it.\n4. Retarget: 50% video viewers of the trend Reels from 9 to 24 December, then serve the lead form from 26 December to 4 January.\n\nSources: [Manchester Census 2021 housing](https://www.manchester.gov.uk/info/500388/census_2021/8582/census_2021_-_housing_summary), [GM housing strategy vision](https://greatermanchester-ca.gov.uk/media/1714/gm_vision_full.pdf), [GM housing strategy 2019 to 2024](https://greatermanchester-ca.gov.uk/media/2257/gm-housing-strategy-2019-2024.pdf), [ONS Manchester](https://www.ons.gov.uk/visualisations/housingpriceslocal/E08000003), [Mortgage Solutions](https://www.mortgagesolutions.co.uk/mortgage-news/2026/06/16/manchester-tops-decade-of-house-price-growth-with-60-inflation/), [RatedNews / MEN](https://www.ratednews.com/article/derelict-and-abandoned-this-manchester-building-could-soon-b-bf07a102), [Victoria North](https://en.wikipedia.org/wiki/Victoria_North,_Manchester)\n\n---\n\n## What is working for comparable brands\n\nThese are formats only. Evidence was thin, and I couldn't view competitors' Reels directly.\n\n- **Local showrooms sell 3D design as an appointment.** The Bathroom Showroom in Stockport says 3D design is part of every appointment. Easy Bathrooms reviewers mention being shown the room in their Stockport showroom. Our honest difference: **no appointment and no sign-up**. You get your own room, priced with VAT, from home tonight. Don't name or knock them.\n- **Specialists lead with wet rooms and walk-in showers.** ECPC focuses on wet rooms and walk-in showers across South Manchester and Stockport. That confirms local demand for the category.\n- **National retailers lead with price and codes.** Victorian Plumbing's anti-slip tray pages show discount codes. We should not copy that discount language.\n- **Format guidance (2026 trade guides):** short before-and-after clips, quick tips and a real face on camera work best. A Reel that does well on TikTok usually does well on Instagram too.\n- **Cost content:**\n  - National cost figures vary. Checkatrade's 2026 average is about £4,500 for a bathroom, and Drench gives £5,000 to £8,000.\n  - Walk-in shower installs are quoted from about £1,100 (Checkatrade) to £1,500 to £4,000 (Less).\n  - Our studio budget range (£1,000 to £100,000) and real VAT-inclusive prices answer \"what will it cost\" better than averages.\n  - Use our own figures, not theirs.\n\nSources: [The Bathroom Showroom Stockport](https://www.bathrooms.com/branch/9172), [Trustpilot Easy Bathrooms](https://uk.trustpilot.com/review/easybathrooms.com/6a5488597ea932a2523e84f3), [ECPC](https://www.trustatrader.com/traders/ecpc-bathrooms-wetroom-specialists-heaton-moor-and-cheadle), [Victorian Plumbing anti-slip trays](https://www.victorianplumbing.co.uk/shower-enclosures/anti-slip-shower-trays), [Metricool](https://metricool.com/social-media-marketing-for-plumbers/), [Socialync](https://www.socialync.io/blog/social-media-for-plumbers), [Checkatrade cost](https://www.checkatrade.com/blog/cost-guides/bathroom-remodel-cost/), [Checkatrade walk-in](https://www.checkatrade.com/blog/cost-guides/cost-of-walk-in-shower-installation/), [Less](https://less.co.uk/home-improvements/bathrooms/cost), [Drench cost](https://www.drench.co.uk/blog/buying-guides/how-much-does-a-new-bathroom-cost)\n\n---\n\n## Lead-gen angles\n\n### The offer (one action)\n**\"See your walk-in shower designed, with the bath and without, priced to the pound. Free, no sign-up.\"** A designer then checks stock, lead times and delivery before anything is paid.\n\n### Objections, and the honest answer to each\n\n| Objection | Answer from the Brand Brain |\n|---|---|\n| \"We can't lose the bath, the kids are small\" | We don't ask you to. Design both versions in the studio and compare. |\n| \"What will it actually cost?\" | Every product is tagged and priced with VAT, inside the budget you set (£1,000 to £100,000). Hero example: Jaquar walk-in shower screen, laminated framed, £1,162. |\n| \"Is it safe for children?\" | Don't claim it is. Say \"Ask your designer about slip-rated trays and thermostatic mixers.\" Retail guides suggest Class C slip ratings for walk-ins in family homes and TMV2 thermostatic mixers. There is no legal rating for domestic bathrooms. Claim a product spec only when it is confirmed **[ADD: confirm slip ratings and thermostatic specs per product]**. |\n| \"Builders let me down last time\" | One team, one order, one delivery plan. Fitting is quoted separately and agreed before work starts. Add \"ask if we fit in your area\" until coverage is confirmed. |\n| \"It'll take months\" | Lead times are confirmed by a designer before you pay. Don't promise January fitting dates. |\n| \"I can't picture it\" | Up to four photographs of your own room, plus a 3D room you can walk around. |\n\n### Lead mechanics\n\n**1. Meta Instant Form (Facebook and Instagram), the main January ad.** Use the \"higher intent\" form with a review screen. Questions:\n- Which room: family bathroom / en-suite / both\n- Keep a bath? Yes / No / Not sure, show me both\n- Roughly when: January to March / spring / later\n- Budget band: under £8k / £8k to £15k / £15k to £30k / £30k+ (all within the studio range)\n- Postcode (needed to check fitting coverage)\n- Opt-in for a designer call\n\nThe thank-you screen goes straight to the studio. Turn on SMS phone verification if your account has it; Meta announced it as a lead-quality tool. The automated Messenger follow-up after submitting was still in testing at last report.\n\n**2. Comment keyword to DM on organic posts:**\n- SHOWER: studio link plus a \"walk-in shower with young children\" planning checklist (the [PLAN] lead magnet)\n- DESIGN: apply for the \"Your Bathroom, Redesigned\" feature (written consent required)\n\nAutomate with Manychat or Meta's native tools. The first DM must contain the link. One follow-up after 24 hours: \"Want a designer to check it? Reply YES.\"\n\n**3. \"Talk to a designer\"** as a secondary call-to-action on retargeting ads only, for viewers who have started a design.\n\n### Formats that convert\n\n| Format | Concept |\n|---|---|\n| Lead ad A (Reel, 15s) | Wipe the Lens. Steamed mirror, then the walk-in shower. \"Bath for the kids. Walk-in for you. See both, priced.\" |\n| Lead ad B (carousel) | \"Same terrace bathroom, two designs\": bath plus walk-in versus large walk-in. The price of each with VAT is shown on the slides. **[ADD: real studio prices for the two versions]** |\n| Lead ad C (static, Facebook) | Cream background, gold rule, Cormorant headline: \"First school run of 2027. Twenty quiet minutes first.\" Links to the form. |\n| Budget Ladder, family edition | One Manchester-style terrace room, walk-in shower at three budgets. **[ADD: confirm the three budget figures from the studio]** |\n| Fitter's Eye (when coverage is confirmed) | \"The one thing to check on a walk-in shower tray when you've got little ones.\" |\n\n### Path from view to enquiry\n1. Trend Reel (December)\n2. Retarget video viewers with Lead ad A or B (26 December to 4 January and beyond)\n3. Instant Form opens the studio, then a designer reviews and calls\n4. Fitting quote, where it is available\n\n---\n\n## Watch-outs\n\n- **Audio:** Wham!, Avril Lavigne, Harry Styles, \"Numbers\" and similar sounds are licensed tracks. Business accounts should use original audio, voiceover or Meta's licensed library. Check \"Approved for Business Use\" in TikTok Creative Center. Instagram's Edits app is reportedly testing a copyright check.\n- **AI labels:** Since 2 December, Instagram has limited recommendations for realistic AI images that are missing a required label. If the studio's room photographs are AI-generated or AI-assisted, label them. They are photorealistic, so this matters for reach. Confirm how the studio creates them.\n- **Children:**\n  - Never show a child's face or a customer's home without written permission.\n  - Use hands, bath toys and towels instead.\n  - Keep the tone warm, never mocking parents.\n  - Instagram also launched new parent safety alerts on 8 December, a reminder that child-related content is closely watched right now.\n- **Safety claims:**\n  - No \"safer for children\" or \"anti-slip\" claims unless product specs back them.\n  - Ad standards (ASA) require evidence for these claims.\n  - Some retailers still cite older slip standards that BS EN 16165 has replaced, so be careful with wording.\n- **Fitting coverage:** Don't say or imply \"we fit in Manchester\" until it is confirmed. Write \"Design and supply UK-wide. Ask about fitting in your area.\"\n- **Timescales:** Don't promise a finished bathroom in January. Say \"plan in January\". Lead times are confirmed by a designer.\n- **Proof:** Reviews, project counts and guarantees are all still [ADD]. Use placeholders, never invented figures.\n- **Housing special ad category:** Check whether it applies before building audiences.\n- **Price consistency:** VAT-inclusive prices that match the website, for example the £1,162 Jaquar screen and the £263.84 Dell mirror.\n- **Copy rules:** no em-dashes, and none of the banned words (luxury, elevate, seamless and so on). Use \"hotel-style\", not \"luxury\".\n- **Evidence limits:**\n  - The weekly sound lists are third-party round-ups, so check in-app before filming.\n  - The weather is a forecast.\n  - The Blue Monday date is my calculation.\n  - Meta's \"Q5\" framing dates from October 2025.\n\n---\n\n## Sources\n\n**Platform and social trends**\n- [New Engen: Instagram trends (updated 4 Dec 2026)](https://newengen.com/insights/instagram-trends/)\n- [SocialPilot: TikTok trends December 2026](https://www.socialpilot.co/blog/tiktok-trends)\n- [SocialPilot: Instagram Reels trends](https://www.socialpilot.co/blog/instagram-reels-trends)\n- [Virlo: TikTok trends December 2026](https://virlo.ai/trends/2026-12)\n- [MEAN CEO: Instagram trends December 2026](https://blog.mean.ceo/instagram-trends-december-2026/)\n- [Metricool: Instagram trends](https://metricool.com/instagram-trends/)\n- [Buffer: Instagram trending reels](https://buffer.com/resources/instagram-trending-reels/)\n- [YouTube Culture & Trends 2026](https://blog.youtube/culture-and-trends/youtube-2026-top-creators-songs-podcasts-trends/)\n- [Tubefilter: YouTube annual recap 2026](https://www.tubefilter.com/2026/12/01/youtube-annual-recap-2026/)\n- [SocialBee: Instagram updates (7 Dec 2026)](https://socialbee.com/blog/instagram-updates-news-features/)\n- [ContentGrip: Instagram AI labels](https://www.contentgrip.com/instagram-ai-disclosure-organic-reach/)\n- [PPC Land: Instagram parent alerts](https://ppc.land/instagrams-new-sextortion-alert-goes-to-the-parent-not-just-the-teen/)\n- [Socialsamosa: Meta lead gen updates and Q5](https://www.socialsamosa.com/news-2/meta-updates-lead-generation-tools-10609345)\n- [Social Media Today: Meta lead gen updates](https://www.socialmediatoday.com/news/meta-lead-gen-updates-ai-targeting-verification-crm-expansion/804301/)\n- [Meta lead ads developer guide](https://developers.facebook.com/documentation/ads-commerce/marketing-api/guides/lead-ads)\n\n**Pinterest and design trends**\n- [Real Simple via Yahoo: Pinterest Predicts 2027 (8 Dec 2026)](https://www.yahoo.com/lifestyle/food-drink/articles/pinterest-just-revealed-2027-trend-110100131.html)\n- [Pinterest Predicts about](https://business.pinterest.com/pinterest-predicts/about/)\n- [Particle: Pinterest Predicts 2027](https://particle.news/story/pinterest-releases-its-predicts-2027-trend-report-with-21-fashion-and-beauty-looks)\n- [Homes & Gardens: bathroom trends 2027](https://www.homesandgardens.com/uk/decor/bathrooms/bathroom-trends-2027)\n- [Homebuilding: bathroom trends](https://www.homebuilding.co.uk/ideas/bathroom-trends)\n- [JTP: trends defining 2027](https://bathroomandkitchenupdate.com/jtp-reveals-the-bathroom-trends-set-to-define-2027/)\n- [Drench: bathroom trends](https://www.drench.co.uk/blog/interior-inspiration/bathroom-trends)\n- [Houzz: Showers get bigger](https://www.houzz.co.uk/press/998/Showers-Get-Bigger-During-Renovations-Houzz-Study-Finds)\n- [Houzz UK 2026 Emerging Trends](https://www.houzz.co.uk/magazine/2026-houzz-uk-emerging-trends-report-stsetivw-vs~185312726)\n- [Stacker: 2026 bathroom trends](https://stacker.com/stories/home-garden/room-unwind-8-biggest-bathroom-trends-2026)\n\n**Walk-in showers, families and safety**\n- [Mumsnet: kids bath or shower](https://www.mumsnet.com/talk/property/2190841-Do-kids-need-a-bath-or-will-a-shower-do)\n- [Mumsnet: getting rid of bath](https://www.mumsnet.com/talk/property/3010292-Getting-rid-of-bath)\n- [Bathroom Mountain: walk-in vs bath](https://www.bathroommountain.co.uk/inspiration-and-advice/walk-in-shower-vs-bathtub/)\n- [Plumbworld: walk-in vs bathtub](https://www.plumbworld.co.uk/blog/walk-in-shower-vs-bathtub)\n- [Hampstead Renovations: bath vs shower](https://www.hampsteadrenovations.co.uk/areas/decisions/bath-vs-shower)\n- [Drench: anti-slip ratings](https://www.drench.co.uk/blog/latest-news/what-are-anti-slip-ratings-explained)\n- [Sanctuary: anti-slip trays explained](https://www.sanctuary-bathrooms.co.uk/guides/anti-slip-vs-slip-resistant-vs-non-slip-shower-trays-explained)\n- [Builders Squad: family bathroom](https://builderssquad.co.uk/blog/creating-a-harmonious-haven-family-friendly-bathroom-design)\n\n**Costs**\n- [Checkatrade: bathroom cost](https://www.checkatrade.com/blog/cost-guides/bathroom-remodel-cost/)\n- [Checkatrade: walk-in shower cost](https://www.checkatrade.com/blog/cost-guides/cost-of-walk-in-shower-installation/)\n- [Less: bathroom cost](https://less.co.uk/home-improvements/bathrooms/cost)\n- [Drench: new bathroom cost](https://www.drench.co.uk/blog/buying-guides/how-much-does-a-new-bathroom-cost)\n\n**Manchester**\n- [Manchester term dates](https://www.manchester.gov.uk/termdates)\n- [Visit Manchester Christmas](https://www.visitmanchester.com/whats-on/whats-on-this-christmas-in-manchester/)\n- [Day Out With The Kids: markets](https://www.dayoutwiththekids.co.uk/hub/things-to-do/manchester-christmas-markets)\n- [DesignMyNight: NYE](https://www.designmynight.com/manchester/whats-on/new-years-eve-events-manchester)\n- [Skiddle: NYE](https://www.skiddle.com/whats-on/Manchester/new-years-eve-events/)\n- [14caster forecast](https://www.14caster.com/united-kingdom/manchester)\n- [Met Office Manchester](https://weather.metoffice.gov.uk/forecast/gcw2hzs1u)\n- [Manchester Census 2021 housing](https://www.manchester.gov.uk/info/500388/census_2021/8582/census_2021_-_housing_summary)\n- [GM housing vision](https://greatermanchester-ca.gov.uk/media/1714/gm_vision_full.pdf)\n- [GM housing strategy 2019 to 2024](https://greatermanchester-ca.gov.uk/media/2257/gm-housing-strategy-2019-2024.pdf)\n- [ONS Manchester house prices](https://www.ons.gov.uk/visualisations/housingpriceslocal/E08000003)\n- [Mortgage Solutions: Manchester decade growth](https://www.mortgagesolutions.co.uk/mortgage-news/2026/06/16/manchester-tops-decade-of-house-price-growth-with-60-inflation/)\n- [RatedNews / MEN: Moss Side homes](https://www.ratednews.com/article/derelict-and-abandoned-this-manchester-building-could-soon-b-bf07a102)\n- [Victoria North](https://en.wikipedia.org/wiki/Victoria_North,_Manchester)\n\n**Local and comparable brands**\n- [The Bathroom Showroom Stockport](https://www.bathrooms.com/branch/9172)\n- [Easy Bathrooms Trustpilot](https://uk.trustpilot.com/review/easybathrooms.com/6a5488597ea932a2523e84f3)\n- [ECPC Bathrooms](https://www.trustatrader.com/traders/ecpc-bathrooms-wetroom-specialists-heaton-moor-and-cheadle)\n- [Victorian Plumbing anti-slip trays](https://www.victorianplumbing.co.uk/shower-enclosures/anti-slip-shower-trays)\n- [Metricool: social for plumbers](https://metricool.com/social-media-marketing-for-plumbers/)\n- [Socialync playbook](https://www.socialync.io/blog/social-media-for-plumbers)"
+}

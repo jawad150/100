@@ -30,6 +30,10 @@ irm https://raw.githubusercontent.com/jawad150/social-studio/main/install.ps1 | 
 
 To have Claude Code set everything up for you instead, paste the prompt in [OPEN-WITH-CLAUDE.md](OPEN-WITH-CLAUDE.md).
 
+## Host it on a subdomain
+
+To run one shared studio on a server (for example `studio.yourdomain.co.uk`) that a team opens in the browser, with a password and an Anthropic API key, see [HOSTING.md](HOSTING.md). It includes a Dockerfile, a Render Blueprint and a prompt that has Claude Code deploy it for you.
+
 ## Signing in
 
 The studio never stores an API key. Choose the sign-in in **Settings** (the gear icon), under **Sign in with**:
@@ -43,11 +47,13 @@ Press **Sign in** (or **Switch account**), open the link, sign in, and paste the
 
 1. Open the studio. Today's research runs by itself the first time you open it each day.
 2. Pick a focus: **Balanced**, **Lead Gen** (enquiries and 3D designs) or **Brand & Viral** (reach, shares, saves).
-3. Switch platforms on or off. Switch on **Pinterest Lab** for static post and carousel ideas built from Pinterest trends.
-4. Press **Research today** for a fresh run, or **Update · next 3 days** for a three-day plan.
-5. Tap any idea for the script, slides, caption, hashtags and Pinterest moodboards. Use **Rework** to change it.
-6. **Add to planner** to move ideas through Planned, Scripted, Shot, Scheduled and Posted.
-7. Press **Download PDF** for the brief.
+3. Set the **Target area** to the town, city or region you want leads from (for example Manchester or Surrey), or leave it empty for UK-wide. The research then looks for local moments, housing, searches and hashtags, gives at least half the ideas a local angle, and writes a ready-to-run local ad (headline, text, button, targeting, creative) for every lead-gen idea. The area is remembered.
+4. Optional: type what you want in **Ask the studio**, in your own words (for example "lead ads for walk-in showers aimed at families"). The whole run is shaped around it. Press **Research this** (or Ctrl+Enter).
+5. Switch platforms on or off. Switch on **Pinterest Lab** for static post and carousel ideas built from Pinterest trends.
+6. Press **Research today** for a fresh run, or **Update · next 3 days** for a three-day plan. Both use the target area and anything typed in Ask the studio.
+7. Tap any idea for the script, slides, caption, hashtags, local ad and Pinterest moodboards. Use **Rework** to change it.
+8. **Add to planner** to move ideas through Planned, Scripted, Shot, Scheduled and Posted.
+9. Press **Download PDF** for the brief, including the local signals and ads.
 
 ## Keep the agent sharp
 

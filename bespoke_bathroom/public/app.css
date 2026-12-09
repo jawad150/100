@@ -559,3 +559,18 @@ code {
 .login-code input { flex: 1; min-width: 0; }
 .login-msg { margin: 0; font-size: 12.5px; }
 .login-msg.err { color: #e8907f; }
+
+/* Target area and Ask the studio */
+.area-row { display: flex; align-items: center; gap: 8px; }
+.area-row input { flex: 1; min-width: 0; }
+.composer { margin-top: 18px; padding: 18px 22px; border-radius: var(--radius-lg); display: grid; gap: 10px; }
+.composer textarea { width: 100%; resize: vertical; min-height: 64px; font: inherit; }
+.composer-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.composer .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.composer .chip { border: 1px solid var(--chip-border); background: var(--chip); color: var(--text-2); padding: 6px 11px; border-radius: 999px; font-size: 12.5px; cursor: pointer; }
+.composer .chip:hover { color: var(--text); border-color: rgba(228, 201, 155, 0.55); }
+.asked { margin: 8px 0 0; font-size: 13px; color: var(--gold-light); font-style: italic; }
+:root[data-theme="light"] .asked { color: var(--gold-dark); }
+.local { padding: 18px 22px; border-radius: var(--radius-lg); }
+.local ul { margin: 0 0 12px; padding-left: 18px; color: var(--text-2); }
+.local li { margin: 4px 0; }
