@@ -21,15 +21,15 @@ Not sure how your page looks to a new customer? We'll take a look for free.
 ---
 Comment hook: "When was your last post? Be honest 👇"
 
-Alt text: A dark museum gallery. Under a spotlight, a glass display case with cobwebs in its corners holds an old, dusty phone showing a faded business profile with the note "Last post: 14 months ago". A brass plaque on the plinth reads "Exhibit 47. The Forgotten Business Page. Small business, United Kingdom. Last updated 14 months ago. Visitors assumed the business had closed." Red velvet ropes stand either side. The headline reads "Is your page a museum piece?" and a lime button reads "Get your free audit".
+Alt text: A dark, cinematic natural history museum at night. Under a single spotlight, a glass display case with cobwebs in its corners holds an old, dusty smartphone on a stand, with a huge T. rex skeleton in the gloom behind it. Two visitors in dark coats lean on the red velvet rope, one photographing the phone. A brass plaque on the marble plinth reads "Exhibit 47. The Forgotten Business Page. Last post: 14 months ago. Visitors assumed it had closed." The headline reads "Is your page a museum piece?" and a lime button reads "Get your free audit".
 
-Notes: The profile on the phone is generic ("yourbusiness"), not any real app's interface. Drawn in code, 0 credits.
+Notes: Background is an AI render (ElevenLabs Seedream 5 Lite, 106 credits); the plaque, headline and CTA are added in code. No real brands or apps shown.
 
 WHATSAPP
 Hi 👋 Here's the new Hulk Marketing static post: *"Is your page a museum piece?"* 🏛️
 
-A dark museum. Under a spotlight, a glass case with cobwebs holds an old dusty phone showing a business page with *"Last post: 14 months ago"*. A brass museum plaque says:
-_"Exhibit 47. The Forgotten Business Page. Visitors assumed the business had closed."_
+A dark museum at night 🦖. Under a spotlight, a glass case with cobwebs holds an old dusty phone, with a T. rex skeleton behind it and visitors taking photos like it's a fossil. The brass plaque says:
+_"Exhibit 47. The Forgotten Business Page. Last post: 14 months ago. Visitors assumed it had closed."_
 
 *Message:* customers check your page before they call. If it looks abandoned, they think you are too.
 
