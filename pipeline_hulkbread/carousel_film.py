@@ -34,7 +34,7 @@ SLIDES = {
             punch='Posts people actually saw.'),
     7: dict(chapter='CHAPTER 6', body='Same bread. Same baker.', punch='Now there’s a queue by 9am.'),
 }
-FOCUS = {}  # per-slide vertical crop centre, tweak after seeing the renders
+FOCUS = {7: 1.0}  # per-slide vertical crop centre (0 top, 1 bottom)
 
 _fc = {}
 
