@@ -1,0 +1,44 @@
+ORGANIC FOSTERING · STATIC POST · "Can I foster? Bingo."
+Format: Instagram / Facebook post, 1080x1350 (fostering_bingo.jpg)
+
+──────────────── INSTAGRAM CAPTION ────────────────
+Can I foster? Let's play.
+
+Dab every square that's true for you:
+I rent. I'm single. I'm over 50. I have pets. I work full time. I'm a man. No kids of my own. Never done this before.
+
+None of these stop you from fostering.
+
+The one thing you do need is a spare room. The rest, we help with: full training, 24/7 support and a weekly allowance.
+
+How many did you tick? Tell us below 👇
+
+Full house? Start your enquiry today. It carries no obligation.
+🔗 organicfostering.co.uk
+
+#fostering #fosteringuk #fostercarer #becomeafostercarer #fosterfamily #canifoster #fosteringmyths #fostercare #organicfostering
+
+──────────────── COMMENT HOOK (pin) ────────────────
+Drop your number. How many squares did you dab? 🧡
+
+──────────────── ALT TEXT ────────────────
+A bingo card titled Myth Buster Bingo. Squares read: I rent, I'm single, I'm over 50, I have pets, I work full time, I'm a man, No kids of my own, Never done this before. Each is marked with a coloured ink dab and a tick. The centre square, marked The one must-have, reads I have a spare room. Text: Can I foster? Bingo. Full house? You could foster. Start your enquiry. It carries no obligation.
+
+──────────────── WHATSAPP TEXT ────────────────
+*🧡 Organic Fostering: "Can I foster? Bingo."*
+
+A bingo card that busts the biggest fostering myths.
+
+*Squares:* I rent ✅ I'm single ✅ I'm over 50 ✅ I have pets ✅ I work full time ✅ I'm a man ✅ No kids of my own ✅ Never done this before ✅
+*Centre (the one must-have):* I have a spare room 🏠
+
+*Headline:* Can I foster? Bingo.
+*Ending:* Full house? You could foster.
+*CTA:* Start your enquiry. It carries no obligation.
+*Caption hook:* _How many did you tick? Tell us below._
+
+📱 1080x1350 post · OF colours · 0 credits
+
+──────────────── NOTES ────────────────
+- Please confirm with Organic Fostering that every square applies to their criteria (renting, over 50, pets, working full time, single applicants, no prior experience).
+- Built in code: pipeline_ofbingo/post_bingo.py
