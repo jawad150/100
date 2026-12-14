@@ -86,3 +86,64 @@ def rebuild_arm():
 
 if __name__ == '__main__':
     rebuild_arm()
+
+
+# ------------------------------------------------------------------ step 3: her right forearm and hand
+# Take her left forearm and hand (elbow -> fingertips), straighten it into a strip, mirror it, paint out the watch,
+# keep only skin (not the orange leash) and hang it from the rebuilt right sleeve, a little darker (that side is in
+# shade).
+ARM_SRC = ((1596., 1514.), (1500., 1650.))   # her left elbow -> fingertips
+ARM_DST = ((1490., 1500.), (1474., 1650.))   # where the right one hangs
+ARM_W = 64
+
+
+def strip(img, a, b, w, length):
+    a, b = np.array(a), np.array(b)
+    u = (b - a) / np.linalg.norm(b - a)
+    n = np.array([-u[1], u[0]])
+    ys, xs = np.mgrid[0:length, 0:w].astype(np.float32)
+    mx = (a[0] + u[0] * ys * np.linalg.norm(b - a) / length + n[0] * (xs - w / 2)).astype(np.float32)
+    my = (a[1] + u[1] * ys * np.linalg.norm(b - a) / length + n[1] * (xs - w / 2)).astype(np.float32)
+    return cv2.remap(img, mx, my, cv2.INTER_LINEAR)
+
+
+def add_forearm():
+    v2 = cv2.imread(SRC).astype(np.float32)
+    cur = cv2.imread(OUT).astype(np.float32)
+    Ls = int(np.linalg.norm(np.subtract(ARM_SRC[1], ARM_SRC[0])))
+    p = strip(v2, ARM_SRC[0], ARM_SRC[1], ARM_W, Ls)
+    b, g, r = p[..., 0], p[..., 1], p[..., 2]
+    skin = (np.clip(((r + g) / 2 - b - 12) / 20, 0, 1) * np.clip(((r + g) / 2 - 45) / 25, 0, 1)
+            * np.clip((95 - (r - g)) / 20, 0, 1))                  # warm, bright enough, not the orange leash
+    watch = ((r + g + b) / 3 < 115) & (skin < 0.7)
+    rows = np.arange(Ls)[:, None]
+    watch &= (rows > Ls * 0.34) & (rows < Ls * 0.66)
+    watch &= np.abs(np.arange(ARM_W)[None, :] - ARM_W / 2) < 20
+    wm = cv2.dilate(watch.astype(np.uint8) * 255, np.ones((9, 9), np.uint8))
+    p = cv2.inpaint(np.clip(p, 0, 255).astype(np.uint8), wm, 5, cv2.INPAINT_TELEA).astype(np.float32)
+    skin = np.maximum(skin, (wm > 0) * 1.0)
+    skin = cv2.morphologyEx(skin, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
+    skin = cv2.GaussianBlur(skin, (0, 0), 1.2)
+    skin *= np.clip(np.arange(Ls)[:, None] / 14, 0, 1)            # soft top, tucked under the sleeve
+    p, skin = p[:, ::-1], skin[:, ::-1]
+    p = p * 0.82                                                    # shade side
+    # place: map strip rows/cols onto the target axis
+    a, bb = np.array(ARM_DST[0]), np.array(ARM_DST[1])
+    Ld = np.linalg.norm(bb - a)
+    u = (bb - a) / Ld
+    n = np.array([-u[1], u[0]])
+    M = np.float32([[n[0], u[0] * Ld / Ls, a[0] - n[0] * ARM_W / 2],
+                    [n[1], u[1] * Ld / Ls, a[1] - n[1] * ARM_W / 2]])
+    H, W = cur.shape[:2]
+    P = cv2.warpAffine(p, M, (W, H), flags=cv2.INTER_LINEAR)
+    A = cv2.warpAffine(skin.astype(np.float32), M, (W, H), flags=cv2.INTER_LINEAR)[..., None]
+    cb, cg, cr = cur[..., 0], cur[..., 1], cur[..., 2]
+    blouse = np.clip(((cr + cg) / 2 - cb - 30) / 15, 0, 1) * np.clip((30 - (cr - cg)) / 10, 0, 1)
+    A = A * (1 - cv2.GaussianBlur(blouse, (0, 0), 1.5)[..., None])  # stay behind the sleeve cuff
+    out = cur * (1 - A) + P * A
+    cv2.imwrite(OUT, np.clip(out, 0, 255).astype(np.uint8))
+    print('added forearm')
+
+
+if __name__ == '__main__':
+    add_forearm()
