@@ -1,0 +1,49 @@
+HULK MARKETING · REEL · "THE HEIST"
+Files: hulk_marketing_the_heist.mp4 (full quality) · hulk_marketing_the_heist_share.mp4 (smaller, for WhatsApp)
+Format: 9:16, 1080x1920, 30 fps, 25 s, with music + sound effects
+
+──────────────── INSTAGRAM CAPTION ────────────────
+The target: 500 customers. 🎯
+The chain café had them. We wanted them back.
+
+Meet the crew:
+📸 The Eye: makes your work look as good as it is.
+✍️ The Voice: turns "we're open" into a reason to come in.
+📍 The Map: puts you on the map. Literally.
+
+Day 90: they found the little café. ☕
+
+We don't steal customers. We just make sure they find you.
+
+Want a crew like this? Get your free audit 👉 hulkmarketing.co.uk/audit/
+
+#smallbusiness #localbusiness #socialmediamarketing #localseo #googlebusinessprofile #contentcreation #smallbusinessuk #marketingagency #hulkmarketing
+
+──────────────── COMMENT HOOK (pin) ────────────────
+Which crew member does your business need most? 📸 ✍️ 📍
+
+──────────────── COVER FRAME ────────────────
+Use the "500 CUSTOMERS." frame (around 3 s) or "THE EYE" freeze frame (around 6 s).
+
+──────────────── WHATSAPP TEXT ────────────────
+*🎬 Hulk Marketing Reel: THE HEIST*
+
+A movie-style heist where the Hulk crew wins customers back for a small café.
+
+🎯 _The target: 500 customers._
+📸 *THE EYE*: photographer
+✍️ *THE VOICE*: copywriter
+📍 *THE MAP*: Google & SEO
+⚡ SHOOT. WRITE. PIN.
+☕ _Day 90. They found the little café._
+😎 _"We don't steal customers. We just make sure they find you."_
+👉 Get your free audit: hulkmarketing.co.uk/audit/
+
+🎵 Spy-jazz heist music, every cut on the beat
+✨ Transitions: zoom-through, freeze frames, whip pan, glitch, split strips, light leak, lime wipe, iris
+📱 25 seconds · 9:16 Reel
+
+──────────────── NOTES ────────────────
+- The crew and café are illustrative AI photos, not real staff or a real client result.
+- Music: ElevenLabs Music (195 credits). Photos: 6 x 106 credits. Edit, transitions and sound effects built in code.
+- Build: pipeline_hulkheist/reel_heist.py (runs audio_heist.py first)
