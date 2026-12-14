@@ -1,4 +1,4 @@
-"""Hulk Marketing reel "The Heist" - 1080x1920, 30 fps, 25 s.
+"""Hulk Marketing reel "The Heist" - 1080x1920, 30 fps, 25.6 s, with a voiceover (ElevenLabs v4, "Connor").
 Six Seedream stills (workspace_hulkheist/img/s1-s6.png) cut on the beat of an ElevenLabs Music spy-jazz bed (100 bpm,
 beat = 0.6 s, the band drops in at 4.8 s). Transitions: lamp-flicker open, zoom-through into the map, freeze-frame crew
 intros with shutter flashes, whip pan, RGB glitch, sliding split strips, punch-cut montage, map-pin counter, typewriter
@@ -17,7 +17,7 @@ OUT = f'{ROOT}/reel/hulk_marketing/the_heist/hulk_marketing_the_heist.mp4'
 FONTDIR = f'{ROOT}/workspace_sol/fonts'
 LOGO = f'{ROOT}/workspace_tarot/web/hulk-marketing-logo.png'
 SCRATCH = '/tmp/claude-0/s/635449166205/scratchpad'
-W, H, FPS, DUR = 1080, 1920, 30, 25.0
+W, H, FPS, DUR = 1080, 1920, 30, 25.6
 B = 0.6                                   # one beat at 100 bpm
 
 INK = np.array([16, 18, 21], np.float32) / 255
@@ -246,7 +246,7 @@ def s1_base(t):
 
 def s1_text(a, t):
     chrome(a)
-    k = eout(win(t, 0.9, 1.3))
+    k = eout(win(t, 0.2, 0.6))
     put(a, text_spr('THE TARGET:', F('xb', 46), WHITE8, track=6), W / 2, 250, alpha=k, ax=0.5, dy=20 * (1 - k))
     if t >= 1.2:
         n = int(round(500 * eout(win(t, 1.2, 2.3), 4)))
@@ -254,9 +254,9 @@ def s1_text(a, t):
         pop = 1 + 0.08 * (1 - eout(win(t, 2.3, 2.6)))  if t > 2.3 else 1.0
         put(a, s, W / 2, 310, alpha=eout(win(t, 1.2, 1.35)), ax=0.5, scale=pop)
     k = eout(win(t, 2.6, 3.0))
-    put(a, text_spr('The chain café has them.', F('sb', 42), WHITE8), W / 2, 460, alpha=k, ax=0.5, dy=24 * (1 - k))
-    k = eout(win(t, 3.4, 3.8))
-    put(a, text_spr('We want them back.', F('sb', 42), WHITE8), W / 2, 516, alpha=k, ax=0.5, dy=24 * (1 - k))
+    put(a, text_spr('The chain café had them.', F('sb', 42), WHITE8), W / 2, 460, alpha=k, ax=0.5, dy=24 * (1 - k))
+    k = eout(win(t, 4.05, 4.4))
+    put(a, text_spr('We wanted them back.', F('sb', 42), WHITE8), W / 2, 516, alpha=k, ax=0.5, dy=24 * (1 - k))
 
 
 # ------------------------------------------------------------------ crew scenes (freeze-frame intros)
@@ -530,7 +530,7 @@ def walk_frame(t):
         put(a, s, x, 236, alpha=eout(q), dy=18 * (1 - eout(q)))
         x += f1.getlength(w + ' ')
     for j, (ln, y) in enumerate([('We just make sure', 322), ('they find you.', 408)]):
-        q = win(lt, 1.2 + j * 0.3, 1.45 + j * 0.3)
+        q = win(lt, 1.6 + j * 0.6, 1.85 + j * 0.6)
         put(a, text_spr(ln, F('black', 70), LIME8, shadow=200, blur=14), W / 2, y, ax=0.5, alpha=eout(q),
             scale=1 + 0.18 * (1 - back(q)))
     return a

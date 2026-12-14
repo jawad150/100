@@ -91,8 +91,8 @@ def scene1():
     logo(im); scene_tag(im, 1)
     shadow_text(im, W / 2, 250, 'THE TARGET:', F('xb', 46), WHITE, track=6, anchor='m')
     shadow_text(im, W / 2, 310, '500 CUSTOMERS.', F('black', 104), LIME, anchor='m')
-    shadow_text(im, W / 2, 460, 'The chain café has them.', F('sb', 42), WHITE, anchor='m')
-    shadow_text(im, W / 2, 516, 'We want them back.', F('sb', 42), WHITE, anchor='m')
+    shadow_text(im, W / 2, 460, 'The chain café had them.', F('sb', 42), WHITE, anchor='m')
+    shadow_text(im, W / 2, 516, 'We wanted them back.', F('sb', 42), WHITE, anchor='m')
     return im
 
 

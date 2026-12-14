@@ -2,7 +2,7 @@ HULK MARKETING · REEL · "THE HEIST" · SCENES
 Format: 9:16, 1080x1920 · scenes/ = frames with titles · clean_photos/ = same photos without text (for animation)
 
 SCENE 01  THE PLAN (0-3s)         photo_01  Dark back room, lamp over a street map, chain café crossed out.
-          "THE TARGET: 500 CUSTOMERS. The chain café has them. We want them back."
+          "THE TARGET: 500 CUSTOMERS. The chain café had them. We wanted them back."
 SCENE 02  THE EYE (3-5s)          photo_02  Crew member 01 · Photographer. "Makes your work look as good as it is."
 SCENE 03  THE VOICE (5-7s)        photo_03  Crew member 02 · Copywriter. "Turns 'we're open' into a reason to come in."
 SCENE 04  THE MAP (7-9s)          photo_04  Crew member 03 · Google & SEO. "Puts you on the map. Literally."
@@ -16,7 +16,7 @@ SCENE 08  END CARD (20-23s)       code      "Want a crew like this? Let's plan y
 ──────────────── WHATSAPP TEXT ────────────────
 *🎬 Hulk Marketing Reel: THE HEIST (scenes)*
 
-*1️⃣ The Plan:* _"The target: 500 customers. The chain café has them. We want them back."_
+*1️⃣ The Plan:* _"The target: 500 customers. The chain café had them. We wanted them back."_
 *2️⃣ THE EYE:* Photographer. _Makes your work look as good as it is._ 📸
 *3️⃣ THE VOICE:* Copywriter. _Turns "we're open" into a reason to come in._ ✍️
 *4️⃣ THE MAP:* Google & SEO. _Puts you on the map. Literally._ 📍

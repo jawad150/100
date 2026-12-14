@@ -1,4 +1,4 @@
-"""Soundtrack for Hulk Marketing "The Heist": the ElevenLabs Music spy-jazz bed (workspace_hulkheist/audio/music.wav,
+"""Soundtrack for Hulk Marketing "The Heist": a voiceover (ElevenLabs v4, voice "Connor"), the ElevenLabs Music spy-jazz bed (workspace_hulkheist/audio/music.wav,
 100 bpm, band drops in at 4.8 s) with its quiet ticking intro lifted, a hush under the "DAY 90." typewriter, and sound
 design built in code, locked to reel_heist.py: lamp buzz and flicker, counter ticks, riser into the drop, boom, camera
 shutters on the freeze frames, typewriter clicks, whip whoosh, glitch zaps, strip swooshes, pin drops and pops, iris
@@ -162,8 +162,8 @@ add(R.T_REVEAL + 0.3, pop(0.12, 800))
 add(R.T_CREW - 0.22, whoosh(0.45, 350, 7000, 0.5), pan=0.3)
 for i in range(4):
     add(R.T_CREW + 0.3 + i * 0.15, pop(0.06, 900 + 80 * i))
-add(R.T_CREW + 1.2, kick(0.35))
-add(R.T_CREW + 1.5, kick(0.3))
+add(R.T_CREW + 1.6, kick(0.35))
+add(R.T_CREW + 2.2, kick(0.3))
 add(R.T_IRIS - 0.05, whoosh(0.35, 6000, 300, 0.4))
 add(R.T_END, boom(0.75))
 add(R.T_END, kick(0.5))
@@ -172,6 +172,57 @@ add(R.T_BTN + 0.05, chime(84, 0.18))
 add(R.T_BTN + 0.12, chime(91, 0.12))
 
 sfx = reverb(sfx, wet=0.18, length=1.4, key='room')
+
+# ------------------------------------------------------------------ voiceover (ElevenLabs v4, "Connor"), cut by its word timestamps
+# (take start, take end, reel time, tempo)
+VO = [
+    (0.09, 1.02, 0.15, 1.0),     # The target...
+    (1.095, 2.76, 1.025, 1.0),     # five hundred customers.
+    (2.86, 4.32, 2.67, 1.0),     # The chain café had them.
+    (4.425, 5.88, 4.105, 1.0),     # We wanted them back.   ("back" on the drop)
+    (6.05, 6.96, 5.60, 1.0),     # The Eye.
+    (8.43, 9.42, 7.83, 1.0),     # The Voice.
+    (11.42, 12.20, 10.24, 1.0),  # The Map.
+    (12.30, 14.25, 10.95, 1.0),  # Puts you on it. Literally.
+    (15.23, 15.95, 13.06, 1.0),  # Shoot.
+    (16.01, 16.68, 13.72, 1.0),  # Write.
+    (16.75, 17.45, 14.34, 1.0),  # Pin.
+    (17.57, 19.55, 15.05, 1.08), # And then... they started coming in.
+    (19.93, 20.85, 16.87, 1.0),  # Day ninety.
+    (21.09, 22.50, 17.85, 1.0),  # They found the little café.
+    (22.85, 26.05, 19.30, 1.07), # We don't steal customers. We just make sure they find you.
+    (26.37, 27.45, 22.45, 1.0),  # Want a crew like this?
+    (27.65, 28.97, 23.55, 1.0),  # Get your free audit.
+]
+import subprocess, tempfile
+sr, vo = wavfile.read(f'{WS}/audio/vo.wav')
+assert sr == SR
+vo = vo.astype(np.float64) / 32768
+vo = hp(vo, 90)
+voice = np.zeros(N)
+tmp = tempfile.mkdtemp()
+for k, (a, b, at, tempo) in enumerate(VO):
+    seg = vo[int(a * SR):int(b * SR)].copy()
+    if tempo != 1.0:
+        fi, fo = f'{tmp}/i{k}.wav', f'{tmp}/o{k}.wav'
+        wavfile.write(fi, SR, (seg * 32767).astype(np.int16))
+        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', fi, '-filter:a', f'atempo={tempo}', '-ar', str(SR), fo], check=True)
+        seg = wavfile.read(fo)[1].astype(np.float64) / 32768
+    fl = int(0.02 * SR)
+    seg[:fl] *= np.linspace(0, 1, fl)
+    seg[-fl:] *= np.linspace(1, 0, fl)
+    i = int(at * SR)
+    n = min(len(seg), N - i)
+    voice[i:i + n] += seg[:n]
+loud = np.abs(voice) > 0.01
+voice *= 10 ** (-15 / 20) / np.sqrt((voice[loud] ** 2).mean())
+# gentle compression
+envv = np.convolve(np.abs(voice), np.ones(480) / 480, 'same')
+gain = np.where(envv > 0.12, (0.12 / np.maximum(envv, 1e-9)) ** 0.4, 1.0)
+voice = voice * gain
+voice = reverb(voice, wet=0.07, length=0.9, key='vo')
+vo_env = np.convolve(np.abs(voice.mean(1)), np.ones(int(0.3 * SR)) / (0.3 * SR), 'same')
+duck = 1 - 0.55 * np.clip(vo_env / 0.03, 0, 1)
 
 # ------------------------------------------------------------------ music
 sr, mu = wavfile.read(f'{WS}/audio/music.wav')
@@ -191,7 +242,7 @@ mu *= env([(0, 1), (DUR - 0.6, 1), (DUR, 0)])[:, None]
 
 loud = np.sqrt((mu ** 2).mean())
 mu *= 0.16 / max(loud, 1e-6)
-out = mu * 0.95 + sfx * 0.55
+out = mu * 0.95 * duck[:, None] + sfx * 0.45 * (0.6 + 0.4 * duck[:, None]) + voice * 1.0
 out = np.tanh(out * 1.1) / np.tanh(1.1)
 out /= max(1.0, np.abs(out).max() / 0.95)
 wavfile.write(f'{WS}/audio/mix.wav', SR, (out * 32767).astype(np.int16))

@@ -1,6 +1,6 @@
 HULK MARKETING · REEL · "THE HEIST"
 Files: hulk_marketing_the_heist.mp4 (full quality) · hulk_marketing_the_heist_share.mp4 (smaller, for WhatsApp)
-Format: 9:16, 1080x1920, 30 fps, 25 s, with music + sound effects
+Format: 9:16, 1080x1920, 30 fps, 25.6 s, with voiceover, music and sound effects
 
 ──────────────── INSTAGRAM CAPTION ────────────────
 The target: 500 customers. 🎯
@@ -39,11 +39,22 @@ A movie-style heist where the Hulk crew wins customers back for a small café.
 😎 _"We don't steal customers. We just make sure they find you."_
 👉 Get your free audit: hulkmarketing.co.uk/audit/
 
+🎙️ Cool British heist-narrator voiceover
 🎵 Spy-jazz heist music, every cut on the beat
 ✨ Transitions: zoom-through, freeze frames, whip pan, glitch, split strips, light leak, lime wipe, iris
 📱 25 seconds · 9:16 Reel
 
 ──────────────── NOTES ────────────────
 - The crew and café are illustrative AI photos, not real staff or a real client result.
+- Voiceover: ElevenLabs v4, voice "Connor - Smooth, Deep and Conversational" (248 credits), cut by its word timestamps.
 - Music: ElevenLabs Music (195 credits). Photos: 6 x 106 credits. Edit, transitions and sound effects built in code.
+
+──────────────── VOICEOVER SCRIPT ────────────────
+The target... five hundred customers. The chain café had them. We wanted them back.
+The Eye. / The Voice. / The Map. Puts you on it. Literally.
+Shoot. Write. Pin.
+And then... they started coming in.
+Day ninety. They found the little café.
+We don't steal customers. We just make sure they find you.
+Want a crew like this? Get your free audit.
 - Build: pipeline_hulkheist/reel_heist.py (runs audio_heist.py first)
