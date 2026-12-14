@@ -36,6 +36,7 @@ def main():
     band = np.zeros_like(mask)                     # the woman's side, painted dark for the fill only
     (x1, y1), (x2, y2) = m(835, 525), m(870, 680)
     band[int(y1):int(y2), int(x1):int(x2)] = 255
+    band[1480:1590, 1325:1378] = 255               # and the man's forearm on the other side
     band[mask > 0] = 0
     guide[band > 0] = DARK
     fill = cv2.inpaint(np.clip(guide, 0, 255).astype(np.uint8), mask, 9, cv2.INPAINT_TELEA).astype(np.float32)
@@ -49,3 +50,39 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+
+# ------------------------------------------------------------------ step 2: rebuild the woman's right shoulder and arm
+# Her right arm was behind the toddler, so removing the child left her body cut off with a straight edge. Mirror her
+# own left side (sleeve, shoulder, hair) about her centre line into the gap, keeping only warm pixels (blouse, skin,
+# hair) and only inside the area that step 1 filled.
+WOMAN_AXIS = (1351 + 200)          # source x of her centre line
+WOMAN_Y = (1251 + 95, 1251 + 400)  # source rows to rebuild
+WOMAN_X_MIN = 1351 + 120           # nothing further left than this (keeps the mirrored coffee cup out)
+
+
+def rebuild_arm():
+    v2 = cv2.imread(SRC).astype(np.float32)
+    fx = cv2.imread(OUT).astype(np.float32)
+    changed = (np.abs(v2 - fx).sum(2) > 6).astype(np.float32)
+    changed = cv2.GaussianBlur(cv2.dilate(changed, np.ones((5, 5), np.uint8)), (0, 0), 5)
+    y0, y1 = WOMAN_Y
+    wd = 95
+    R = v2[y0:y1, WOMAN_AXIS:WOMAN_AXIS + wd][:, ::-1]
+    x0 = WOMAN_AXIS - wd
+    b, g, r = R[..., 0], R[..., 1], R[..., 2]
+    a = np.clip(((r + g) / 2 - b - 22) / 30, 0, 1) * np.clip(((r + g) / 2 - 35) / 30, 0, 1)
+    a = cv2.GaussianBlur(a, (0, 0), 1.5)
+    a *= np.clip(changed[y0:y1, x0:x0 + wd] * 1.4, 0, 1)
+    cols = np.arange(x0, x0 + wd)[None, :]
+    a *= np.clip((cols - WOMAN_X_MIN) / 12, 0, 1)
+    rows = np.arange(y0, y1)[:, None]
+    a *= np.clip((rows - y0) / 25, 0, 1)
+    out = fx.copy()
+    out[y0:y1, x0:x0 + wd] = out[y0:y1, x0:x0 + wd] * (1 - a[..., None]) + R * a[..., None]
+    cv2.imwrite(OUT, np.clip(out, 0, 255).astype(np.uint8))
+    print('rebuilt arm')
+
+
+if __name__ == '__main__':
+    rebuild_arm()
