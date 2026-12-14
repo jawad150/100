@@ -1,0 +1,32 @@
+HULK MARKETING · REEL · "THE HEIST" · SCENES
+Format: 9:16, 1080x1920 · scenes/ = frames with titles · clean_photos/ = same photos without text (for animation)
+
+SCENE 01  THE PLAN (0-3s)         photo_01  Dark back room, lamp over a street map, chain café crossed out.
+          "THE TARGET: 500 CUSTOMERS. The chain café has them. We want them back."
+SCENE 02  THE EYE (3-5s)          photo_02  Crew member 01 · Photographer. "Makes your work look as good as it is."
+SCENE 03  THE VOICE (5-7s)        photo_03  Crew member 02 · Copywriter. "Turns 'we're open' into a reason to come in."
+SCENE 04  THE MAP (7-9s)          photo_04  Crew member 03 · Google & SEO. "Puts you on the map. Literally."
+SCENE 05  THE PLAN IN ACTION (9-14s)  built from photos 02-04 · "SHOOT. WRITE. PIN."
+SCENE 06  DAY 90 (14-17s)         photo_05  Queue outside the little café, chain café across the road empty.
+          "DAY 90. They found the little café."
+SCENE 07  THE CREW (17-20s)       photo_06  The crew walk towards camera in sunglasses.
+          "We don't steal customers. We just make sure they find you."
+SCENE 08  END CARD (20-23s)       code      "Want a crew like this? Let's plan your heist." Get your free audit · hulkmarketing.co.uk/audit/
+
+──────────────── WHATSAPP TEXT ────────────────
+*🎬 Hulk Marketing Reel: THE HEIST (scenes)*
+
+*1️⃣ The Plan:* _"The target: 500 customers. The chain café has them. We want them back."_
+*2️⃣ THE EYE:* Photographer. _Makes your work look as good as it is._ 📸
+*3️⃣ THE VOICE:* Copywriter. _Turns "we're open" into a reason to come in._ ✍️
+*4️⃣ THE MAP:* Google & SEO. _Puts you on the map. Literally._ 📍
+*5️⃣ The plan in action:* SHOOT. WRITE. PIN.
+*6️⃣ Day 90:* _They found the little café._ ☕
+*7️⃣ The crew:* _"We don't steal customers. We just make sure they find you."_ 😎
+*8️⃣ End:* Let's plan your heist. 👉 Get your free audit: hulkmarketing.co.uk/audit/
+
+📱 9:16 Reel · about 23 seconds
+
+NOTES
+- The crew and the café are illustrative (AI photos), not real staff or a real client.
+- Photos: ElevenLabs Seedream 5 Lite, 6 x 106 credits. Builder: pipeline_hulkheist/scenes_heist.py
