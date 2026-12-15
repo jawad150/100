@@ -1,0 +1,48 @@
+HULK MARKETING · STATIC POST · "PENALTY CHARGE NOTICE"
+Format: Instagram / Facebook post, 1080x1350 (penalty_charge_notice.jpg)
+
+──────────────── INSTAGRAM CAPTION ────────────────
+You've been fined. You just didn't notice. 🎫
+
+No parking warden needed. These "offences" cost local businesses customers every single day:
+
+01 No post for 14 months
+02 3 reviews left unanswered
+03 Opening hours wrong since 2022
+04 Website loads in 9 seconds
+
+Penalty: customers who searched, saw, and went somewhere else.
+
+The good news? You can appeal. 👇
+Get your free audit 👉 hulkmarketing.co.uk/audit/
+
+#smallbusiness #localbusiness #smallbusinessuk #socialmediamarketing #localseo #googlebusinessprofile #digitalmarketing #marketingtips #hulkmarketing
+
+──────────────── COMMENT HOOK (pin) ────────────────
+How many offences is your business guilty of? Be honest 😅 01, 02, 03 or 04?
+
+──────────────── ALT TEXT ────────────────
+A white parking ticket tucked under a car windscreen wiper at night. It reads Penalty Charge Notice, Business Visibility Enforcement. Issued to: your business. Location: page 2 of Google. Contraventions: 01 no post for 14 months, 02 three reviews left unanswered, 03 opening hours wrong since 2022, 04 website loads in 9 seconds. Penalty: 37 lost customers this month. Headline: You've been fined. You just didn't notice. Button: Appeal today. Get your free audit.
+
+──────────────── WHATSAPP TEXT ────────────────
+*💚 Hulk Marketing Post: PENALTY CHARGE NOTICE* 🎫
+
+A parking ticket issued to a business, tucked under the windscreen wiper.
+
+*Location:* Page 2 of Google
+*Offences:*
+01 No post for 14 months
+02 3 reviews left unanswered
+03 Opening hours wrong since 2022
+04 Website loads in 9 seconds
+*Penalty:* 37 lost customers this month
+
+*Headline:* You've been fined. You just didn't notice.
+*CTA:* Appeal today. Get your free audit 👉 hulkmarketing.co.uk/audit/
+*Caption hook:* _How many offences is your business guilty of? 👇_
+
+📱 1080x1350 post · Hulk lime and black
+
+──────────────── NOTES ────────────────
+- "37 lost customers" and the offences are illustrative examples, not a real client's figures.
+- Built in code (0 credits): pipeline_hulkpcn/post_pcn.py
