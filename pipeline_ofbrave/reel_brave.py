@@ -1,7 +1,7 @@
 """Organic Fostering reel "One Brave Step" - 1080x1920, 30 fps, 49 s.
 Seven stills made by the user in Lovart (workspace_ofbrave/img/s1-s7.jpg). The camera flies into the old family photo
-in scene 2 with a 3D move and the photo comes to life as the scene 3 kitchen memory. Voiceover: Piper TTS (Cori, public domain, narrator;
-Northern English Male, CC BY-SA 4.0, the man's line). Transitions: rack focus, 3D fly-into-the-photo, film burn,
+in scene 2 with a 3D move and the photo comes to life as the scene 3 kitchen memory. Voiceover: Kokoro TTS (Apache 2.0), "Emma" (British
+female) narrating and "George" (British male) for the man's line. Transitions: rack focus, 3D fly-into-the-photo, film burn,
 sun-ray bloom, 3D door swing, focus dissolve, warm bloom to a plum end card with the photo floating as a 3D card.
 Live elements: rain running down the car windows, drizzle, dust in the office light, film flicker in the flashback.
 python reel_brave.py            -> reel/organic_fostering/one_brave_step/organic_fostering_one_brave_step.mp4
@@ -41,26 +41,29 @@ END = 40.8                     # bloom into end card
 
 # voiceover clips (file, reel time) and their captions: list of pages, each page a list of (offset, text)
 VO = [
-    ('01', 0.8, 1480, [[(0.0, 'He sat outside the fostering office,'), (2.0, 'wondering if he was ready.')]]),
-    ('02', 5.7, 1480, [[(0.0, 'In his hands was an old photograph'), (2.25, 'of the family who had once')],
-                       [(3.4, 'welcomed him into their home.')]]),
+    ('01', 0.8, 1480, [[(0.0, 'He sat outside the fostering office,'), (2.15, 'wondering if he was ready.')]]),
+    ('02', 5.7, 1480, [[(0.0, 'In his hands was an old photograph'), (2.4, 'of the family who had once')],
+                       [(3.55, 'welcomed him into their home.')]]),
     ('03', 12.7, 1500, [[(0.0, 'He had grown up in care.')]]),
-    ('04', 16.2, 1480, [[(0.0, 'Now, he wondered whether he could'), (1.75, 'offer another child the same')],
-                        [(3.2, 'sense of safety and belonging.')]]),
+    ('04', 16.2, 1480, [[(0.0, 'Now, he wondered whether he could'), (1.6, 'offer another child the same')],
+                        [(2.9, 'sense of safety and belonging.')]]),
     ('05', 22.5, 1480, [[(0.0, 'One brave step.')]]),
-    ('06', 26.4, 1090, [[(0.25, '“Someone was there for me'), (1.6, 'when I needed them.')],
-                        [(2.75, 'I’d love to be that person'), (4.0, 'for someone else.”')]]),
+    ('06', 26.3, 1090, [[(0.05, '“Someone was there for me'), (1.65, 'when I needed them.')],
+                        [(3.2, 'I’d love to be that person'), (5.0, 'for someone else.”')]]),
     ('07', 32.6, 1090, [[(0.0, 'You don’t need to have all the answers'), (1.75, 'to start your fostering journey.')]]),
-    ('08', 36.3, 1090, [[(0.0, 'At Organic Fostering, we’re here'), (2.0, 'to listen, guide and support you.')]]),
+    ('08', 36.3, 1090, [[(0.0, 'At Organic Fostering, we’re here'), (1.9, 'to listen, guide and support you.')]]),
     ('09', 41.9, None, []),
     ('10', 44.9, None, []),
 ]
 PEACH_LINES = {'One brave step.', 'He had grown up in care.'}
 
 
+VO_DIR = f'{WS}/vo_kokoro'
+
+
 def vo_len(n):
     from scipy.io import wavfile
-    sr, d = wavfile.read(f'{WS}/vo_final/{n}.wav')
+    sr, d = wavfile.read(f'{VO_DIR}/{n}.wav')
     return len(d) / sr
 
 

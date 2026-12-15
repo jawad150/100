@@ -3,7 +3,7 @@ an original soft piano score in D major (66 bpm) with a music-box line in the fl
 day and a lift on "One brave step"; sound design: rain on the car roof that eases off as the sun comes out, film
 projector and crackle in the flashback, a whoosh into the photo, the film burn, car door, footsteps on the wet
 pavement, the office door and its bell, room tone, mugs and the folder sliding across the table.
-Voiceover: Piper TTS, Cori (public domain) narrating and Northern English Male (CC BY-SA 4.0) for the man's line.
+Voiceover: Kokoro TTS (Apache 2.0), Emma narrating and George for the man's line.
 -> workspace_ofbrave/audio/mix.wav"""
 import os, sys, importlib.util
 import numpy as np
@@ -149,9 +149,11 @@ sfx = reverb(sfx, wet=0.12, length=1.0, key='room')
 # ------------------------------------------------------------------ voiceover
 voice = np.zeros(N)
 for n_, at, _, _ in R.VO:
-    sr, v = wavfile.read(f'{WS}/vo_final/{n_}.wav')
-    v = v.astype(np.float64) / 32768
-    v = signal.resample_poly(v, 320, 147)          # 22050 -> 48000
+    sr, v = wavfile.read(f'{R.VO_DIR}/{n_}.wav')
+    v = v.astype(np.float64) / (32768 if v.dtype == np.int16 else 1)
+    from math import gcd
+    g_ = gcd(SR, sr)
+    v = signal.resample_poly(v, SR // g_, sr // g_)   # -> 48 kHz
     loud = np.abs(v) > 0.01
     v *= 10 ** (-16 / 20) / np.sqrt((v[loud] ** 2).mean())
     fl = int(0.02 * SR)
