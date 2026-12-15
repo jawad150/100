@@ -1,5 +1,5 @@
 """Hulk Marketing static post "Penalty Charge Notice" - 1080x1350, drawn in code (no credits).
-A yellow UK parking ticket tucked under a windscreen wiper, issued to "your business" for its online offences.
+A UK parking ticket (white slip, Hulk lime accents) tucked under a windscreen wiper, issued to "your business" for its online offences.
 -> reel/hulk_marketing/penalty_charge_notice/penalty_charge_notice.png + .jpg"""
 import os
 import numpy as np
@@ -17,6 +17,8 @@ LIME = (157, 239, 105)
 WHITE = (255, 255, 255)
 SOFT = (196, 201, 206)
 YEL = (255, 212, 0)
+PAPER = (246, 245, 240)
+GREY = (92, 96, 102)
 BLK = (20, 20, 20)
 rng = np.random.default_rng(47)
 
@@ -92,10 +94,10 @@ def ticket():
     for i in range(n + 1):
         x = TW * i / n
         zig.append((x * S, (TH - (10 if i % 2 else 0)) * S))
-    d.polygon([(0, 0), (TW * S, 0)] + zig[::-1], fill=YEL)
+    d.polygon([(0, 0), (TW * S, 0)] + zig[::-1], fill=PAPER)
     # paper texture
     a = np.asarray(im).astype(np.float32)
-    noise = rng.normal(0, 5, a.shape[:2])
+    noise = rng.normal(0, 3.5, a.shape[:2])
     a[..., :3] += noise[..., None] * (a[..., 3:4] > 0)
     im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), 'RGBA')
     d = ImageDraw.Draw(im)
@@ -103,30 +105,30 @@ def ticket():
     d.rectangle([0, 0, TW * S, 120 * S], fill=BLK)
     for k in range(-2, 40):
         x = k * 30
-        d.polygon([(x * S, 0), ((x + 15) * S, 0), ((x + 3) * S, 16 * S), ((x - 12) * S, 16 * S)], fill=YEL)
-    tx(d, TW / 2, 38, 'PENALTY CHARGE NOTICE', P('black', 47), YEL, 'mt')
-    tx(d, TW / 2, 92, 'BUSINESS VISIBILITY ENFORCEMENT', M('Bold', 17), (255, 255, 255, 200), 'mt', track=3)
+        d.polygon([(x * S, 0), ((x + 15) * S, 0), ((x + 3) * S, 16 * S), ((x - 12) * S, 16 * S)], fill=LIME)
+    tx(d, TW / 2, 38, 'PENALTY CHARGE NOTICE', P('black', 47), WHITE, 'mt')
+    tx(d, TW / 2, 92, 'BUSINESS VISIBILITY ENFORCEMENT', M('Bold', 17), LIME, 'mt', track=3)
     m22 = M('Bold', 22)
     tx(d, 34, 140, 'PCN No.  HM-2027-0047', m22, BLK)
     tx(d, TW - 34, 140, 'ISSUED: TODAY 09:14', m22, BLK, 'ra')
     dashed(d, 34, TW - 34, 182, BLK)
     lab = M('Bold', 18)
-    tx(d, 34, 198, 'ISSUED TO', lab, (60, 50, 0), track=3)
+    tx(d, 34, 198, 'ISSUED TO', lab, GREY, track=3)
     tx(d, 34, 222, 'Your business', P('xb', 36), BLK)
-    tx(d, 430, 198, 'LOCATION', lab, (60, 50, 0), track=3)
+    tx(d, 430, 198, 'LOCATION', lab, GREY, track=3)
     tx(d, 430, 222, 'Page 2 of Google', P('xb', 36), BLK)
     dashed(d, 34, TW - 34, 286, BLK)
-    tx(d, 34, 302, 'CONTRAVENTIONS', lab, (60, 50, 0), track=3)
+    tx(d, 34, 302, 'CONTRAVENTIONS', lab, GREY, track=3)
     y = 334
     for code, text in OFFENCES:
         d.rectangle([34 * S, y * S, 96 * S, (y + 50) * S], fill=BLK)
-        tx(d, 65, y + 25, code, M('ExtraBold', 26), YEL, 'mm')
+        tx(d, 65, y + 25, code, M('ExtraBold', 26), LIME, 'mm')
         tx(d, 118, y + 25, text, P('sb', 31), BLK, 'lm')
         y += 62
     # penalty box
     py = y + 14
-    d.rectangle([34 * S, py * S, (TW - 34) * S, (py + 118) * S], outline=BLK, width=5 * S)
-    tx(d, 58, py + 16, 'PENALTY', lab, (60, 50, 0), track=3)
+    d.rectangle([34 * S, py * S, (TW - 34) * S, (py + 118) * S], fill=LIME, outline=BLK, width=5 * S)
+    tx(d, 58, py + 16, 'PENALTY', lab, BLK, track=3)
     tx(d, 58, py + 98, '37 lost customers', P('black', 50), BLK, 'ls')
     tx(d, TW - 58, py + 98, 'this month', P('sb', 28), BLK, 'rs')
     # barcode + appeal
