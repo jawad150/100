@@ -1,0 +1,44 @@
+HULK MARKETING · REEL · "THE SEARCH CUP FINAL" (match day commentary)
+Files: hulk_marketing_search_cup_final.mp4 (full quality) · hulk_marketing_search_cup_final_share.mp4 (smaller, for WhatsApp)
+Format: 9:16, 1080x1920, 30 fps, 30 s, commentary + stadium sound. Built in code, 0 credits.
+
+──────────────── INSTAGRAM CAPTION ────────────────
+Big match today. One customer. One leaking boiler. ⚽
+
+Smith: blurry logo, opening hours from 2022, 3.1 stars.
+Jones: real photos, replies in an hour, 4.9 stars.
+
+VAR didn't need long. 🔍 Jones scores.
+
+Customers pick the best profile, not the best plumber. Make sure it's yours.
+Get your free audit 👉 hulkmarketing.co.uk/audit/
+
+#smallbusiness #localbusiness #smallbusinessuk #googlebusinessprofile #localseo #tradesmen #plumber #digitalmarketing #hulkmarketing
+
+──────────────── COMMENT HOOK (pin) ────────────────
+Be honest: is your business playing like Smith or Jones? ⚽
+
+──────────────── WHATSAPP TEXT ────────────────
+*⚽ Hulk Marketing Reel: THE SEARCH CUP FINAL*
+
+Live football-style commentary as two plumbers compete for one customer.
+
+🏟️ _"Big match today. One customer. One leaking boiler."_
+📱 She searches "plumber near me"
+😬 Smith: blurry logo, hours from 2022 → 🟨 yellow card
+🔍 *VAR check:* reviews. Smith ★3.1 vs Jones ★4.9
+⚽ _"JONES SCORES. Booked in 30 seconds. What a profile."_
+🏁 Full time: Smith 0 - 1 Jones
+
+*End:* Customers pick the best profile, not the best plumber. Make sure it's yours.
+*CTA:* Get your free audit 👉 hulkmarketing.co.uk/audit/
+
+🎙️ Commentary voice + stadium crowd, whistles and the goal roar
+✨ TV broadcast graphics, live scoreboard, VAR check, Hulk logo wipes
+📱 30 seconds · 9:16 Reel
+
+──────────────── NOTES ────────────────
+- Smith Plumbing and Jones Plumbing are made-up businesses; ratings are illustrative.
+- On screen it is called "The Search Cup Final" (not linked to any TV programme).
+- Commentary: Kokoro TTS "George" (open source, Apache 2.0). Graphics, crowd and sound effects built in code.
+- Build: pipeline_hulkmatch/reel_match.py (runs audio_match.py)
