@@ -38,7 +38,7 @@ MONTHS = {
     5: dict(col=ORANGE, date=14, note='Panel today. Hands shaking.', stamp=True, heart=True),
     7: dict(col=PLUM, date=9, note='The call came. Sam, 11. Likes football and ketchup on everything.', cells={9: 'Sam'}, ketchup=True),
     10: dict(col=MAG, date=15, note='Parents’ evening. Proudest I’ve ever been of anyone.', star=True, cells={15: 'school'}),
-    12: dict(col=GREEN, date=20, note='Sam asked if he can help with Christmas dinner next year.', cells={25: 'dinner'},
+    12: dict(col=GREEN, date=25, note='Sam asked if he can help with Christmas dinner next year.', cells={25: 'dinner'},
              nextyear=True, snow=True, kid=True, lights=True),
 }
 
