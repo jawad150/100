@@ -1,0 +1,58 @@
+ORGANIC FOSTERING · CAROUSEL · "THE CALENDAR"
+Format: Instagram carousel, 9 slides, 1080x1350 (slide_01.jpg ... slide_09.jpg). Built in code, 0 credits.
+
+──────────────── INSTAGRAM CAPTION ────────────────
+Our first year of fostering, one calendar page at a time. 📅
+
+January: we finally picked up the phone.
+December: Sam asked if he can help with Christmas dinner next year.
+
+Next year. 🧡
+
+Every fostering journey starts with one conversation. Yours could start today.
+
+Start your enquiry. It carries no obligation.
+🌐 organicfostering.co.uk
+
+#fostering #fosteringuk #fostercarer #becomeafostercarer #fosterfamily #fostercare #organicfostering #fosteringjourney
+
+──────────────── COMMENT HOOK (pin) ────────────────
+Which month got you? 📅 Ours is December, every time. 🧡
+
+──────────────── SLIDES ────────────────
+1  Cover: "Our first year of fostering." Twelve months. One phone call.
+2  JANUARY (12th circled): Finally called Organic Fostering. Only took me two years.
+3  FEBRUARY ("clean" on the 4th, 5th, 6th; visit on the 7th): Home visit. Cleaned for three days. Nobody looked at the oven.
+4  MARCH (14th, training): Training. Met six lovely people just as nervous as us.
+5  MAY (heart on the 14th): Panel today. Hands shaking. APPROVED stamp.
+6  JULY (9th, "Sam", ketchup heart): The call came. Sam, 11. Likes football and ketchup on everything.
+7  OCTOBER (gold star on the 15th): Parents' evening. Proudest I've ever been of anyone.
+8  DECEMBER (20th; "dinner" on the 25th; Sam's football doodle): Sam asked if he can help with Christmas dinner next year. Next year.
+9  A blank JANUARY 2027 calendar: "Your year could start with one phone call." One year. It started with one phone call.
+   Start your enquiry. It carries no obligation. organicfostering.co.uk
+
+──────────────── ALT TEXT ────────────────
+A family wall calendar for 2026 hanging in a kitchen, shown month by month with handwritten sticky notes telling a foster carer's first year: calling Organic Fostering in January, a home visit in February, training in March, panel approval in May, a boy called Sam arriving in July, parents' evening in October, and in December Sam asking to help with Christmas dinner next year. The last slide shows a blank January 2027 calendar with the note: your year could start with one phone call.
+
+──────────────── WHATSAPP TEXT ────────────────
+*📅 Organic Fostering Carousel: THE CALENDAR*
+
+A family wall calendar, swiped month by month. Each page has a handwritten sticky note from a foster carer's first year:
+
+📅 *Jan:* Finally called Organic Fostering. Only took me two years.
+📅 *Feb:* Home visit. Cleaned for three days. Nobody looked at the oven.
+📅 *Mar:* Training. Met six lovely people just as nervous as us.
+📅 *May:* Panel today. Hands shaking. APPROVED 🧡
+📅 *Jul:* The call came. Sam, 11. Likes football and ketchup on everything.
+📅 *Oct:* Parents' evening. Proudest I've ever been of anyone. ⭐
+📅 *Dec:* Sam asked if he can help with Christmas dinner next year. _Next year._
+
+✨ *Twist ending:* a blank 2027 calendar. "Your year could start with one phone call."
+*CTA:* Start your enquiry. It carries no obligation.
+🌐 organicfostering.co.uk
+
+📱 9 slides · 1080x1350 · OF colours
+
+──────────────── NOTES ────────────────
+- The story and Sam are illustrative, not a real family. Please check the steps and timings match OF's process.
+- Build: pipeline_ofcal/carousel_calendar.py
