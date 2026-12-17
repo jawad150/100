@@ -80,7 +80,13 @@ HERO = load(f'{WS}/src/hero.jpg')
 FR = {k: load(f'{WS}/frames/{k}.png') for k in ('p1', 'p3', 'p4', 'p6', 'p7')}
 
 
+DRIFT_T = [0.0]
+
+
 def camera(img, z, fx, fy, dx=0.0, dy=0.0):
+    t = DRIFT_T[0]
+    dx += 5 * math.sin(t * 0.9) + 2.5 * math.sin(t * 2.3 + 1)
+    dy += 4 * math.sin(t * 0.7 + 2) + 2 * math.sin(t * 1.9)
     sh, sw = img.shape[:2]
     s0 = max(W / sw, H / sh) * z
     cw, ch = W / s0, H / s0
@@ -179,8 +185,8 @@ def buzz_shake(t, arrivals):
 
 # ------------------------------------------------------------------ phone screens inside the photos
 P1_Q = np.float32([(372, 777), (575, 811), (357, 1034), (108, 967)])          # TL TR BR BL in p1 px
-P3_Q = np.float32([(97, 492), (291, 457), (388, 884), (243, 902)])
-P3_TOP = 0.52                                                                 # unoccluded top part of p3's screen
+P3_Q = np.float32([(103, 503), (272, 461), (459, 843), (276, 900)])
+P3_TOP = 1.0                                                                  # the whole screen is visible
 
 
 def round_mask(w, h, r):
@@ -223,6 +229,14 @@ def screen_insert(plate, quad, ui_img, frac=1.0, glow=1.0, occl=None):
     return plate * (1 - m) + comp * m
 
 
+def screen_glow(plate, quad, k=1.0):
+    ph, pw = plate.shape[:2]
+    m = np.zeros((ph, pw), np.float32)
+    cv2.fillPoly(m, [quad.astype(np.int32)], 1.0)
+    g = cv2.GaussianBlur(m, (0, 0), 40)[..., None] * (1 - cv2.GaussianBlur(m, (0, 0), 2)[..., None])
+    return screen(plate, g * 0.22 * k * np.array([1.0, 0.82, 0.86], np.float32))
+
+
 _occ3 = np.zeros(FR['p3'].shape[:2], np.float32)
 cv2.circle(_occ3, (378, 606), 34, 1.0, -1)                                        # the fingertip over the screen
 OCC3 = cv2.GaussianBlur(_occ3, (0, 0), 3)[..., None]
@@ -238,7 +252,7 @@ def p1_plate(t):
     if key not in P1_STATES:
         ui = lock_frame(t, arrivals=MSG_T[:1]) if on > 0 else np.zeros((H, W, 3), np.float32)
         ui = ui * on + np.array([0.02, 0.02, 0.03], np.float32) * (1 - on)
-        P1_STATES[key] = screen_insert(FR['p1'], P1_Q, ui, glow=1.0)
+        P1_STATES[key] = screen_glow(screen_insert(FR['p1'], P1_Q, ui, glow=1.0), P1_Q, on)
         if len(P1_STATES) > 40:
             P1_STATES.pop(next(iter(P1_STATES)))
     return P1_STATES[key]
@@ -248,7 +262,7 @@ def p3_plate():
     global P3_PLATE
     if P3_PLATE is None:
         ui = lock_frame(99.0)
-        P3_PLATE = screen_insert(FR['p3'], P3_Q, ui, frac=P3_TOP, occl=OCC3)
+        P3_PLATE = screen_glow(screen_insert(FR['p3'], P3_Q, ui, frac=P3_TOP), P3_Q)
     return P3_PLATE
 
 
@@ -517,6 +531,7 @@ def over(base, ov):
 # ------------------------------------------------------------------ frame
 def frame(t, f):
     global END_BG
+    DRIFT_T[0] = t
     if t < B0:
         a = sA(t)
     elif t < A1 + 0.25:                                   # tilt down to the phone (vertical whip)
