@@ -185,6 +185,7 @@ def buzz_shake(t, arrivals):
 
 # ------------------------------------------------------------------ phone screens inside the photos
 P1_Q = np.float32([(372, 777), (575, 811), (357, 1034), (108, 967)])          # TL TR BR BL in p1 px
+P1_LIM = np.float32([(371, 774), (580, 806), (362, 1046), (103, 975)])       # limit for the p1 glass search (bezel rim is thin there)
 P3_Q = np.float32([(103, 503), (272, 461), (459, 843), (276, 900)])
 P3_TOP = 1.0                                                                  # the whole screen is visible
 
@@ -210,21 +211,24 @@ _MASKS = {}
 
 
 def glass_mask(plate, quad, key):
-    """the real screen glass in the photo: bright pixels inside the bezel, holes filled, notch kept out"""
+    """the real screen glass in the photo: every non-dark pixel inside the black bezel, connected to the screen centre"""
     if key in _MASKS:
         return _MASKS[key]
     ph, pw = plate.shape[:2]
     poly = np.zeros((ph, pw), np.uint8)
-    cv2.fillPoly(poly, [expand(quad, 1.06 if key == 'p3' else 1.015).astype(np.int32)], 255)
-    lum = plate.mean(2)
-    m = ((lum > 0.30) & (poly > 0)).astype(np.uint8) * 255
-    m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
-    cs, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
-    c = max(cs, key=cv2.contourArea)
-    full = np.zeros((ph, pw), np.uint8)
-    cv2.drawContours(full, [c], -1, 255, -1)
-    full = cv2.erode(full, np.ones((3, 3), np.uint8))
-    out = cv2.GaussianBlur(full.astype(np.float32) / 255, (0, 0), 0.8)[..., None]
+    lim = expand(quad, 1.12) if key == 'p3' else P1_LIM
+    cv2.fillPoly(poly, [lim.astype(np.int32)], 255)
+    lum = cv2.GaussianBlur(plate.mean(2), (0, 0), 0.7)
+    m = ((lum > 0.20) & (poly > 0)).astype(np.uint8)
+    m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    n, lab = cv2.connectedComponents(m, connectivity=4)
+    cx, cy = quad.mean(0).astype(int)
+    full = (lab == lab[cy, cx]).astype(np.uint8) * 255
+    cs, _ = cv2.findContours(full, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+    full[:] = 0
+    cv2.drawContours(full, [max(cs, key=cv2.contourArea)], -1, 255, -1)
+    full = cv2.dilate(full, np.ones((3, 3), np.uint8))          # cover the soft glass-to-bezel edge
+    out = cv2.GaussianBlur(full.astype(np.float32) / 255, (0, 0), 0.7)[..., None]
     _MASKS[key] = out
     return out
 
@@ -233,7 +237,7 @@ def screen_insert(plate, quad, ui_img, frac=1.0, glow=1.0, occl=None, key=None):
     """warp ui_img onto the phone screen of the plate, clipped to the real glass shape; keep the photo's reflections"""
     ph, pw = plate.shape[:2]
     src = np.float32([(0, 0), (W, 0), (W, H), (0, H)])
-    M = cv2.getPerspectiveTransform(src, expand(quad, 1.035))
+    M = cv2.getPerspectiveTransform(src, expand(quad, 1.08))
     ui = cv2.warpPerspective(ui_img, M, (pw, ph), flags=cv2.INTER_AREA, borderMode=cv2.BORDER_REPLICATE)
     m = glass_mask(plate, quad, key or id(plate))
     lum = plate.mean(2, keepdims=True)
