@@ -201,26 +201,41 @@ def round_mask(w, h, r):
 UI_MASK = round_mask(W, H, 110)
 
 
-def screen_insert(plate, quad, ui_img, frac=1.0, glow=1.0, occl=None):
-    """warp ui_img onto the phone screen quad of the plate (in plate px); keep the photo's reflections"""
+def expand(quad, k):
+    c = quad.mean(0)
+    return (c + (quad - c) * k).astype(np.float32)
+
+
+_MASKS = {}
+
+
+def glass_mask(plate, quad, key):
+    """the real screen glass in the photo: bright pixels inside the bezel, holes filled, notch kept out"""
+    if key in _MASKS:
+        return _MASKS[key]
     ph, pw = plate.shape[:2]
-    src = np.float32([(0, 0), (W, 0), (W, H * frac), (0, H * frac)])
-    q = quad.copy()
-    if frac < 1:
-        q[2] = quad[1] + (quad[2] - quad[1]) * frac
-        q[3] = quad[0] + (quad[3] - quad[0]) * frac
-    M = cv2.getPerspectiveTransform(src, q)
-    ui = cv2.warpPerspective(ui_img, M, (pw, ph), flags=cv2.INTER_AREA)
-    m = cv2.warpPerspective(UI_MASK if frac >= 1 else np.ones((H, W), np.float32) * (np.arange(H)[:, None] < H * frac - 1), M, (pw, ph))
-    m = cv2.GaussianBlur(m, (0, 0), 1.2)[..., None]
-    if frac < 1:      # fade into the original screen at the cut
-        fade = np.ones((H, W), np.float32)
-        yy = np.arange(H)[:, None] / H
-        fade *= np.clip((frac - yy) / 0.08, 0, 1)
-        fade = np.repeat(fade, W, 1) if fade.shape[1] == 1 else fade
-        m = m * cv2.warpPerspective(fade.astype(np.float32), M, (pw, ph))[..., None]
-    if occl is not None:
-        m = m * (1 - occl)
+    poly = np.zeros((ph, pw), np.uint8)
+    cv2.fillPoly(poly, [expand(quad, 1.06 if key == 'p3' else 1.015).astype(np.int32)], 255)
+    lum = plate.mean(2)
+    m = ((lum > 0.30) & (poly > 0)).astype(np.uint8) * 255
+    m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
+    cs, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+    c = max(cs, key=cv2.contourArea)
+    full = np.zeros((ph, pw), np.uint8)
+    cv2.drawContours(full, [c], -1, 255, -1)
+    full = cv2.erode(full, np.ones((3, 3), np.uint8))
+    out = cv2.GaussianBlur(full.astype(np.float32) / 255, (0, 0), 0.8)[..., None]
+    _MASKS[key] = out
+    return out
+
+
+def screen_insert(plate, quad, ui_img, frac=1.0, glow=1.0, occl=None, key=None):
+    """warp ui_img onto the phone screen of the plate, clipped to the real glass shape; keep the photo's reflections"""
+    ph, pw = plate.shape[:2]
+    src = np.float32([(0, 0), (W, 0), (W, H), (0, H)])
+    M = cv2.getPerspectiveTransform(src, expand(quad, 1.035))
+    ui = cv2.warpPerspective(ui_img, M, (pw, ph), flags=cv2.INTER_AREA, borderMode=cv2.BORDER_REPLICATE)
+    m = glass_mask(plate, quad, key or id(plate))
     lum = plate.mean(2, keepdims=True)
     refl = cv2.GaussianBlur(lum, (0, 0), 18)
     refl = refl[..., None] if refl.ndim == 2 else refl
@@ -252,7 +267,7 @@ def p1_plate(t):
     if key not in P1_STATES:
         ui = lock_frame(t, arrivals=MSG_T[:1]) if on > 0 else np.zeros((H, W, 3), np.float32)
         ui = ui * on + np.array([0.02, 0.02, 0.03], np.float32) * (1 - on)
-        P1_STATES[key] = screen_glow(screen_insert(FR['p1'], P1_Q, ui, glow=1.0), P1_Q, on)
+        P1_STATES[key] = screen_glow(screen_insert(FR['p1'], P1_Q, ui, glow=1.0, key='p1'), P1_Q, on)
         if len(P1_STATES) > 40:
             P1_STATES.pop(next(iter(P1_STATES)))
     return P1_STATES[key]
@@ -262,7 +277,7 @@ def p3_plate():
     global P3_PLATE
     if P3_PLATE is None:
         ui = lock_frame(99.0)
-        P3_PLATE = screen_glow(screen_insert(FR['p3'], P3_Q, ui, frac=P3_TOP), P3_Q)
+        P3_PLATE = screen_glow(screen_insert(FR['p3'], P3_Q, ui, key='p3'), P3_Q)
     return P3_PLATE
 
 
