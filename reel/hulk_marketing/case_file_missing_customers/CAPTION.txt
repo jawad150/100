@@ -1,0 +1,54 @@
+HULK MARKETING · CAROUSEL · "CASE FILE: THE MISSING CUSTOMERS"
+Format: Instagram carousel, 9 slides, 1080x1350 (slide_01.jpg ... slide_09.jpg) + hulk_marketing_case_file.pdf
+Design: noir detective desk under one warm lamp: case folder, evidence bags, typewriter labels, detective notes,
+cork evidence board with red string, UNSOLVED and CASE CLOSED stamps. Built in code, 0 credits.
+
+──────────────── INSTAGRAM CAPTION ────────────────
+Case No. 047: The Missing Customers. 🕵️
+
+Dave's Barbers. Great cuts. 22 years trading. Customers down 40%.
+We followed the evidence. It was never the haircuts. 💈
+
+Got a case of missing customers? We'll investigate for free.
+👉 hulkmarketing.co.uk/audit/
+
+#smallbusiness #localbusiness #smallbusinessuk #googlebusinessprofile #localseo #barbershop #digitalmarketing #hulkmarketing
+
+──────────────── COMMENT HOOK (pin) ────────────────
+Which exhibit would we find on your business? A, B, C or D? 🔍
+
+──────────────── SLIDES ────────────────
+1  Case folder stamped UNSOLVED: "Where did the customers go?"
+2  The victim: Dave's Barbers. 22 years trading. Great cuts. Customers down 40%.
+3  Exhibit A: blurry shopfront photo from 2019, still the main photo online
+4  Exhibit B: 2-star review, no reply for 14 months
+5  Exhibit C: Google says closed on Saturdays (he's open 9 to 5)
+6  Exhibit D: website takes 9.2 seconds to load on a phone
+7  The evidence board: the suspect is Dave's online presence. "It was never the haircuts."
+8  CASE CLOSED: new photos, every review answered, correct hours, 1.8 s website. Customers back in 30 days.
+9  "Got a case of missing customers? We'll investigate for free." Get your free audit · hulkmarketing.co.uk/audit/
+
+──────────────── WHATSAPP TEXT ────────────────
+*💚 Hulk Marketing Carousel: CASE FILE: THE MISSING CUSTOMERS* 🕵️
+
+_A detective case file, swiped like a crime investigation._
+
+🗂️ *Case No. 047:* Dave's Barbers
+Great cuts. 22 years trading. Customers down 40%.
+
+🔍 *Exhibit A:* blurry shopfront photo from 2019
+🔍 *Exhibit B:* 2-star review, unanswered for 14 months
+🔍 *Exhibit C:* Google says "Closed Saturdays" (it isn't)
+🔍 *Exhibit D:* website takes 9 seconds to load
+
+🧵 *The suspect?* Dave's online presence.
+✅ *Case closed:* fixed in 30 days. Customers back.
+
+*CTA:* Got a case of missing customers? We'll investigate for free.
+👉 Get your free audit: hulkmarketing.co.uk/audit/
+
+📱 9-slide carousel · 1080x1350 · Hulk lime and black
+
+──────────────── NOTES ────────────────
+- Dave's Barbers, the review and all figures are illustrative, not a real client.
+- Build: pipeline_hulkcase/carousel_case.py
