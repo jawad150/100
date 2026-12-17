@@ -1,0 +1,42 @@
+ORGANIC FOSTERING · REEL · "MESSAGES FROM THE FUTURE"
+Files: organic_fostering_messages_from_the_future.mp4 (full quality) · ..._share.mp4 (smaller, for WhatsApp)
+Format: 9:16, 1080x1920, 30 fps, 29 s, narration + music + sound effects
+
+──────────────── INSTAGRAM CAPTION ────────────────
+Saturday morning, 2033. 📱
+
+"Passed my driving test. You're my first passenger."
+"Got the uni offer. Couldn't have done it without you 🧡"
+"Sunday dinner still on? Bringing dessert."
+
+But it all started with one message, years before.
+
+Fostering doesn't end when they grow up. Your story could start today.
+Start your enquiry. It carries no obligation.
+🌐 organicfostering.co.uk
+
+#fostering #fosteringuk #fostercarer #becomeafostercarer #fosterfamily #fostercare #organicfostering
+
+──────────────── COMMENT HOOK (pin) ────────────────
+Which message would mean the most to you? 🧡
+
+──────────────── WHATSAPP TEXT ────────────────
+*🧡 Organic Fostering Reel: MESSAGES FROM THE FUTURE* 📱
+
+2033: a foster carer's phone lights up with messages from Sam, a young man she once looked after.
+📳 Passed my driving test · 📳 Got the uni offer · 📳 Sunday dinner still on?
+⏪ VHS rewind back to 2026… she nervously sends her first enquiry.
+🔔 "Organic Fostering: Thanks for your enquiry. We'll call you tomorrow 🧡"
+
+*End:* Fostering doesn't end when they grow up.
+*CTA:* Start your enquiry. It carries no obligation.
+🌐 organicfostering.co.uk
+
+🎙️ Warm British narration · 🎵 soft piano, phone buzzes, rewind effect
+📱 29 seconds · 9:16 Reel
+
+──────────────── NOTES ────────────────
+- Pictures generated in Higgsfield (Nano Banana 3) by the team; storyboard frames upscaled 4x with Real-ESRGAN.
+- Phone screens, captions, end card, music and sound effects made in code. Narration: Kokoro TTS "Emma" (Apache 2.0).
+- Sam and the messages are illustrative, not a real young person.
+- Build: pipeline_offuture/reel_future.py (runs audio_future.py)
