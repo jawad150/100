@@ -76,8 +76,18 @@ def load(path):
 
 
 # ------------------------------------------------------------------ plates
-HERO = load(f'{WS}/src/hero.jpg')
-FR = {k: load(f'{WS}/frames/{k}.png') for k in ('p1', 'p3', 'p4', 'p6', 'p7')}
+K = 2                                                   # HQ plates are 2x the size of the first 4x upscale
+HERO = load(f'{WS}/hq/hero.png')
+
+
+def load_hq(k):
+    ref = cv2.imread(f'{WS}/frames/{k}.png').shape[:2]     # keep the exact geometry the phone quads were measured on
+    img = cv2.imread(f'{WS}/hq/{k}.png')
+    img = cv2.resize(img, (ref[1] * K, ref[0] * K), interpolation=cv2.INTER_AREA)
+    return cv2.cvtColor(img, cv2.COLOR_BGR2RGB).astype(np.float32) / 255
+
+
+FR = {k: load_hq(k) for k in ('p1', 'p3', 'p4', 'p6', 'p7')}
 
 
 DRIFT_T = [0.0]
@@ -184,9 +194,9 @@ def buzz_shake(t, arrivals):
 
 
 # ------------------------------------------------------------------ phone screens inside the photos
-P1_Q = np.float32([(372, 777), (575, 811), (357, 1034), (108, 967)])          # TL TR BR BL in p1 px
-P1_LIM = np.float32([(371, 774), (580, 806), (362, 1046), (103, 975)])       # limit for the p1 glass search (bezel rim is thin there)
-P3_Q = np.float32([(103, 503), (272, 461), (459, 843), (276, 900)])
+P1_Q = K * np.float32([(372, 777), (575, 811), (357, 1034), (108, 967)])          # TL TR BR BL in p1 px
+P1_LIM = K * np.float32([(371, 774), (580, 806), (362, 1046), (103, 975)])       # limit for the p1 glass search (bezel rim is thin there)
+P3_Q = K * np.float32([(103, 503), (272, 461), (459, 843), (276, 900)])
 P3_TOP = 1.0                                                                  # the whole screen is visible
 
 
@@ -218,17 +228,17 @@ def glass_mask(plate, quad, key):
     poly = np.zeros((ph, pw), np.uint8)
     lim = expand(quad, 1.12) if key == 'p3' else P1_LIM
     cv2.fillPoly(poly, [lim.astype(np.int32)], 255)
-    lum = cv2.GaussianBlur(plate.mean(2), (0, 0), 0.7)
+    lum = cv2.GaussianBlur(plate.mean(2), (0, 0), 0.7 * K)
     m = ((lum > 0.20) & (poly > 0)).astype(np.uint8)
-    m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((3 * K - 1, 3 * K - 1), np.uint8))
     n, lab = cv2.connectedComponents(m, connectivity=4)
     cx, cy = quad.mean(0).astype(int)
     full = (lab == lab[cy, cx]).astype(np.uint8) * 255
     cs, _ = cv2.findContours(full, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
     full[:] = 0
     cv2.drawContours(full, [max(cs, key=cv2.contourArea)], -1, 255, -1)
-    full = cv2.dilate(full, np.ones((3, 3), np.uint8))          # cover the soft glass-to-bezel edge
-    out = cv2.GaussianBlur(full.astype(np.float32) / 255, (0, 0), 0.7)[..., None]
+    full = cv2.dilate(full, np.ones((3 * K - 1, 3 * K - 1), np.uint8))          # cover the soft glass-to-bezel edge
+    out = cv2.GaussianBlur(full.astype(np.float32) / 255, (0, 0), 0.7 * K)[..., None]
     _MASKS[key] = out
     return out
 
@@ -241,7 +251,7 @@ def screen_insert(plate, quad, ui_img, frac=1.0, glow=1.0, occl=None, key=None):
     ui = cv2.warpPerspective(ui_img, M, (pw, ph), flags=cv2.INTER_AREA, borderMode=cv2.BORDER_REPLICATE)
     m = glass_mask(plate, quad, key or id(plate))
     lum = plate.mean(2, keepdims=True)
-    refl = cv2.GaussianBlur(lum, (0, 0), 18)
+    refl = cv2.GaussianBlur(lum, (0, 0), 18 * K)
     refl = refl[..., None] if refl.ndim == 2 else refl
     shade = np.clip(0.80 + 0.35 * (refl - refl.mean()), 0.6, 1.15)
     comp = ui * shade * glow
@@ -252,13 +262,13 @@ def screen_glow(plate, quad, k=1.0):
     ph, pw = plate.shape[:2]
     m = np.zeros((ph, pw), np.float32)
     cv2.fillPoly(m, [quad.astype(np.int32)], 1.0)
-    g = cv2.GaussianBlur(m, (0, 0), 40)[..., None] * (1 - cv2.GaussianBlur(m, (0, 0), 2)[..., None])
+    g = cv2.GaussianBlur(m, (0, 0), 40 * K)[..., None] * (1 - cv2.GaussianBlur(m, (0, 0), 2 * K)[..., None])
     return screen(plate, g * 0.22 * k * np.array([1.0, 0.82, 0.86], np.float32))
 
 
 _occ3 = np.zeros(FR['p3'].shape[:2], np.float32)
-cv2.circle(_occ3, (378, 606), 34, 1.0, -1)                                        # the fingertip over the screen
-OCC3 = cv2.GaussianBlur(_occ3, (0, 0), 3)[..., None]
+cv2.circle(_occ3, (378 * K, 606 * K), 34 * K, 1.0, -1)                                        # the fingertip over the screen
+OCC3 = cv2.GaussianBlur(_occ3, (0, 0), 3 * K)[..., None]
 
 P1_STATES = {}
 P3_PLATE = None
