@@ -593,7 +593,7 @@ def s7():
         R.pin(im, px, py, (40, 110, 200))
     for (px, py) in ties + hub:
         R.pin(im, px, py, (214, 36, 38))
-    place(im, legal_pad(['It was never the haircuts.'], 380, 40, 'CONCLUSION'), 800, 1132, 4, lift=0.3)
+    place(im, legal_pad(['It was never the haircuts.'], 360, 40, 'CONCLUSION'), 515, 1205, -3, lift=0.3)
     im = R.finish(im, (0.5, 0.45))
     headline(im, 'The evidence board', None, 112)
     chrome(im, 7)
