@@ -77,17 +77,10 @@ def load(path):
 
 # ------------------------------------------------------------------ plates
 K = 2                                                   # HQ plates are 2x the size of the first 4x upscale
-HERO = load(f'{WS}/hq/hero.png')
-
-
-def load_hq(k):
-    ref = cv2.imread(f'{WS}/frames/{k}.png').shape[:2]     # keep the exact geometry the phone quads were measured on
-    img = cv2.imread(f'{WS}/hq/{k}.png')
-    img = cv2.resize(img, (ref[1] * K, ref[0] * K), interpolation=cv2.INTER_AREA)
-    return cv2.cvtColor(img, cv2.COLOR_BGR2RGB).astype(np.float32) / 255
-
-
-FR = {k: load_hq(k) for k in ('p1', 'p3', 'p4', 'p6', 'p7')}
+PL = f'{WS}/real/plates'                                # take 2: full-size Higgsfield photos, cropped to 9:16 (prep_real.py)
+HERO = load(f'{PL}/hero.png')
+FR = {k: load(f'{PL}/{k}.png') for k in ('p1', 'p3', 'p4', 'p6', 'p7')}
+LAST_M = {}
 
 
 DRIFT_T = [0.0]
@@ -194,9 +187,9 @@ def buzz_shake(t, arrivals):
 
 
 # ------------------------------------------------------------------ phone screens inside the photos
-P1_Q = K * np.float32([(372, 777), (575, 811), (357, 1034), (108, 967)])          # TL TR BR BL in p1 px
-P1_LIM = K * np.float32([(371, 774), (580, 806), (362, 1046), (103, 975)])       # limit for the p1 glass search (bezel rim is thin there)
-P3_Q = K * np.float32([(103, 503), (272, 461), (459, 843), (276, 900)])
+P1_Q = np.float32([(397, 993), (625, 1054), (348, 1423), (106, 1340)])          # TL TR BR BL in p1 px
+P1_LIM = None                                                                    # set after expand() below
+P3_Q = np.float32([(361, 663), (631, 685), (596, 1291), (320, 1263)])
 P3_TOP = 1.0                                                                  # the whole screen is visible
 
 
@@ -218,6 +211,8 @@ def expand(quad, k):
 
 
 _MASKS = {}
+P1_LIM = expand(P1_Q, 1.05)
+P6_PHONE = (345, 1175)                                   # her phone in the 2026 typing shot, plate px
 
 
 def glass_mask(plate, quad, key):
@@ -317,9 +312,9 @@ def sunlight(a, k, cx=0.05, cy=0.1):
     return screen(a, g * k * np.array([1.0, 0.78, 0.5], np.float32))
 
 
-def lamp_glow(a, t, k):
+def lamp_glow(a, t, k, cx=0.62, cy=0.12):
     fl = 1 + 0.03 * math.sin(t * 9) + 0.02 * math.sin(t * 23)
-    g = np.exp(-(((_xx / W - 0.62) / 0.45) ** 2 + ((_yy / H - 0.12) / 0.45) ** 2))[..., None]
+    g = np.exp(-(((_xx / W - cx) / 0.45) ** 2 + ((_yy / H - cy) / 0.45) ** 2))[..., None]
     return screen(a, g * k * fl * np.array([1.0, 0.7, 0.4], np.float32))
 
 
@@ -351,7 +346,7 @@ def sB(t):
     p = win(t, B0, B1 + 0.3)
     plate = p1_plate(t)
     sh = buzz_shake(t, MSG_T[:1])
-    a, _ = camera(plate, 1.0 + 0.22 * ease(p), 0.48, 0.66, dx=sh)
+    a, LAST_M['B'] = camera(plate, 1.0 + 0.22 * ease(p), 0.36, 0.62, dx=sh)
     a = sunlight(a, 0.18)
     return dust(a, t, 0.8)
 
@@ -367,22 +362,22 @@ def sC(t):
 
 def sD(t):
     p = win(t, D0, D1 + 0.3)
-    a, _ = camera(p3_plate(), 1.08 - 0.06 * ease(p), 0.42, 0.45)
+    a, _ = camera(p3_plate(), 1.08 - 0.06 * ease(p), 0.43, 0.48)
     a = sunlight(a, 0.15)
     return dust(a, t, 0.7)
 
 
 def sE(t):
     p = win(t, E0, E1)
-    a, _ = camera(FR['p4'], 1.05 + 0.10 * ease(p), 0.52, 0.36)
+    a, _ = camera(FR['p4'], 1.05 + 0.10 * ease(p), 0.54, 0.40)
     a = sunlight(a, 0.22 + 0.1 * p)
     return dust(a, t, 1.0)
 
 
 def sF(t):
     p = win(t, F0, F1 + 0.3)
-    a, _ = camera(FR['p6'], 1.04 + 0.12 * ease(p), 0.55, 0.42)
-    return lamp_glow(a, t, 0.18)
+    a, LAST_M['F'] = camera(FR['p6'], 1.04 + 0.12 * ease(p), 0.50, 0.47)
+    return lamp_glow(a, t, 0.18, 0.20, 0.13)
 
 
 def sG(t):
@@ -395,8 +390,8 @@ def sG(t):
 
 def sH(t):
     p = win(t, H0, H1 + 0.4)
-    a, _ = camera(FR['p7'], 1.04 + 0.12 * ease(p), 0.5, 0.36)
-    a = lamp_glow(a, t, 0.16)
+    a, _ = camera(FR['p7'], 1.04 + 0.12 * ease(p), 0.55, 0.42)
+    a = lamp_glow(a, t, 0.16, 0.08, 0.06)
     return screen(a, np.ones((1, 1, 3), np.float32) * np.array([1.0, 0.8, 0.6], np.float32) * 0.06 * ease(p))
 
 
@@ -484,8 +479,8 @@ def overlay_layer(t):
         d.text((W / 2, 380), 'Messages from the future.', font=F(900, 64), fill=(255, 255, 255, int(255 * k)), anchor='mm')
     if F0 < t < F0 + 2.0:                                # 2026 stamp
         k = ease(win(t, F0 + 0.1, F0 + 0.5)) * (1 - ease(win(t, F0 + 1.6, F0 + 2.0)))
-        d.text((300, 300), '2026', font=F(900, 120), fill=PEACH + (int(245 * k),), anchor='mm')
-        d.text((300, 390), 'EIGHT YEARS EARLIER', font=F(800, 26), fill=(255, 255, 255, int(220 * k)), anchor='mm')
+        d.text((790, 300), '2026', font=F(900, 120), fill=PEACH + (int(245 * k),), anchor='mm')
+        d.text((790, 390), 'EIGHT YEARS EARLIER', font=F(800, 26), fill=(255, 255, 255, int(220 * k)), anchor='mm')
     for n, at, txt in VO:                                # captions
         if not txt:
             continue
@@ -577,7 +572,8 @@ def frame(t, f):
         p = win(t, C0, B1)
         b = sB(t)
         z = 1 + 2.4 * ease(p) ** 2
-        M = np.float32([[z, 0, W / 2 - W * 0.47 * z], [0, z, H / 2 - H * 0.6 * z]])
+        qx, qy = LAST_M['B'] @ np.array([*P1_Q.mean(0), 1.0])
+        M = np.float32([[z, 0, W / 2 - qx * z], [0, z, H / 2 - qy * z]])
         b = cv2.warpAffine(b, M, (W, H), borderMode=cv2.BORDER_REFLECT)
         b = radial_blur(b, 0.15 * math.sin(math.pi * p))
         a = b * (1 - ease(p)) + sC(t) * ease(p)
@@ -611,7 +607,8 @@ def frame(t, f):
         p = win(t, G0, F1)
         b = sF(t)
         z = 1 + 2.2 * ease(p) ** 2
-        M = np.float32([[z, 0, W / 2 - W * 0.62 * z], [0, z, H / 2 - H * 0.55 * z]])
+        qx, qy = LAST_M['F'] @ np.array([*P6_PHONE, 1.0])
+        M = np.float32([[z, 0, W / 2 - qx * z], [0, z, H / 2 - qy * z]])
         b = cv2.warpAffine(b, M, (W, H), borderMode=cv2.BORDER_REFLECT)
         b = radial_blur(b, 0.15 * math.sin(math.pi * p))
         a = b * (1 - ease(p)) + sG(t) * ease(p)
