@@ -116,7 +116,7 @@ def squiggle(im, x0, x1, y, col=ORANGE, w=5):
     d.line(pts, fill=col, width=w, joint='curve')
 
 
-def quote_slide(n, img, say, mean, light=True, y0=None, box=None, top=0.36, top_k=0.58):
+def quote_slide(n, img, say, mean, light=True, y0=None, box=None, top=0.36, top_k=0.58, qmax=W - 128):
     im = grade(photo(img, y0, box), light, top=top, top_k=top_k)
     d = ImageDraw.Draw(im)
     pill(im, 'WHAT THEY SAY', 64, 78)
@@ -124,10 +124,10 @@ def quote_slide(n, img, say, mean, light=True, y0=None, box=None, top=0.36, top_
     qcol = PLUM if light else (255, 255, 255)
     q = '“' + say + '”'
     size = 92
-    while size > 70 and NF(900, size).getlength(q) > W - 128:
+    while size > 70 and NF(900, size).getlength(q) > qmax:
         size -= 2
     f = NF(900, size)
-    lines = wrap(q, f, W - 128)
+    lines = wrap(q, f, qmax)
     if len(lines) == 2:                                   # balance a two-line quote
         words = q.split()
         best = min(range(1, len(words)), key=lambda k: abs(f.getlength(' '.join(words[:k])) - f.getlength(' '.join(words[k:]))))
@@ -135,21 +135,22 @@ def quote_slide(n, img, say, mean, light=True, y0=None, box=None, top=0.36, top_
     y = 232
     for ln in lines:
         if light:
-            d.text((62, y), ln, font=f, fill=qcol, anchor='ls')
+            shadow_text(im, (62, y), ln, f, qcol, blur=6, alpha=95, col=(45, 10, 40))
         else:
             shadow_text(im, (62, y), ln, f, qcol)
         y += int(size * 1.08)
     y += 4
     d = ImageDraw.Draw(im)
     lab_col = MAG if light else PEACH
-    d.text((66, y), 'What they mean:', font=NF(800, 30), fill=lab_col, anchor='ls')
+    shadow_text(im, (66, y), 'What they mean:', NF(800, 30), lab_col, blur=6, alpha=95, col=(45, 10, 40))
+    d = ImageDraw.Draw(im)
     squiggle(im, 66, 300, y + 16, ORANGE, 4)
     hf = HF(70, 700)
     y += 92
     mcol = MAG if light else PEACH
     for ln in wrap(mean, hf, W - 140):
         if light:
-            shadow_text(im, (66, y), ln, hf, mcol, blur=10, alpha=60, col=(255, 255, 255))
+            shadow_text(im, (66, y), ln, hf, mcol, blur=6, alpha=95, col=(45, 10, 40))
         else:
             shadow_text(im, (66, y), ln, hf, mcol, blur=12, alpha=230, col=(20, 4, 18))
         y += 76
@@ -174,10 +175,13 @@ def s1():
     im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert('RGBA')
     d = ImageDraw.Draw(im)
     pill(im, 'A FOSTERING GUIDE', 64, 78)
-    d.text((62, 232), 'What they say', font=NF(900, 92), fill=PLUM, anchor='ls')
-    d.text((62, 336), 'vs what they mean.', font=NF(900, 92), fill=MAG, anchor='ls')
+    shadow_text(im, (62, 232), 'What they say', NF(900, 92), PLUM, blur=6, alpha=95, col=(45, 10, 40))
+    shadow_text(im, (62, 336), 'vs what they mean.', NF(900, 92), MAG, blur=6, alpha=95, col=(45, 10, 40))
+    d = ImageDraw.Draw(im)
     squiggle(im, 66, 560, 362, ORANGE, 6)
-    d.text((66, 420), 'Foster carers learn to listen differently.', font=NF(700, 34), fill=(108, 58, 94), anchor='ls')
+    shadow_text(im, (66, 420), 'Foster carers learn to', NF(700, 36), (108, 58, 94), blur=6, alpha=95, col=(45, 10, 40))
+    shadow_text(im, (66, 466), 'listen differently.', NF(700, 36), (108, 58, 94), blur=6, alpha=95, col=(45, 10, 40))
+    d = ImageDraw.Draw(im)
     counter_bubble(im, 1)
     chrome(im, 1)
     return im
@@ -188,8 +192,9 @@ def s6():
     d = ImageDraw.Draw(im)
     counter_bubble(im, 7)
     pill(im, 'THE GOOD NEWS', 64, 78)
-    d.text((62, 232), 'You don’t need', font=NF(900, 86), fill=PLUM, anchor='ls')
-    d.text((62, 330), 'all the answers.', font=NF(900, 86), fill=MAG, anchor='ls')
+    shadow_text(im, (62, 232), 'You don’t need', NF(900, 86), PLUM, blur=6, alpha=95, col=(45, 10, 40))
+    shadow_text(im, (62, 330), 'all the answers.', NF(900, 86), MAG, blur=6, alpha=95, col=(45, 10, 40))
+    d = ImageDraw.Draw(im)
     squiggle(im, 66, 520, 356, ORANGE, 5)
     f = NF(700, 34)
     y = 420
@@ -215,10 +220,12 @@ def s7():
     im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert('RGBA')
     d = ImageDraw.Draw(im)
     counter_bubble(im, 8)
-    d.text((62, 200), 'Every child deserves', font=NF(900, 76), fill=PLUM, anchor='ls')
-    d.text((62, 290), 'someone who listens.', font=NF(900, 76), fill=MAG, anchor='ls')
+    shadow_text(im, (62, 200), 'Every child deserves', NF(900, 76), PLUM, blur=6, alpha=95, col=(45, 10, 40))
+    shadow_text(im, (62, 290), 'someone who listens.', NF(900, 76), MAG, blur=6, alpha=95, col=(45, 10, 40))
+    d = ImageDraw.Draw(im)
     squiggle(im, 66, 560, 314, ORANGE, 5)
     shadow_text(im, (66, 372), 'Could it be you?', HF(62, 700), MAG, blur=10, alpha=230, col=(255, 250, 244))
+    shadow_text(im, (66, 372), 'Could it be you?', HF(62, 700), MAG, blur=6, alpha=95, col=(45, 10, 40))
     d = ImageDraw.Draw(im)
     # CTA block on the plum foot
     bw, bh = 470, 96
@@ -247,7 +254,7 @@ def s7():
 
 SLIDES = [
     s1,
-    lambda: quote_slide(2, 's2.jpg', 'I’m not hungry.', 'I’m not sure I’m allowed to ask.', True, 40),
+    lambda: quote_slide(2, 's2.jpg', 'I’m not hungry.', 'I’m not sure I’m allowed to ask.', True, 40, qmax=600),
     lambda: quote_slide(3, 's3_sofa.jpg', 'I don’t care.', 'Please don’t give up on me.', True, 40),
     lambda: quote_slide(4, 's4_bedtime.jpg', 'Can I keep the light on?', 'I’m still getting used to this house.', True, 30, top=0.46, top_k=0.74),
     lambda: quote_slide(5, 's5_homework.jpg', 'Whatever.', 'I’m testing if you’ll stay.', True, 30),
