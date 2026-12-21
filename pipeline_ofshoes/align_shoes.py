@@ -23,6 +23,20 @@ for i in range(1, 7):
     ms = [m for m, n in bf.knnMatch(d, dr, k=2) if m.distance < 0.72 * n.distance]
     src = np.float32([k[m.queryIdx].pt for m in ms]); dst = np.float32([kr[m.trainIdx].pt for m in ms])
     A, inl = cv2.estimateAffinePartial2D(src, dst, method=cv2.RANSAC, ransacReprojThreshold=4.0)   # scale + shift + tiny turn
+    # refine on the still parts of the frame (door, skirting, floor) with ECC
+    gr = cv2.GaussianBlur(cv2.cvtColor(ref, cv2.COLOR_BGR2GRAY), (0, 0), 2).astype(np.float32) / 255
+    gi = cv2.GaussianBlur(cv2.cvtColor(img, cv2.COLOR_BGR2GRAY), (0, 0), 2).astype(np.float32) / 255
+    em = np.full((h, w), 255, np.uint8)
+    em[int(h * 0.48):int(h * 0.82), :] = 0                                   # not the shoes
+    em[:int(h * 0.36), int(w * 0.38):] = 0                                   # not the coat, which changes too
+    Ae = A.astype(np.float32)
+    try:
+        _, Ae = cv2.findTransformECC(gr, gi, cv2.invertAffineTransform(Ae).astype(np.float32), cv2.MOTION_AFFINE,
+                                     (cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_COUNT, 200, 1e-6), em, 5)
+        A = cv2.invertAffineTransform(Ae)
+        print('   ecc refined', i)
+    except cv2.error as e:
+        print('   ecc failed', i, e)
     out = cv2.warpAffine(img, A, (w, h), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
     valid = cv2.warpAffine(np.full(img.shape[:2], 255, np.uint8), A, (w, h), flags=cv2.INTER_NEAREST, borderValue=0)
     cv2.imwrite(f'{WS}/aligned/v{i}.png', cv2.erode(valid, np.ones((9, 9), np.uint8)))    # real-photo area
