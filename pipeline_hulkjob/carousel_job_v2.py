@@ -69,7 +69,7 @@ def logo_dark(w):
 
 
 # ------------------------------------------------------------------ the job ticket
-def ticket(no, rows, w=500, h=820, stamp_=None, extra=None):
+def ticket(no, rows, w=600, h=860, stamp_=None, extra=None):
     """kraft job ticket with a reinforced eyelet; rows: (label, text, kind) kind in hand | big | print | tick"""
     im = Image.new('RGBA', (int(w * S), int(h * S)), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
@@ -88,26 +88,26 @@ def ticket(no, rows, w=500, h=820, stamp_=None, extra=None):
     y = 252
     for lab, val, kind in rows:
         if lab:
-            d.text(P(32, y), lab.upper(), font=PF('black', 15), fill=(110, 76, 40))
-            y += 26
+            d.text(P(32, y), lab.upper(), font=PF('black', 22), fill=(92, 60, 28))
+            y += 34
         if kind == 'tick':
-            fv = HF(40, 690)
+            fv = HF(50, 720)
             lines = wrap(val, fv, w - 120)
             d.rectangle(P(32, y + 4, 64, y + 36), outline=(110, 76, 40), width=2 * S)
             d.line(P(37, y + 20, 47, y + 31, 70, y - 2), fill=GREEN, width=int(5 * S), joint='curve')
             for k, ln in enumerate(lines):
-                d.text(P(80, y + k * 44), ln, font=fv, fill=PENB)
-            y += 18 + len(lines) * 44
+                d.text(P(80, y - 4 + k * 54), ln, font=fv, fill=PENB)
+            y += 20 + len(lines) * 54
             continue
         if kind == 'print':
-            fv = PF('bold', 22)
+            fv = PF('xb', 30)
             for ln in wrap(val, fv, w - 64):
-                d.text(P(32, y), ln, font=fv, fill=(44, 36, 30))
-                y += 30
+                d.text(P(32, y), ln, font=fv, fill=(30, 24, 20))
+                y += 40
             y += 18
             continue
-        size = 50 if kind == 'big' else 40
-        fv = HF(size, 690)
+        size = 64 if kind == 'big' else 52
+        fv = HF(size, 740)
         for k, ln in enumerate(wrap(val, fv, w - 64)):
             d.text(P(32 + (k % 2) * 3, y - 6), ln, font=fv, fill=PENB)
             y += size * 1.1
@@ -131,9 +131,9 @@ def ticket(no, rows, w=500, h=820, stamp_=None, extra=None):
 
 # ------------------------------------------------------------------ type on the wall
 def tape(im, text, x, y, ang=-2.0):
-    f = PF('black', 24)
+    f = PF('black', 28)
     tw = f.getlength(text) / S
-    w, h = tw + 56, 50
+    w, h = tw + 60, 56
     t = canvas(w, h)
     d = ImageDraw.Draw(t)
     rr = np.random.default_rng(len(text))
@@ -151,7 +151,7 @@ def tape(im, text, x, y, ang=-2.0):
 def headline(im, lines, y0=150):
     """bold black headline; words wrapped in * get a lime highlighter stroke behind them"""
     d = ImageDraw.Draw(im)
-    f = PF('black', 62)
+    f = PF('black', 72)
     y = y0
     for ln in lines:
         parts = ln.split('*')
@@ -159,13 +159,13 @@ def headline(im, lines, y0=150):
         for i, ptxt in enumerate(parts):
             tw = f.getlength(ptxt) / S
             if i % 2 and ptxt:
-                hl = canvas(tw + 30, 60)
-                ImageDraw.Draw(hl).polygon(P(4, 10, tw + 28, 4, tw + 24, 54, 0, 58), fill=LIME + (230,))
-                im.alpha_composite(hl.filter(ImageFilter.GaussianBlur(0.8 * S)), (int((x - 14) * S), int((y - 34) * S)))
+                hl = canvas(tw + 30, 72)
+                ImageDraw.Draw(hl).polygon(P(4, 12, tw + 28, 4, tw + 24, 66, 0, 70), fill=LIME + (235,))
+                im.alpha_composite(hl.filter(ImageFilter.GaussianBlur(0.8 * S)), (int((x - 14) * S), int((y - 40) * S)))
                 d = ImageDraw.Draw(im)
             d.text(P(x, y), ptxt, font=f, fill=INK, anchor='lm')
             x += tw
-        y += 78
+        y += 88
 
 
 def chrome(im, n):
@@ -175,7 +175,7 @@ def chrome(im, n):
     d.rounded_rectangle(P(W - 132, 40, W - 52, 80), radius=20 * S, fill=INK)
     d.text(P(W - 92, 60), f'{n}/{TOTAL}', font=PF('bold', 20), fill=LIME, anchor='mm')
     if n < TOTAL:
-        d.text(P(W - 100, 1306), 'swipe', font=PF('black', 26), fill=INK, anchor='rm')
+        d.text(P(W - 100, 1306), 'swipe', font=PF('black', 30), fill=INK, anchor='rm')
         d.line(P(W - 86, 1306, W - 48, 1306), fill=INK, width=6 * S)
         d.line(P(W - 64, 1292, W - 48, 1306, W - 64, 1320), fill=INK, width=6 * S, joint='curve')
 
@@ -184,13 +184,13 @@ def slide(n, label, head, tk, ang=-3, side='right', note=None):
     im = pegboard(n)
     tape(im, label, 60, 100)
     headline(im, head, 212 if len(head) == 1 else 200)
-    hx, hy = (330, 470) if side == 'right' else (750, 470)
+    hx, hy = (385, 450) if side == 'right' else (695, 450)
     hook(im, hx, hy)
     t, anchor = tk
-    t = t.resize((int(t.width * 1.05), int(t.height * 1.05)), Image.LANCZOS)
-    KEY.hang(im, t, (anchor[0] * 1.05, anchor[1] * 1.05), (hx, hy + 6), ang, 0.55)
+    t = t.resize((int(t.width * 1.02), int(t.height * 1.02)), Image.LANCZOS)
+    KEY.hang(im, t, (anchor[0] * 1.02, anchor[1] * 1.02), (hx, hy + 6), ang, 0.55)
     # props on the other side: a car key on a ring and a spanner hanging from hooks
-    px = 790 if side == 'right' else 230
+    px = 860 if side == 'right' else 200
     hook(im, px, 560)
     rg = KEY.ring(30, 3.4)
     fob, fa = KEY.car_fob(88, 144)
