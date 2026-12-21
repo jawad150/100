@@ -217,7 +217,7 @@ def s2():
                         ('Trusted by', 'MOD · BT · North Yorkshire Police · Yorkshire Water · Network Rail', 'print'),
                         ('Approved', 'RAC Approved · Good Garage Scheme', 'print'),
                         ('Note', 'References most businesses would dream of.', 'hand')])
-    return slide(2, 'VEHICLE DETAILS', ['The trust was *already there.*'], tk, 3, 'left')
+    return slide(2, 'VEHICLE DETAILS', ['The trust was', '*already there.*'], tk, 3, 'left')
 
 
 def s3():
@@ -262,7 +262,7 @@ def s8():
         lab = 'Book your free diagnosis'
         tw = f.getlength(lab) / S
         bw, bh = tw + 140, 100
-        x0, y0 = (W - bw) / 2, 1110
+        x0, y0 = (W - bw) / 2 - 40, 1130
         lay = canvas(W, H)
         ImageDraw.Draw(lay).rounded_rectangle(P(x0, y0 + 10, x0 + bw, y0 + bh + 10), radius=50 * S, fill=(0, 0, 0, 110))
         im.alpha_composite(lay.filter(ImageFilter.GaussianBlur(10 * S)))
@@ -272,9 +272,9 @@ def s8():
         ax, ay = x0 + bw - 70, y0 + bh / 2
         d.line(P(ax, ay, ax + 30, ay), fill=LIME, width=6 * S)
         d.line(P(ax + 17, ay - 13, ax + 30, ay, ax + 17, ay + 13), fill=LIME, width=6 * S, joint='curve')
-        d.rounded_rectangle(P(W / 2 - 250, y0 + bh + 28, W / 2 + 250, y0 + bh + 92), radius=14 * S, fill=(232, 231, 226, 235))
-        d.text(P(W / 2, y0 + bh + 60), 'hulkmarketing.co.uk/audit/', font=PF('black', 34), fill=INK, anchor='mm')
-    return slide(8, 'FREE DIAGNOSIS', ['Is your business', '*next on the ramp?*'], (tk[0].resize((int(tk[0].width * 0.82), int(tk[0].height * 0.82)), Image.LANCZOS), (tk[1][0] * 0.82, tk[1][1] * 0.82)), -3, 'right', cta)
+        d.rounded_rectangle(P(W / 2 - 290, y0 + bh + 24, W / 2 + 210, y0 + bh + 88), radius=14 * S, fill=(232, 231, 226, 235))
+        d.text(P(W / 2 - 40, y0 + bh + 56), 'hulkmarketing.co.uk/audit/', font=PF('black', 34), fill=INK, anchor='mm')
+    return slide(8, 'FREE DIAGNOSIS', ['Is your business', '*next on the ramp?*'], (tk[0].resize((int(tk[0].width * 0.68), int(tk[0].height * 0.68)), Image.LANCZOS), (tk[1][0] * 0.68, tk[1][1] * 0.68)), -3, 'right', cta)
 
 
 SLIDES = [s1, s2, s3, s4, s5, s6, s7, s8]
