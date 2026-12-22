@@ -38,59 +38,83 @@ def emoji(ch, size):
 
 # ------------------------------------------------------------------ the phone screen
 def contact_screen(w=1080, h=2340):
+    """the contact is saved: big name, house avatar, iOS-style actions, the number, a note and a 'Contact saved' toast"""
+    BLUE, INKc, GREY = (10, 122, 255), (20, 20, 24), (142, 142, 150)
     im = Image.new('RGB', (w, h), (242, 242, 247))
+    top = Image.new('RGB', (w, 1180), (0, 0, 0))                     # warm peach wash behind the header
+    g = np.linspace(0, 1, 1180)[:, None, None]
+    top = Image.fromarray((np.array([255, 226, 206]) * (1 - g) + np.array([242, 242, 247]) * g).astype(np.uint8).repeat(w, 1))
+    im.paste(top, (0, 0))
     d = ImageDraw.Draw(im)
-    d.text((70, 70), '9:41', font=NF(800, 46), fill=(20, 20, 24))
+    d.text((70, 70), '9:41', font=NF(800, 46), fill=INKc)
     for i in range(4):
-        d.rectangle((w - 250 + i * 22, 96 - i * 9, w - 236 + i * 22, 106), fill=(20, 20, 24))
-    d.rounded_rectangle((w - 150, 74, w - 70, 108), radius=9, outline=(20, 20, 24), width=3)
-    d.rounded_rectangle((w - 146, 78, w - 96, 104), radius=6, fill=(20, 20, 24))
-    d.text((70, 230), 'Cancel', font=NF(700, 48), fill=(10, 122, 255))
-    d.text((w / 2, 254), 'New Contact', font=NF(800, 52), fill=(20, 20, 24), anchor='mm')
-    d.text((w - 70, 254), 'Done', font=NF(900, 48), fill=(10, 122, 255), anchor='rm')
-    cx, cy, r = w / 2, 560, 190                                            # avatar with a house
-    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(255, 212, 186))
-    house = emoji('🏡', 220)
+        d.rectangle((w - 250 + i * 22, 96 - i * 9, w - 236 + i * 22, 106), fill=INKc)
+    d.rounded_rectangle((w - 150, 74, w - 70, 108), radius=9, outline=INKc, width=3)
+    d.rounded_rectangle((w - 146, 78, w - 96, 104), radius=6, fill=INKc)
+    d.line((84, 236, 62, 258, 84, 280), fill=BLUE, width=8, joint='curve')
+    d.text((104, 258), 'Contacts', font=NF(700, 48), fill=BLUE, anchor='lm')
+    d.text((w - 70, 258), 'Edit', font=NF(700, 48), fill=BLUE, anchor='rm')
+    cx, cy, r = w / 2, 560, 230
+    sh = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    ImageDraw.Draw(sh).ellipse((cx - r, cy - r + 14, cx + r, cy + r + 14), fill=(120, 60, 40, 60))
+    im.paste(sh.filter(ImageFilter.GaussianBlur(18)), (0, 0), sh.filter(ImageFilter.GaussianBlur(18)))
+    d = ImageDraw.Draw(im)
+    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(255, 205, 170))
+    house = emoji('🏡', 270)
     im.paste(house, (int(cx - house.width / 2), int(cy - house.height / 2 + 6)), house)
-    d.text((cx, cy + r + 70), 'Add Photo', font=NF(700, 44), fill=(10, 122, 255), anchor='mm')
-    y = 960
-    d.rounded_rectangle((50, y, w - 50, y + 420), radius=36, fill=(255, 255, 255))
-    d.text((100, y + 70), 'Home', font=NF(900, 118), fill=(20, 20, 24), anchor='lm')
-    hs = emoji('🏡', 108)
-    tw = NF(900, 118).getlength('Home')
-    im.paste(hs, (int(100 + tw + 26), int(y + 70 - hs.height / 2)), hs)
-    d.rectangle((int(100 + tw + 26 + hs.width + 14), y + 26, int(100 + tw + 26 + hs.width + 19), y + 114), fill=(10, 122, 255))   # cursor
-    d.line((100, y + 140, w - 50, y + 140), fill=(220, 220, 226), width=3)
-    d.text((100, y + 210), 'Last name', font=NF(600, 52), fill=(190, 190, 198), anchor='lm')
-    d.line((100, y + 280, w - 50, y + 280), fill=(220, 220, 226), width=3)
-    d.text((100, y + 350), 'Company', font=NF(600, 52), fill=(190, 190, 198), anchor='lm')
-    y = 1440
-    d.rounded_rectangle((50, y, w - 50, y + 200), radius=36, fill=(255, 255, 255))
-    d.ellipse((96, y + 66, 164, y + 134), fill=(52, 199, 89))
-    d.line((114, y + 100, 146, y + 100), fill=(255, 255, 255), width=8)
-    d.text((196, y + 66), 'mobile', font=NF(700, 40), fill=(10, 122, 255), anchor='lm')
-    d.text((196, y + 134), '07700 900 123', font=NF(800, 58), fill=(20, 20, 24), anchor='lm')
-    # the keyboard: she is typing the name
-    ky = 1700
-    d.rectangle((0, ky, w, h), fill=(209, 212, 219))
-    rows = ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM']
-    kw, kh, gap = 92, 128, 14
-    for r, row in enumerate(rows):
-        n = len(row)
-        x = (w - (n * kw + (n - 1) * gap)) / 2
-        y = ky + 30 + r * (kh + 26)
-        for ch in row:
-            d.rounded_rectangle((x, y, x + kw, y + kh), radius=14, fill=(255, 255, 255))
-            d.text((x + kw / 2, y + kh / 2 + 2), ch, font=NF(600, 54), fill=(20, 20, 24), anchor='mm')
-            x += kw + gap
-    y = ky + 30 + 3 * (kh + 26)
-    d.rounded_rectangle((40, y, 250, y + kh), radius=14, fill=(171, 177, 188))
-    d.text((145, y + kh / 2), '123', font=NF(600, 46), fill=(20, 20, 24), anchor='mm')
-    d.rounded_rectangle((270, y, w - 270, y + kh), radius=14, fill=(255, 255, 255))
-    d.text((w / 2, y + kh / 2), 'space', font=NF(600, 44), fill=(20, 20, 24), anchor='mm')
-    d.rounded_rectangle((w - 250, y, w - 40, y + kh), radius=14, fill=(10, 122, 255))
-    d.text((w - 145, y + kh / 2), 'done', font=NF(700, 44), fill=(255, 255, 255), anchor='mm')
-    d.rounded_rectangle((w / 2 - 210, h - 40, w / 2 + 210, h - 26), radius=7, fill=(20, 20, 24))
+    f = NF(900, 132)
+    tw = f.getlength('Home')
+    hs = emoji('🏡', 112)
+    x = cx - (tw + 24 + hs.width) / 2
+    d.text((x, 930), 'Home', font=f, fill=INKc, anchor='lm')
+    im.paste(hs, (int(x + tw + 24), int(930 - hs.height / 2)), hs)
+    d.text((cx, 1030), 'Saved just now', font=NF(700, 42), fill=GREY, anchor='mm')
+    labels = ['message', 'call', 'video', 'mail']
+    bw_, gap = 222, 24
+    x0 = (w - (4 * bw_ + 3 * gap)) / 2
+    for i, lab in enumerate(labels):
+        bx = x0 + i * (bw_ + gap)
+        d.rounded_rectangle((bx, 1110, bx + bw_, 1290), radius=30, fill=(255, 255, 255))
+        ix, iy = bx + bw_ / 2, 1180
+        if lab == 'message':
+            d.ellipse((ix - 40, iy - 30, ix + 40, iy + 26), fill=BLUE)
+            d.polygon([(ix - 26, iy + 14), (ix - 40, iy + 40), (ix - 6, iy + 22)], fill=BLUE)
+        elif lab == 'call':
+            hs_ = Image.new('RGBA', (120, 120), (0, 0, 0, 0))
+            hd = ImageDraw.Draw(hs_)
+            hd.arc((30, 14, 110, 106), 100, 260, fill=BLUE + (255,), width=20)
+            hd.rounded_rectangle((44, 8, 80, 34), radius=10, fill=BLUE + (255,))
+            hd.rounded_rectangle((44, 86, 80, 112), radius=10, fill=BLUE + (255,))
+            hs_ = hs_.rotate(-40, resample=Image.BICUBIC).resize((96, 96), Image.LANCZOS)
+            im.paste(hs_, (int(ix - 48), int(iy - 50)), hs_)
+            d = ImageDraw.Draw(im)
+        elif lab == 'video':
+            d.rounded_rectangle((ix - 44, iy - 26, ix + 14, iy + 26), radius=10, fill=BLUE)
+            d.polygon([(ix + 18, iy), (ix + 46, iy - 22), (ix + 46, iy + 22)], fill=BLUE)
+        else:
+            d.rounded_rectangle((ix - 42, iy - 28, ix + 42, iy + 28), radius=8, fill=BLUE)
+            d.line((ix - 38, iy - 22, ix, iy + 6, ix + 38, iy - 22), fill=(255, 255, 255), width=6, joint='curve')
+        d.text((ix, 1252), lab, font=NF(700, 36), fill=BLUE, anchor='mm')
+    d.rounded_rectangle((50, 1340, w - 50, 1540), radius=34, fill=(255, 255, 255))
+    d.text((100, 1400), 'mobile', font=NF(700, 40), fill=INKc, anchor='lm')
+    d.text((100, 1476), '07700 900 123', font=NF(800, 62), fill=BLUE, anchor='lm')
+    d.rounded_rectangle((50, 1580, w - 50, 1800), radius=34, fill=(255, 255, 255))
+    d.text((100, 1640), 'Notes', font=NF(700, 40), fill=INKc, anchor='lm')
+    fn = NF(800, 60)
+    d.text((100, 1722), 'Always picks up.', font=fn, fill=INKc, anchor='lm')
+    ht = emoji('🧡', 58)
+    im.paste(ht, (int(100 + fn.getlength('Always picks up.') + 18), int(1722 - ht.height / 2)), ht)
+    tx0, tx1, ty = w / 2 - 300, w / 2 + 300, 2080                     # the toast
+    sh = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    ImageDraw.Draw(sh).rounded_rectangle((tx0, ty - 60 + 12, tx1, ty + 60 + 12), radius=60, fill=(0, 0, 0, 90))
+    sh = sh.filter(ImageFilter.GaussianBlur(16))
+    im.paste(sh, (0, 0), sh)
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((tx0, ty - 60, tx1, ty + 60), radius=60, fill=(36, 36, 40))
+    d.ellipse((tx0 + 40, ty - 32, tx0 + 104, ty + 32), fill=(52, 199, 89))
+    d.line((tx0 + 56, ty + 2, tx0 + 68, ty + 14, tx0 + 90, ty - 12), fill=(255, 255, 255), width=8, joint='curve')
+    d.text((tx0 + 128, ty), 'Contact saved', font=NF(800, 50), fill=(255, 255, 255), anchor='lm')
+    d.rounded_rectangle((w / 2 - 210, h - 40, w / 2 + 210, h - 26), radius=7, fill=INKc)
     return np.asarray(im).astype(np.float32) / 255
 
 
@@ -136,7 +160,17 @@ def photo_with_screen():
     refl = cv2.GaussianBlur(a.mean(2, keepdims=True), (0, 0), 30)
     refl = refl[..., None] if refl.ndim == 2 else refl
     shade = np.clip(0.86 + 0.30 * (refl - refl.mean()), 0.7, 1.1)
-    a = a * (1 - gm) + warped * shade * gm
+    warped = cv2.GaussianBlur(warped, (0, 0), 0.6)
+    yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]].astype(np.float32)
+    cxq, cyq = q.mean(0)
+    band = np.exp(-(((xx - cxq) * 0.8 + (yy - cyq) * 0.6 + 120) / 140) ** 2)[..., None]
+    refl_ = 0.07 * band + 0.03 * np.clip(1 - (yy - q[:, 1].min()) / (q[:, 1].max() - q[:, 1].min()), 0, 1)[..., None]
+    screen = warped * shade * np.array([1.0, 0.985, 0.96], np.float32)
+    screen = screen * (1 - refl_) + refl_
+    a = a * (1 - gm) + screen * gm
+    halo = cv2.GaussianBlur(gm, (0, 0), 24)
+    halo = (halo if halo.ndim == 3 else halo[..., None]) * (1 - gm)
+    a = a + halo * np.array([0.10, 0.09, 0.08], np.float32)
     return a
 
 
@@ -191,7 +225,9 @@ def main():
     arr[y0:y1, x0:x1, :3] = arr[y0:y1, x0:x1, :3] * (1 - mk) + reg * mk
     im = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), 'RGBA')
     d = ImageDraw.Draw(im)
-    d.text((x0 + 40, y0 + 54), 'Be the number a child saves as “Home.”', font=NF(900, 38), fill=PLUM, anchor='ls')
+    hf = NF(900, 40)
+    d.text((x0 + 40, y0 + 56), 'Be the number a child saves as ', font=hf, fill=PLUM, anchor='ls')
+    d.text((x0 + 40 + hf.getlength('Be the number a child saves as '), y0 + 56), '“Home.”', font=hf, fill=MAG, anchor='ls')
     d.text((x0 + 40, y0 + 98), 'Children and young people in Birmingham need a safe,', font=NF(700, 26), fill=(96, 56, 88), anchor='ls')
     d.text((x0 + 40, y0 + 130), 'caring home. You don’t need to be a parent. We give you', font=NF(700, 26), fill=(96, 56, 88), anchor='ls')
     d.text((x0 + 40, y0 + 162), 'full training and 24/7 support.', font=NF(700, 26), fill=(96, 56, 88), anchor='ls')
