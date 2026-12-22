@@ -8,7 +8,7 @@ from kokoro_onnx import Kokoro
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 T = f'{ROOT}/workspace_ofbrave/kokoro'
 OUT = f'{ROOT}/workspace_hulkescape/vo'
-BLEND = (('bm_george', 0.75), ('bm_daniel', 0.25))
+BLEND = (('bm_fable', 0.7), ('bm_lewis', 0.3))
 
 LINES = {
     '1': [('Welcome to the hardest escape room in town.', 0.2), ('A small business website.', 0.0)],

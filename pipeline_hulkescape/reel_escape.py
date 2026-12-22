@@ -686,7 +686,7 @@ def door_wipe(a, b, p):
     out[:, x:] = b[:, x:]
     edge = np.exp(-((_xx - x) / 18) ** 2)[..., None]
     out = out * (1 - 0.7 * edge) + edge * 0.0
-    shade = np.clip((x - _xx) / 300, 0, 1)[..., None] * (_xx < x)
+    shade = (np.clip((x - _xx) / 300, 0, 1) * (_xx < x))[..., None]
     out = out * (1 - 0.35 * shade * math.sin(math.pi * p))
     return out
 
