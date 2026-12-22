@@ -18,7 +18,7 @@ LOGO = f'{ROOT}/workspace_three/web/logo.png'
 W, H = 1080, 1350
 PLUM, MAG, ORANGE, PEACH, CREAM = (91, 23, 79), (183, 0, 110), (255, 100, 17), (255, 212, 186), (252, 246, 240)
 QUAD0 = np.float32([(641, 663), (911, 685), (876, 1291), (600, 1263)])     # screen corners in the source photo
-ROT = cv2.getRotationMatrix2D((760, 980), 3.8, 1.0)    # the photo is turned 3.8 degrees so the phone stands upright
+ROT = cv2.getRotationMatrix2D((760, 980), 2.07, 1.0)   # measured: the phone's side edges lean 2.07 degrees
 QUAD = cv2.transform(QUAD0[None], ROT)[0]
 CROP = (420, 310, 1073)                                # x0, y0, width of the 4:5 crop: tight on hand, phone and mug
 
@@ -117,8 +117,19 @@ def photo_with_screen():
     a = cv2.warpAffine(a, ROT, (a.shape[1], a.shape[0]), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
     ui = contact_screen()
     uh, uw = ui.shape[:2]
-    c = QUAD.mean(0)
-    q = (c + (QUAD - c) * 1.06).astype(np.float32)
+    gm0 = (glass_mask(a)[..., 0] > 0.5).astype(np.uint8)
+    cs, _ = cv2.findContours(gm0, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+    (rcx, rcy), (rw, rh), ang = cv2.minAreaRect(max(cs, key=cv2.contourArea))
+    if rw > rh:
+        rw, rh, ang = rh, rw, ang - 90
+    ang = (ang + 45) % 90 - 45                          # keep the screen upright
+    print('glass', round(rw), round(rh), 'angle', round(ang, 2))
+    ang = math.radians(ang)
+    ux, uy = np.array([math.cos(ang), math.sin(ang)]), np.array([-math.sin(ang), math.cos(ang)])
+    c = np.array([rcx, rcy])
+    q = np.float32([c - ux * rw / 2 - uy * rh / 2, c + ux * rw / 2 - uy * rh / 2,
+                    c + ux * rw / 2 + uy * rh / 2, c - ux * rw / 2 + uy * rh / 2])
+    q = (c + (q - c) * 1.02).astype(np.float32)
     M = cv2.getPerspectiveTransform(np.float32([(0, 0), (uw, 0), (uw, uh), (0, uh)]), q)
     warped = cv2.warpPerspective(ui, M, (a.shape[1], a.shape[0]), flags=cv2.INTER_AREA, borderMode=cv2.BORDER_REPLICATE)
     gm = glass_mask(a)
