@@ -17,7 +17,10 @@ EMOJI = '/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf'
 LOGO = f'{ROOT}/workspace_three/web/logo.png'
 W, H = 1080, 1350
 PLUM, MAG, ORANGE, PEACH, CREAM = (91, 23, 79), (183, 0, 110), (255, 100, 17), (255, 212, 186), (252, 246, 240)
-QUAD = np.float32([(641, 663), (911, 685), (876, 1291), (600, 1263)])      # screen corners in the source photo
+QUAD0 = np.float32([(641, 663), (911, 685), (876, 1291), (600, 1263)])     # screen corners in the source photo
+ROT = cv2.getRotationMatrix2D((760, 980), 3.8, 1.0)    # the photo is turned 3.8 degrees so the phone stands upright
+QUAD = cv2.transform(QUAD0[None], ROT)[0]
+CROP = (420, 310, 1073)                                # x0, y0, width of the 4:5 crop: tight on hand, phone and mug
 
 
 def NF(w, s):
@@ -111,6 +114,7 @@ def photo_with_screen():
     m[1336:1380, 1300:1493] = 1
     m = cv2.GaussianBlur(m, (0, 0), 5)[..., None]
     a = a * (1 - m) + np.roll(a, 34, 0) * m
+    a = cv2.warpAffine(a, ROT, (a.shape[1], a.shape[0]), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
     ui = contact_screen()
     uh, uw = ui.shape[:2]
     c = QUAD.mean(0)
@@ -136,10 +140,8 @@ def shadow_text(im, xy, text, font, fill, anchor='ls', blur=6, alpha=95, col=(45
 def main():
     os.makedirs(OUT, exist_ok=True)
     a = photo_with_screen()
-    h, w = a.shape[:2]
-    th = int(w * 5 / 4)
-    y0 = 40
-    a = a[y0:y0 + th]
+    cx0, cy0, cw = CROP
+    a = a[cy0:cy0 + int(cw * 5 / 4), cx0:cx0 + cw]
     a = cv2.resize(a, (W, H), interpolation=cv2.INTER_AREA)
     yy = np.linspace(0, 1, H, dtype=np.float32)[:, None, None]
     f = np.clip(1 - yy / 0.30, 0, 1) ** 1.4
@@ -158,13 +160,13 @@ def main():
     lw = 170
     lg = lg.resize((lw, int(lg.height * lw / lg.width)), Image.LANCZOS)
     im.alpha_composite(lg, (W - 60 - lw, 50))
-    shadow_text(im, (60, 210), 'Foster carers needed', NF(900, 74), PLUM)
-    shadow_text(im, (60, 296), 'in Birmingham.', NF(900, 74), MAG)
+    shadow_text(im, (60, 192), 'Foster carers needed', NF(900, 68), PLUM)
+    shadow_text(im, (60, 268), 'in Birmingham.', NF(900, 68), MAG)
     d = ImageDraw.Draw(im)
-    pts = [(x, 322 + 5 * math.sin((x - 64) / 18)) for x in np.linspace(64, 560, 60)]
+    pts = [(x, 292 + 5 * math.sin((x - 64) / 18)) for x in np.linspace(64, 516, 60)]
     d.line(pts, fill=ORANGE, width=6, joint='curve')
     # frosted footer card
-    x0, y0, x1, y1 = 40, 976, 1040, 1316
+    x0, y0, x1, y1 = 40, 1000, 1040, 1316
     arr = np.asarray(im).astype(np.float32)
     reg = arr[y0:y1, x0:x1, :3]
     reg = cv2.GaussianBlur(reg, (0, 0), 22) * 0.22 + np.array([253, 249, 245], np.float32) * 0.78
@@ -178,11 +180,11 @@ def main():
     arr[y0:y1, x0:x1, :3] = arr[y0:y1, x0:x1, :3] * (1 - mk) + reg * mk
     im = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), 'RGBA')
     d = ImageDraw.Draw(im)
-    d.text((x0 + 40, y0 + 58), 'Be the number a child saves as “Home.”', font=NF(900, 38), fill=PLUM, anchor='ls')
-    d.text((x0 + 40, y0 + 104), 'Children and young people in Birmingham need a safe,', font=NF(700, 26), fill=(96, 56, 88), anchor='ls')
-    d.text((x0 + 40, y0 + 138), 'caring home. You don’t need to be a parent. We give you', font=NF(700, 26), fill=(96, 56, 88), anchor='ls')
-    d.text((x0 + 40, y0 + 172), 'full training and 24/7 support.', font=NF(700, 26), fill=(96, 56, 88), anchor='ls')
-    bx, by, bw, bh = x0 + 40, y0 + 200, 480, 84
+    d.text((x0 + 40, y0 + 54), 'Be the number a child saves as “Home.”', font=NF(900, 38), fill=PLUM, anchor='ls')
+    d.text((x0 + 40, y0 + 98), 'Children and young people in Birmingham need a safe,', font=NF(700, 26), fill=(96, 56, 88), anchor='ls')
+    d.text((x0 + 40, y0 + 130), 'caring home. You don’t need to be a parent. We give you', font=NF(700, 26), fill=(96, 56, 88), anchor='ls')
+    d.text((x0 + 40, y0 + 162), 'full training and 24/7 support.', font=NF(700, 26), fill=(96, 56, 88), anchor='ls')
+    bx, by, bw, bh = x0 + 40, y0 + 184, 480, 84
     pill = np.zeros((bh, bw, 4), np.float32)
     g = np.linspace(0, 1, bw)[None, :, None]
     pill[..., :3] = np.array(MAG, np.float32) * (1 - g) + np.array(ORANGE, np.float32) * g
@@ -200,7 +202,7 @@ def main():
     d.line((ax + 12, ay - 10, ax + 22, ay, ax + 12, ay + 10), fill=(255, 255, 255), width=5, joint='curve')
     d.text((x1 - 40, by + 34), '0161 241 1332', font=NF(900, 38), fill=PLUM, anchor='rm')
     d.text((x1 - 40, by + 74), 'organicfostering.co.uk', font=NF(700, 26), fill=(96, 56, 88), anchor='rm')
-    d.text((bx + bw / 2, y1 - 16), 'It carries no obligation.', font=NF(700, 22), fill=(110, 80, 100), anchor='ms')
+    d.text((bx + bw / 2, y1 - 12), 'It carries no obligation.', font=NF(700, 22), fill=(110, 80, 100), anchor='ms')
     out = im.convert('RGB')
     out.save(f'{OUT}/saved_as_home_birmingham.jpg', quality=94)
     out.save(f'{OUT}/saved_as_home_birmingham.png')
