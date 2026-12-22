@@ -10,17 +10,17 @@ import cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
-SRC = f'{ROOT}/workspace_offuture/real/s3_phone_hand.jpg'
+SRC = f'{ROOT}/workspace_ofhome/img/kitchen_v2.jpg'      # new Higgsfield photo: level camera, straight planks
 OUT = f'{ROOT}/reel/organic_fostering/saved_as_home'
 NUN = f'{ROOT}/workspace_sol/fonts/Nunito-{{}}.ttf'
 EMOJI = '/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf'
 LOGO = f'{ROOT}/workspace_three/web/logo.png'
 W, H = 1080, 1350
 PLUM, MAG, ORANGE, PEACH, CREAM = (91, 23, 79), (183, 0, 110), (255, 100, 17), (255, 212, 186), (252, 246, 240)
-QUAD0 = np.float32([(641, 663), (911, 685), (876, 1291), (600, 1263)])     # screen corners in the source photo
-ROT = cv2.getRotationMatrix2D((760, 980), 2.07, 1.0)   # measured: the phone's side edges lean 2.07 degrees
+QUAD0 = np.float32([(605, 665), (903, 665), (903, 1290), (605, 1290)])     # screen in the source photo
+ROT = cv2.getRotationMatrix2D((755, 975), 0.49, 1.0)   # measured: the phone's side edges lean 0.49 degrees
 QUAD = cv2.transform(QUAD0[None], ROT)[0]
-CROP = (420, 310, 1073)                                # x0, y0, width of the 4:5 crop: tight on hand, phone and mug
+CROP = (120, 137, 1373)                                # x0, y0, width of the 4:5 crop: a little closer on the phone and mug
 
 
 def NF(w, s):
@@ -133,11 +133,6 @@ def glass_mask(photo):
 
 def photo_with_screen():
     a = cv2.cvtColor(cv2.imread(SRC), cv2.COLOR_BGR2RGB).astype(np.float32) / 255
-    # the misspelled biscuit lettering: cover it with the row of holes from just above
-    m = np.zeros(a.shape[:2], np.float32)
-    m[1336:1380, 1300:1493] = 1
-    m = cv2.GaussianBlur(m, (0, 0), 5)[..., None]
-    a = a * (1 - m) + np.roll(a, 34, 0) * m
     a = cv2.warpAffine(a, ROT, (a.shape[1], a.shape[0]), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
     ui = contact_screen()
     uh, uw = ui.shape[:2]
