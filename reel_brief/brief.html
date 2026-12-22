@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>RKN Accountancy reel brief</title>
+<style>
+  @font-face { font-family: Manrope; src: url(fonts/Manrope-800.woff) format('woff'); font-weight: 800; }
+  @font-face { font-family: Inter; src: url(fonts/Inter-Regular.otf); font-weight: 400; }
+  @font-face { font-family: Inter; src: url(fonts/Inter-SemiBold.otf); font-weight: 600; }
+  @font-face { font-family: Inter; src: url(fonts/Inter-Bold.otf); font-weight: 700; }
+  :root { --green:#0A3C31; --deep:#062B23; --gold:#E7C98A; --cream:#F7F4EE; --mist:#D9E5DE; --slate:#3D4A45; --line:#DCE5DD; --muted:#617066; }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: Inter, Arial, sans-serif; font-size: 9.2pt; line-height: 1.45; color: var(--slate); background: #fff; }
+  .page { width: 210mm; height: 296.5mm; padding: 0 16mm; position: relative; overflow: hidden; page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  h1, h2, h3 { font-family: Manrope, Inter, sans-serif; font-weight: 800; color: var(--green); letter-spacing: -0.02em; margin: 0; }
+  .cover { background: var(--green); color: var(--cream); margin: 0 -16mm; padding: 11mm 16mm 9mm; }
+  .cover img { width: 62mm; display: block; }
+  .eyebrow { font-family: Inter; font-weight: 600; font-size: 7.5pt; letter-spacing: 0.16em; text-transform: uppercase; }
+  .cover .eyebrow { color: var(--mist); margin-top: 9mm; }
+  .cover h1 { color: var(--cream); font-size: 27pt; line-height: 1.04; margin-top: 3mm; }
+  .cover h1 span { color: var(--gold); }
+  .rule { width: 24mm; height: 1.4mm; margin: 4.5mm 0 4mm; border-top: 0.5mm solid var(--gold); border-bottom: 0.5mm solid var(--gold); }
+  .cover p { color: var(--mist); margin: 0; font-size: 10.5pt; }
+  .meta { display: flex; gap: 8mm; margin: 6mm 0 1mm; }
+  .meta div { flex: 1; border-top: 0.4mm solid var(--gold); padding-top: 2.5mm; }
+  .meta b { display: block; font-family: Inter; font-weight: 600; font-size: 7pt; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 1mm; }
+  .meta span { font-weight: 600; color: var(--green); font-size: 10pt; }
+  h2 { font-size: 13.5pt; margin: 6.5mm 0 2.5mm; }
+  h2 small { display: block; font-family: Inter; font-weight: 600; font-size: 7pt; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.5mm; }
+  h3 { font-size: 10pt; margin: 3.5mm 0 1.2mm; }
+  p { margin: 0 0 2mm; }
+  ul { margin: 0 0 3mm; padding-left: 4.5mm; }
+  li { margin-bottom: 1mm; }
+  li::marker { color: #B8975A; }
+  b, strong { color: var(--green); font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; margin: 1.5mm 0 2.5mm; font-size: 8.4pt; line-height: 1.4; }
+  th { text-align: left; font-weight: 600; font-size: 7pt; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); padding: 2mm 2.5mm; border-bottom: 0.5mm solid var(--green); }
+  td { vertical-align: top; padding: 2.1mm 2.2mm; border-bottom: 0.25mm solid var(--line); }
+  tr { page-break-inside: avoid; }
+  td.t { white-space: nowrap; font-family: Manrope; font-weight: 800; color: var(--green); font-size: 9.5pt; width: 22mm; }
+  td.t small { display: block; font-family: Inter; font-weight: 600; font-size: 6.5pt; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-top: 0.8mm; }
+  .vo { font-style: normal; color: var(--green); font-weight: 600; }
+  .swatches { display: flex; gap: 3mm; margin: 2mm 0 3mm; }
+  .sw { flex: 1; border: 0.25mm solid var(--line); }
+  .sw i { display: block; height: 8mm; }
+  .sw span { display: block; padding: 1.5mm 2mm; font-size: 7.5pt; line-height: 1.3; }
+  .sw span b { display: block; font-size: 8pt; }
+  .box { background: #EEF4EF; border-left: 1.2mm solid var(--gold); padding: 3mm 5mm; margin: 2mm 0 3mm; page-break-inside: avoid; }
+  .dark { background: var(--green); color: var(--mist); border-left: 1.2mm solid var(--gold); padding: 3mm 5mm; margin: 2mm 0 3mm; page-break-inside: avoid; }
+  .dark h3 { color: var(--cream); margin-top: 0; }
+  .dark b { color: var(--gold); }
+  .cols { display: flex; gap: 6mm; }
+  .cols > div { flex: 1; }
+  .check li { list-style: none; position: relative; padding-left: 5mm; margin-left: -4.5mm; }
+  .check li::before { content: ''; position: absolute; left: 0; top: 1.1mm; width: 2.6mm; height: 2.6mm; border: 0.3mm solid var(--green); }
+  .foot { position: absolute; left: 16mm; right: 16mm; bottom: 9mm; border-top: 0.25mm solid var(--line); padding-top: 2.5mm; font-size: 7pt; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); display: flex; justify-content: space-between; }
+  .caption { background: var(--cream); padding: 4mm 5mm; margin: 2mm 0 3mm; border: 0.25mm solid var(--line); }
+  .caption p { margin-bottom: 2mm; }
+  .caption .tags { color: var(--green); font-weight: 600; margin: 0; }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div class="page">
+  <div class="cover">
+    <img src="logo.png" alt="RKN Accountancy">
+    <div class="eyebrow">Reel brief / Version 1.0 / December 2026</div>
+    <h1>Has your accountant<br><span>kept up?</span></h1>
+    <div class="rule"></div>
+    <p>A 30-second Reel for growing UK businesses, built to RKN Brand Guidelines v1.0 (December 2026).</p>
+  </div>
+
+  <div class="meta">
+    <div><b>Objective</b><span>Get growing businesses to ask if their accounting has kept pace</span></div>
+    <div><b>Format</b><span>1080 x 1920 (9:16), 25 fps</span></div>
+    <div><b>Length</b><span>About 30 seconds</span></div>
+  </div>
+
+  <h2><small>01</small>Look and feel</h2>
+  <p>Calm, plain-spoken and steady. The brand guide's rule for motion applies throughout: <b>if an effect draws attention to itself, remove it.</b></p>
+  <div class="swatches">
+    <div class="sw"><i style="background:#0A3C31"></i><span><b>Green</b>#0A3C31<br>Lead ground</span></div>
+    <div class="sw"><i style="background:#062B23"></i><span><b>Green-deep</b>#062B23<br>Caption plates, end card</span></div>
+    <div class="sw"><i style="background:#E7C98A"></i><span><b>Gold</b>#E7C98A<br>One gold line, rule, ticks</span></div>
+    <div class="sw"><i style="background:#F7F4EE"></i><span><b>Cream</b>#F7F4EE<br>Text on green</span></div>
+  </div>
+  <div class="cols">
+    <div>
+      <h3>Type</h3>
+      <ul>
+        <li><b>Manrope ExtraBold</b> for headlines, <b>Inter</b> for captions and small text.</li>
+        <li>Sentence case with full stops. British English, no em dashes.</li>
+        <li>Captions: Inter SemiBold, cream on deep green, two lines at most, burned in.</li>
+      </ul>
+      <h3>Safe areas (9:16)</h3>
+      <ul>
+        <li>Keep graphics out of the top 250 px and bottom 340 px.</li>
+        <li>72 px in from each side.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Motion</h3>
+      <ul>
+        <li>Fades and short slides only: 24 to 40 px of travel, 300 to 500 ms, ease out.</li>
+        <li>Text arrives one line at a time, 80 ms apart, and leaves with a plain fade.</li>
+        <li>The double rule draws on left to right over about 400 ms.</li>
+        <li>Straight cuts or a 6-frame cross-fade.</li>
+        <li><b>Never:</b> bounce, spin, glitch, shake, whip pan, zoom punch, light leaks or particles.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="foot"><span>RKN Accountancy / Reel brief</span><span>Page 1 of 3</span></div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+  <h2 style="margin-top:12mm"><small>02</small>Script and shot list</h2>
+  <p>About 60 spoken words. The reel must make sense with the sound off, so every line is also on screen as a burned-in caption.</p>
+
+  <table>
+    <tr><th>Time</th><th>Voice-over</th><th>On screen</th><th>Visual</th></tr>
+    <tr>
+      <td class="t">0 to 4 s<small>Hook</small></td>
+      <td class="vo">"Your business has grown. Has your accountant kept up?"</td>
+      <td>Two-line headline. Line 1 in cream, line 2 in gold.</td>
+      <td>Green title card, double rule draws on. Never opens on the logo.</td>
+    </tr>
+    <tr>
+      <td class="t">4 to 10 s<small>The growth</small></td>
+      <td class="vo">"More customers. More staff. More paperwork."</td>
+      <td>Ledger rows, about 2 s each: 01 More customers. 02 More staff. 03 More paperwork.</td>
+      <td>Green ground, rows slide in and fade. Optional soft real clip behind.</td>
+    </tr>
+    <tr>
+      <td class="t">10 to 17 s<small>The challenge</small></td>
+      <td class="vo">"More staff means payroll. More sales means VAT. We keep both up to date."</td>
+      <td>Two gold ticks, one at a time: Payroll. VAT returns.</td>
+      <td>Slow level shot of a real RKN desk at work, client details hidden.</td>
+    </tr>
+    <tr>
+      <td class="t">17 to 24 s<small>The solution</small></td>
+      <td class="vo">"From everyday bookkeeping to planning your next move, there's a real person to ask when you're unsure."</td>
+      <td>Caption: A real person to ask when you're unsure.</td>
+      <td>Real RKN team in a real meeting, subject off-centre, one slow camera move. Lower third only for a real, named team member who agrees.</td>
+    </tr>
+    <tr>
+      <td class="t">24 to 27 s<small>The question</small></td>
+      <td class="vo">"Is your accountant moving as fast as you are? Book a free initial consultation."</td>
+      <td>Book a free initial consultation.</td>
+      <td>Green ground, one line.</td>
+    </tr>
+    <tr>
+      <td class="t">27 to 30 s<small>End card</small></td>
+      <td>None, or a soft music tail.</td>
+      <td>0161 566 1549 / www.rknaccountancy.co.uk</td>
+      <td>Supplied logo file centred on the soft green gradient, double rule draws on. Held for 3 seconds.</td>
+    </tr>
+  </table>
+
+  <div class="dark">
+    <h3>One main action</h3>
+    <p style="margin:0">Book a free initial consultation. The phone number and web address sit on the end card.</p>
+  </div>
+
+  <div class="cols">
+    <div>
+      <h2 style="margin-top:2mm"><small>03</small>Sound</h2>
+      <ul>
+        <li><b>Voice:</b> a real RKN team member, British English, steady pace, saying exactly the words in the captions. An AI voice is a fallback only.</li>
+        <li><b>Music:</b> light and unhurried, instrumental, no vocals.</li>
+        <li><b>Mix:</b> the voice always sits clearly above the music.</li>
+        <li><b>Never:</b> stock whooshes, risers or impact hits.</li>
+      </ul>
+    </div>
+    <div>
+      <h2 style="margin-top:2mm"><small>04</small>Footage rules</h2>
+      <ul>
+        <li>Shot in the real office, on a tripod or a slow level gimbal. Same light, colour and dress rules as the photography.</li>
+        <li>Screens show real RKN work with client details hidden. Never film a client's figures.</li>
+        <li>Generated video: animate an approved still only, in 5 to 8 second clips with one slow camera move. Never generate a scene from text.</li>
+        <li>Generated people are not RKN staff: no names, job titles or lower thirds.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="foot"><span>RKN Accountancy / Reel brief</span><span>Page 2 of 3</span></div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page">
+  <h2 style="margin-top:12mm"><small>05</small>Caption for the post</h2>
+  <div class="caption">
+    <p>Has your accounting kept up with your business?</p>
+    <p>More staff means payroll. More sales means VAT. We keep both up to date, and there's a real person to ask when you're unsure.</p>
+    <p>Book a free initial consultation at rknaccountancy.co.uk or call 0161 566 1549.</p>
+    <p class="tags">#BuryBusiness #SmallBusiness #Payroll #VAT #Bookkeeping</p>
+  </div>
+
+  <h2><small>06</small>Open items before production</h2>
+  <div class="box">
+    <ul style="margin:0">
+      <li><b>"Free" initial consultation.</b> RKN's website says "Book a consultation". Confirm that "free initial consultation" is accurate before posting.</li>
+      <li><b>Footage.</b> Source clips from the RKN website film, or new footage of the real office. The guide lists fixes before use: the wall sign does not match the real logo, and monitor makers' logos and wall planner text must be removed or replaced.</li>
+      <li><b>Voice.</b> A recording from a real RKN team member, in British English.</li>
+      <li><b>People on screen.</b> Anyone shown must agree. Lower thirds are for real, named team members only.</li>
+    </ul>
+  </div>
+
+  <h2><small>07</small>Sign-off checklist</h2>
+  <div class="cols check">
+    <div>
+      <h3>Brand and words</h3>
+      <ul>
+        <li>The logo is the supplied file, gold #E7C98A, unstretched.</li>
+        <li>One gold on the piece, no dark gold anywhere.</li>
+        <li>Headlines in Manrope, everything else in Inter.</li>
+        <li>The double rule appears once or twice only.</li>
+        <li>Corners are square.</li>
+        <li>British English, no em dashes, sentence case.</li>
+        <li>The first line names the problem.</li>
+        <li>One main call to action.</li>
+        <li>Phone and web match: 0161 566 1549, www.rknaccountancy.co.uk.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Images, video and files</h3>
+      <ul>
+        <li>Hands, faces, text and furniture are correct at full size.</li>
+        <li>No generated logo, no readable generated text, no third-party logos.</li>
+        <li>Generated people are not named or presented as staff or clients.</li>
+        <li>Opens on the problem, makes sense muted, ends on the end card.</li>
+        <li>All graphics sit inside the safe areas.</li>
+        <li>Draft at 720p, approved export at 1080p, 25 fps, captions burned in.</li>
+        <li>File name: rkn-reel-accounting-kept-up-v1-2026-12.mp4</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2><small>08</small>Option for January</h2>
+  <p>For something time-specific, swap the hook for <b>"Is 6 April 2027 your date?"</b>, aimed at sole traders and landlords with more than £30,000 of gross self-employment and property income. Re-check the date and threshold on GOV.UK on the day of posting.</p>
+
+  <div class="foot"><span>RKN Accountancy Ltd / Millett House, Millett Street, Bury BL9 0JA</span><span>Page 3 of 3</span></div>
+</div>
+
+</body>
+</html>
