@@ -1,5 +1,5 @@
-"""Voiceover for Organic Fostering "The Shopping List": a warm, gentle British female narrator
-(Kokoro TTS, Apache 2.0, Emma). Phrases with hand-set pauses. -> workspace_oflist/vo/*.wav + info.json"""
+"""Voiceover for Organic Fostering "The Shopping List": a bright, friendly British female narrator
+(Kokoro TTS, Apache 2.0, Isabella and Lily). Phrases with hand-set pauses. -> workspace_oflist/vo/*.wav + info.json"""
 import os, sys, json
 import numpy as np
 import soundfile as sf
@@ -8,7 +8,7 @@ from kokoro_onnx import Kokoro
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 T = f'{ROOT}/workspace_ofbrave/kokoro'
 OUT = f'{ROOT}/workspace_oflist/vo'
-BLEND = (('bf_emma', 1.0),)
+BLEND = (('bf_isabella', 0.7), ('bf_lily', 0.3))
 
 LINES = {
     '1': [('You can tell a lot about a home', 0.05), ('from its shopping list.', 0.0)],
