@@ -105,9 +105,11 @@ def main():
     im.alpha_composite(lg, (int(W / 2 - lw_ / 2), 56 * S))
     f = PF('black', 62)
     d.text((W / 2, 200 * S), 'Is your business getting', font=f, fill=WHITE, anchor='ms')
-    tw = f.getlength('its daily boost?')
-    d.rounded_rectangle((W / 2 - tw / 2 - 12 * S, 226 * S, W / 2 + tw / 2 + 12 * S, 294 * S), radius=12 * S, fill=LIME)
-    d.text((W / 2, 276 * S), 'its daily boost?', font=f, fill=INK, anchor='ms')
+    l, t_, r, b = d.textbbox((W / 2, 292 * S), 'its daily boost?', font=f, anchor='ms')   # the ink's real edges
+    pad = 16 * S                                                         # the same space on every side
+    d.rounded_rectangle((l - pad, t_ - pad, r + pad, b + pad), radius=14 * S, fill=LIME)
+    d.text((W / 2, 292 * S), 'its daily boost?', font=f, fill=INK, anchor='ms')
+    print('box padding px (1x): left/right/top/bottom =', pad // S)
     bf = PF('black', 36)
     t = 'Get your free audit'
     tw = bf.getlength(t)
