@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>RKN carousel brief: tax return worries</title>
+<style>
+  @font-face { font-family: Manrope; src: url(fonts/Manrope-800.woff) format('woff'); font-weight: 800; }
+  @font-face { font-family: Inter; src: url(fonts/Inter-Regular.otf); font-weight: 400; }
+  @font-face { font-family: Inter; src: url(fonts/Inter-SemiBold.otf); font-weight: 600; }
+  @font-face { font-family: Inter; src: url(fonts/Inter-Bold.otf); font-weight: 700; }
+  :root { --green:#0A3C31; --deep:#062B23; --gold:#E7C98A; --cream:#F7F4EE; --mist:#D9E5DE; --slate:#3D4A45; --line:#DCE5DD; --muted:#617066; }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: Inter, Arial, sans-serif; font-size: 9.2pt; line-height: 1.45; color: var(--slate); background: #fff; }
+  .page { width: 210mm; height: 296.5mm; padding: 0 16mm; position: relative; overflow: hidden; page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  h1, h2, h3 { font-family: Manrope, Inter, sans-serif; font-weight: 800; color: var(--green); letter-spacing: -0.02em; margin: 0; }
+  .cover { background: var(--green); color: var(--cream); margin: 0 -16mm; padding: 11mm 16mm 9mm; }
+  .cover img { width: 62mm; display: block; }
+  .eyebrow { font-weight: 600; font-size: 7.5pt; letter-spacing: 0.16em; text-transform: uppercase; }
+  .cover .eyebrow { color: var(--mist); margin-top: 9mm; }
+  .cover h1 { color: var(--cream); font-size: 26pt; line-height: 1.05; margin-top: 3mm; }
+  .cover h1 span { color: var(--gold); }
+  .rule { width: 24mm; height: 1.4mm; margin: 4.5mm 0 4mm; border-top: 0.5mm solid var(--gold); border-bottom: 0.5mm solid var(--gold); }
+  .cover p { color: var(--mist); margin: 0; font-size: 10pt; }
+  .meta { display: flex; gap: 6mm; margin: 6mm 0 1mm; }
+  .meta div { flex: 1; border-top: 0.4mm solid var(--gold); padding-top: 2.5mm; }
+  .meta b { display: block; font-weight: 600; font-size: 7pt; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 1mm; }
+  .meta span { font-weight: 600; color: var(--green); font-size: 9.5pt; }
+  h2 { font-size: 13.5pt; margin: 6.5mm 0 2.5mm; }
+  h2 small { display: block; font-family: Inter; font-weight: 600; font-size: 7pt; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.5mm; }
+  h3 { font-size: 10pt; margin: 3.5mm 0 1.2mm; }
+  p { margin: 0 0 2mm; }
+  ul { margin: 0 0 3mm; padding-left: 4.5mm; }
+  li { margin-bottom: 1mm; }
+  li::marker { color: #B8975A; }
+  b, strong { color: var(--green); font-weight: 600; }
+  .gold { color: #80561A; font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; margin: 1.5mm 0 2.5mm; font-size: 8.4pt; line-height: 1.4; }
+  th { text-align: left; font-weight: 600; font-size: 7pt; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); padding: 2mm 2.2mm; border-bottom: 0.5mm solid var(--green); }
+  td { vertical-align: top; padding: 2.3mm 2.2mm; border-bottom: 0.25mm solid var(--line); }
+  tr { page-break-inside: avoid; }
+  td.t { font-family: Manrope; font-weight: 800; color: var(--green); font-size: 11pt; width: 12mm; }
+  td .ln { display: block; margin-bottom: 0.8mm; }
+  td .big { color: var(--green); font-weight: 600; }
+  .box { background: #EEF4EF; border-left: 1.2mm solid var(--gold); padding: 3mm 5mm; margin: 2mm 0 3mm; page-break-inside: avoid; }
+  .dark { background: var(--green); color: var(--mist); border-left: 1.2mm solid var(--gold); padding: 3mm 5mm; margin: 2mm 0 3mm; page-break-inside: avoid; }
+  .dark h3 { color: var(--cream); margin-top: 0; }
+  .dark b { color: var(--gold); }
+  .cols { display: flex; gap: 6mm; }
+  .cols > div { flex: 1; }
+  .check li { list-style: none; position: relative; padding-left: 5mm; margin-left: -4.5mm; }
+  .check li::before { content: ''; position: absolute; left: 0; top: 1.1mm; width: 2.6mm; height: 2.6mm; border: 0.3mm solid var(--green); }
+  .foot { position: absolute; left: 16mm; right: 16mm; bottom: 9mm; border-top: 0.25mm solid var(--line); padding-top: 2.5mm; font-size: 7pt; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); display: flex; justify-content: space-between; }
+  .caption { background: var(--cream); padding: 4mm 5mm; margin: 2mm 0 3mm; border: 0.25mm solid var(--line); }
+  .caption p { margin-bottom: 2mm; }
+  .caption .tags { color: var(--green); font-weight: 600; margin: 0; }
+
+  /* slide mock-ups: drawn at 1080 x 1350 and scaled down */
+  .strip { display: flex; flex-wrap: wrap; gap: 5mm 5mm; margin-top: 3mm; }
+  .cell { width: 56mm; }
+  .frame { width: 56mm; height: 70mm; overflow: hidden; position: relative; border: 0.25mm solid var(--line); }
+  .slide { width: 1080px; height: 1350px; position: absolute; left: 0; top: 0; transform: scale(0.1960); transform-origin: top left; background: var(--green); overflow: hidden; }
+  .photo { position: absolute; left: 0; top: 0; width: 1080px; height: 742px; background: #D8D2C4; display: flex; align-items: center; justify-content: center; font-family: Inter; font-weight: 600; font-size: 34px; letter-spacing: 0.16em; color: #8A8472; text-transform: uppercase; text-align: center; padding: 0 120px; line-height: 1.5; }
+  .panel { position: absolute; left: 0; top: 742px; width: 1080px; height: 608px; background: var(--green); padding: 52px 72px 0; color: var(--cream); }
+  .panel .h { font-family: Manrope; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
+  .panel .g { color: var(--gold); }
+  .panel .s { font-family: Inter; font-weight: 400; font-size: 36px; line-height: 1.4; color: var(--mist); margin-top: 26px; }
+  .panel .t { font-family: Inter; font-weight: 400; font-size: 26px; color: var(--mist); margin-top: 20px; }
+  .panel .from { font-family: Inter; font-weight: 600; font-size: 34px; color: var(--cream); margin-top: 24px; letter-spacing: 0.02em; }
+  .panel .logo { position: absolute; left: 72px; bottom: 72px; width: 220px; }
+  .cap { font-size: 7.6pt; line-height: 1.35; margin-top: 1.5mm; color: var(--slate); }
+  .cap b { display: block; font-size: 8pt; }
+  .anat { width: 56mm; height: 70mm; border: 0.25mm solid var(--line); position: relative; font-size: 6.5pt; }
+  .anat .a1 { position: absolute; left: 0; right: 0; top: 0; height: 55%; background: #D8D2C4; color: #6E6858; padding: 2mm; }
+  .anat .a2 { position: absolute; left: 0; right: 0; top: 55%; bottom: 0; background: var(--green); color: var(--mist); padding: 2mm; }
+  .anat .a2 i { position: absolute; left: 2mm; bottom: 2mm; font-style: normal; color: var(--gold); }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div class="page">
+  <div class="cover">
+    <img src="logo.png" alt="RKN Accountancy">
+    <div class="eyebrow">Carousel brief / Version 1.1 / December 2026</div>
+    <h1>Haven't started your tax return?<br><span>You've still got time.</span></h1>
+    <div class="rule"></div>
+    <p>Six slides answering four common worries about Self Assessment, built to RKN Brand Guidelines v1.0 (December 2026).</p>
+  </div>
+
+  <div class="meta">
+    <div><b>Format</b><span>1080 x 1350 px (4:5)</span></div>
+    <div><b>Slides</b><span>6</span></div>
+    <div><b>Post on</b><span>Instagram, Facebook, LinkedIn</span></div>
+    <div><b>One action</b><span>Call 0161 566 1549</span></div>
+  </div>
+
+  <h2><small>01</small>The idea</h2>
+  <p>The desk is the story. On slide 1 it is buried in envelopes, receipts and folders. Each worry that gets answered clears a little more of it, until slide 6 shows a clear desk, a mug of tea and daylight through the blinds. The reader sees the stress go down as they swipe.</p>
+  <p>Slide 5 carries the offer: <b>Self Assessment from £69.99</b>, with the required line "Offer terms and eligibility apply."</p>
+
+  <h2><small>02</small>Notes for the designer (do not write these on the slides)</h2>
+  <div class="cols">
+    <div>
+      <ul>
+        <li><b>Layout:</b> photo on the top half (the guide allows 55 to 60%, about 740 to 810 px), text on a solid green panel below.</li>
+        <li><b>Logo:</b> the supplied RKN logo file, in gold, on the green panel of every slide. Bottom left, about 220 px wide. Never on the photo, never redrawn.</li>
+        <li><b>Largest line:</b> the first line of each slide is the largest, except slide 5, where the price is the largest.</li>
+        <li><b>Gold:</b> only on "You've still got time.", "£69.99" and "Get your January back." All other text is cream.</li>
+        <li><b>On slide 5:</b> "from" sits small, in cream, above the large gold "£69.99".</li>
+      </ul>
+    </div>
+    <div>
+      <ul>
+        <li><b>Type:</b> Manrope ExtraBold for headlines, Inter for everything else. Sentence case.</li>
+        <li><b>Sizes:</b> headline about 64 to 72 px, price about 150 px, supporting lines 34 to 38 px, smallest text 26 px.</li>
+        <li><b>Margins:</b> 72 px each side. Square corners, no shadows, borders, frames or emoji.</li>
+        <li><b>Colours:</b> green #0A3C31 panel, cream #F7F4EE text, gold #E7C98A, mist #D9E5DE for supporting lines.</li>
+        <li><b>Photos:</b> one consistent desk across all six: same room, same light, same desk. Change one thing at a time.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Slide anatomy</h3>
+  <ul>
+    <li>Photo: 1080 x 742 px, full width, top of the canvas.</li>
+    <li>Green panel: 1080 x 608 px, flat colour, with all the text.</li>
+    <li>Text sits in the panel only, never on the photo.</li>
+    <li>Logo: bottom left of the panel, 72 px from the left and bottom edges.</li>
+  </ul>
+
+  <div class="foot"><span>RKN Accountancy / Carousel brief</span><span>Page 1 of 3</span></div>
+</div>
+
+<!-- PAGE 3: photo series and exact text -->
+<div class="page">
+  <h2 style="margin-top:12mm"><small>03</small>Slide text and photo, line by line</h2>
+  <table>
+    <tr><th>#</th><th>Text on the slide</th><th>Photo (top half)</th></tr>
+    <tr><td class="t">1</td>
+      <td><span class="ln big">Haven't started your tax return?</span><span class="ln"><span class="gold">You've still got time.</span> (gold)</span><span class="ln">4 common worries, answered.</span></td>
+      <td>A tall, messy pile of envelopes, receipts and folders on an office desk.</td></tr>
+    <tr><td class="t">2</td>
+      <td><span class="ln big">"I've left it too late."</span><span class="ln">You haven't. Online returns are due by 31 January 2027.</span></td>
+      <td>The same desk with a slightly smaller pile and one opened envelope.</td></tr>
+    <tr><td class="t">3</td>
+      <td><span class="ln big">"I've lost half my receipts."</span><span class="ln">Start with your bank statements and invoices. We'll tell you what else we need.</span></td>
+      <td>The pile is now half the size. Two hands are sorting blank receipts into a neat stack.</td></tr>
+    <tr><td class="t">4</td>
+      <td><span class="ln big">"I don't know what I can claim."</span><span class="ln">Tell us what you spent. We'll help you work out what's allowable.</span></td>
+      <td>Two people talking across the desk, with only a few papers left on it.</td></tr>
+    <tr><td class="t">5</td>
+      <td><span class="ln">"It'll cost a fortune."</span><span class="ln">from <span class="gold">£69.99</span> (gold, largest line)</span><span class="ln">We prepare and file your return. Fee agreed before you start.</span><span class="ln">Offer terms and eligibility apply.</span></td>
+      <td>One closed green folder on an almost empty desk.</td></tr>
+    <tr><td class="t">6</td>
+      <td><span class="ln big">Hand it over.</span><span class="ln"><span class="gold">Get your January back.</span> (gold)</span><span class="ln">Call 0161 566 1549</span><span class="ln">www.rknaccountancy.co.uk</span></td>
+      <td>The same desk, completely clear, with a mug of tea and daylight coming through the blinds.</td></tr>
+  </table>
+
+  <h3>Photo series: rules from the brand guide</h3>
+  <ul>
+    <li><b>One desk, six photos.</b> Same room, desk, light and props. Start from the first approved image and change one thing at a time.</li>
+    <li><b>Light and look:</b> soft daylight through blinds, warm interior lamps, true colours, mild contrast. No studio lighting, glow or lens flare.</li>
+    <li><b>Nothing readable:</b> envelopes, receipts and folders are blank. No logos or brand names, no client figures.</li>
+    <li><b>Check at full size:</b> hands, fingers, faces and furniture must be correct. Reject any frame where they change shape.</li>
+    <li><b>Dress:</b> navy, charcoal, white and cream. No loud patterns.</li>
+  </ul>
+
+  <div class="foot"><span>RKN Accountancy / Carousel brief</span><span>Page 2 of 3</span></div>
+</div>
+
+<!-- PAGE 4: caption, open items, checklist -->
+<div class="page">
+  <h2 style="margin-top:12mm"><small>04</small>Caption (goes under the post)</h2>
+  <div class="caption">
+    <p>Haven't started your tax return? You've still got time.</p>
+    <p>If you're self-employed or a landlord, hand over your figures and we prepare and file your return with HMRC from £69.99. Fee agreed before you start. Offer terms and eligibility apply.</p>
+    <p>Call 0161 566 1549, Monday to Friday, 9am to 5:30pm.</p>
+    <p class="tags">#SelfAssessment #SelfEmployedUK #UKLandlords #BuryBusiness</p>
+  </div>
+
+  <h2><small>05</small>To confirm before it goes out</h2>
+  <div class="box">
+    <ul style="margin:0">
+      <li><b>"From £69.99".</b> The live website shows "£69.99" with no "from". The brand guide says an offer must use the website's price and wording, so the website needs to say "from" as well, or the post must match it. "From" also means the offer has to be true as a starting price.</li>
+      <li><b>Who the offer covers.</b> The caption says "self-employed or a landlord". Check that matches the offer's eligibility terms on the website.</li>
+      <li><b>"Fee agreed before you start."</b> This is the brand guide's approved wording. Confirm it is true for this offer.</li>
+      <li><b>The date.</b> 31 January 2027 was checked on GOV.UK on 16 December 2026. Check it again on the day of posting.</li>
+      <li><b>Slide 4 people.</b> Two people talking should be real RKN team members who have agreed, or generated people who are not named and not presented as RKN staff or clients.</li>
+    </ul>
+  </div>
+
+  <h2><small>06</small>Sign-off checklist</h2>
+  <div class="cols check">
+    <div>
+      <h3>Brand and words</h3>
+      <ul>
+        <li>The logo is the supplied file, gold #E7C98A, on the green panel.</li>
+        <li>One gold only, used on the three marked lines.</li>
+        <li>Headlines in Manrope, everything else in Inter.</li>
+        <li>British English, no em dashes, sentence case.</li>
+        <li>Every date, price and offer checked today.</li>
+        <li>The offer slide and caption carry "Offer terms and eligibility apply."</li>
+        <li>Phone and web match: 0161 566 1549, www.rknaccountancy.co.uk.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Images and files</h3>
+      <ul>
+        <li>The scene matches across all six photos.</li>
+        <li>Hands, faces, text and furniture are correct at full size.</li>
+        <li>No generated logo, no readable generated text.</li>
+        <li>Text sits on the green panel, not on the photo.</li>
+        <li>Slides are 1080 x 1350, smallest text 26 px.</li>
+        <li>File names: rkn, piece, version, date, for example rkn-carousel-tax-return-worries-v1-2026-12.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="foot"><span>RKN Accountancy Ltd / Millett House, Millett Street, Bury BL9 0JA</span><span>Page 3 of 3</span></div>
+</div>
+
+</body>
+</html>
