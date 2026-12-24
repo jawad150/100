@@ -205,7 +205,7 @@ export const products = [
   { name: "Stone basin", item: "Artize Bottocino Classico Beige", page: "https://bespokebathroomsuk.co.uk/p/artize-stone-counter-top-basin-bottocino-classico-beige-480x480x150-mm-ads-mbt-649905", img: "https://bespokebathroomsuk.co.uk/storage/supplier/artize/9d78e46874-2ulhk4vpvskrgtsd3olhjv85rpltiepuf5qe8evh.jpg" },
   { name: "Basin mixer", item: "Jaquar wall-mounted, aged brass", page: "https://bespokebathroomsuk.co.uk/p/exposed-part-of-wall-mounted-basin-mixer-kup-abr-35233nkpm", img: "https://bespokebathroomsuk.co.uk/storage/supplier/jaquar/3dacc02a1a-kup-abr-35233nkpm.jpg" },
   { name: "Bath mixer", item: "Jaquar floor-mounted, aged brass", page: "https://bespokebathroomsuk.co.uk/p/exposed-parts-of-floor-mounted-single-lever-bath-mixer-with-provision-for-hand-s-kup-abr-35121kpm", img: "https://bespokebathroomsuk.co.uk/storage/supplier/jaquar/2034236be1-kup-abr-35121kpm.jpg" },
-  { name: "Mirror", item: "Dell round LED with demister, 600 mm", page: "https://bespokebathroomsuk.co.uk/p/led-mirror-demister-round-600-mm-dell-sy9115ab7243", img: "https://bespokebathroomsuk.co.uk/storage/supplier/dell/79b67082d7-2fbxpyjtslgzrlnstq2dxcipntt3p9dkob13vpwg.jpg" },
+  { name: "Mirror", item: "Dell round LED with demister, 600 mm", page: "https://bespokebathroomsuk.co.uk/p/led-mirror-demister-round-600-mm-dell-sy9115ab7243", img: "mirror-reference.jpg" },
 ];
 export const props = [
   {

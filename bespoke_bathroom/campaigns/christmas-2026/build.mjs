@@ -227,6 +227,6 @@ Attach in this order:
 ${["Claire: face portrait", "Claire: character sheet", "Old bathroom", "New bathroom", "Landing", "Mark", "Roy", "Pip", "Biscuit", "Paper crown", "Mince pie in a napkin", "Phone showing the 3D design", `[Stone basin photo](${P.products.find((p) => p.name === "Stone basin").img})`, `[Mirror photo](${P.products.find((p) => p.name === "Mirror").img})`].map((x, i) => `${i + 1}. ${x}`).join("\n")}
 
 ${fence(P.onePass.text)}`;
-fs.writeFileSync(path.join(here, "prompts.md"), only.replace(/\n{3,}/g, "\n\n"));
+fs.writeFileSync(path.join(here, "prompts.md"), only.replace(/\n{3,}/g, "\n\n").replace(/\[(Mirror(?: photo)?)\]\(mirror-reference\.jpg\)/g, "$1: mirror-reference.jpg (comes with this file)"));
 const bad = [...(html + md + only).matchAll(/\u2014| \u2013 /g)].length;
 console.log(`built: ${n} prompts, html ${(html.length / 1024).toFixed(0)} KB, dash problems ${bad}`);

@@ -154,7 +154,7 @@ Empty upstairs landing of a lived-in British semi-detached house, nobody in fram
 | Stone basin | [Artize Bottocino Classico Beige](https://bespokebathroomsuk.co.uk/p/artize-stone-counter-top-basin-bottocino-classico-beige-480x480x150-mm-ads-mbt-649905) | https://bespokebathroomsuk.co.uk/storage/supplier/artize/9d78e46874-2ulhk4vpvskrgtsd3olhjv85rpltiepuf5qe8evh.jpg |
 | Basin mixer | [Jaquar wall-mounted, aged brass](https://bespokebathroomsuk.co.uk/p/exposed-part-of-wall-mounted-basin-mixer-kup-abr-35233nkpm) | https://bespokebathroomsuk.co.uk/storage/supplier/jaquar/3dacc02a1a-kup-abr-35233nkpm.jpg |
 | Bath mixer | [Jaquar floor-mounted, aged brass](https://bespokebathroomsuk.co.uk/p/exposed-parts-of-floor-mounted-single-lever-bath-mixer-with-provision-for-hand-s-kup-abr-35121kpm) | https://bespokebathroomsuk.co.uk/storage/supplier/jaquar/2034236be1-kup-abr-35121kpm.jpg |
-| Mirror | [Dell round LED with demister, 600 mm](https://bespokebathroomsuk.co.uk/p/led-mirror-demister-round-600-mm-dell-sy9115ab7243) | https://bespokebathroomsuk.co.uk/storage/supplier/dell/79b67082d7-2fbxpyjtslgzrlnstq2dxcipntt3p9dkob13vpwg.jpg |
+| Mirror | [Dell round LED with demister, 600 mm](https://bespokebathroomsuk.co.uk/p/led-mirror-demister-round-600-mm-dell-sy9115ab7243) | mirror-reference.jpg |
 
 ### Paper crown
 _Nano Banana Pro, 1:1, 1K, no references_

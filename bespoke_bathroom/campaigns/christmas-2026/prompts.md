@@ -70,7 +70,7 @@ Photos to attach:
 4. [Stone basin](https://bespokebathroomsuk.co.uk/storage/supplier/artize/9d78e46874-2ulhk4vpvskrgtsd3olhjv85rpltiepuf5qe8evh.jpg)
 5. [Basin mixer](https://bespokebathroomsuk.co.uk/storage/supplier/jaquar/3dacc02a1a-kup-abr-35233nkpm.jpg)
 6. [Bath mixer](https://bespokebathroomsuk.co.uk/storage/supplier/jaquar/2034236be1-kup-abr-35121kpm.jpg)
-7. [Mirror](https://bespokebathroomsuk.co.uk/storage/supplier/dell/79b67082d7-2fbxpyjtslgzrlnstq2dxcipntt3p9dkob13vpwg.jpg)
+7. Mirror: mirror-reference.jpg (comes with this file)
 
 ### Landing
 9:16, 1K. Attach: new bathroom (for the door)
@@ -121,7 +121,7 @@ Attach in this order:
 11. Mince pie in a napkin
 12. Phone showing the 3D design
 13. [Stone basin photo](https://bespokebathroomsuk.co.uk/storage/supplier/artize/9d78e46874-2ulhk4vpvskrgtsd3olhjv85rpltiepuf5qe8evh.jpg)
-14. [Mirror photo](https://bespokebathroomsuk.co.uk/storage/supplier/dell/79b67082d7-2fbxpyjtslgzrlnstq2dxcipntt3p9dkob13vpwg.jpg)
+14. Mirror photo: mirror-reference.jpg (comes with this file)
 
 ```text
 ASSET MAP
