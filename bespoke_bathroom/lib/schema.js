@@ -35,6 +35,24 @@ const SlideSchema = z.object({
   visual: z.string().describe("What the slide shows: photo, render, layout, colour"),
 });
 
+// A paid social ad cut from an idea, for the brief's target area (lead-gen ideas only).
+export const LocalAdSchema = z.object({
+  area: z.string().describe("The target area this ad is for"),
+  headline: z.string().describe("Ad headline, up to 40 characters"),
+  primary_text: z.string().describe("Ad body text: two to four short lines that name the area naturally"),
+  cta_button: z.string().describe("The ad button, e.g. 'Learn more', 'Get quote', 'Sign up'"),
+  targeting: z.string().describe("Where and who: a radius or postcode districts around the area, ages and interests"),
+  creative: z.string().describe("What the ad shows: which part of the idea to cut into the ad, and the aspect ratio"),
+});
+
+// What the research found for the brief's target area.
+const LocalSchema = z.object({
+  area: z.string(),
+  insights: z.array(z.string()).describe("Local moments, events, weather, housing, search and homeowner signals for the area, with dates where known"),
+  ad_targeting: z.string().describe("Recommended geo-targeting for Meta and TikTok ads in the area"),
+  hashtags: z.array(z.string()).describe("Local hashtags worth using, only ones seen in use"),
+});
+
 export const IdeaSchema = z.object({
   id: z.string().describe("Short unique id, e.g. 'i1'"),
   title: z.string(),
@@ -101,17 +119,46 @@ export const DaySchema = z.object({
   prep: z.string().describe("What to film, design or schedule the day before"),
 });
 
+export const StoredIdeaSchema = IdeaSchema.extend({ local_ad: LocalAdSchema.nullable().optional() });
+
 export const BriefSchema = z.object({
   headline: z.string().describe("One line that sums up the opportunity today"),
   summary: z.string().describe("Three to five sentences: what is moving and what we should do about it"),
   trends: z.array(TrendSchema),
-  ideas: z.array(IdeaSchema),
+  ideas: z.array(StoredIdeaSchema),
   days: z.array(DaySchema).nullable().describe("Three-day plan for forecast briefs; null for daily briefs"),
+  local: LocalSchema.nullable().optional().describe("Findings for the target area; null when the brief is UK-wide"),
   watch_outs: z.array(z.string()).describe("Things to avoid or check (licensing, claims, tone)"),
   sources: z.array(z.object({ title: z.string(), url: z.string() })),
 });
 
 export const SingleIdeaSchema = z.object({ idea: IdeaSchema });
+
+// A list of full ideas compiles to a grammar too large for structured outputs, so a brief
+// is written in two steps: this plan (with a short outline per idea), then each idea in
+// full with SingleIdeaSchema. The assembled result still matches BriefSchema.
+export const IdeaOutlineSchema = z.object({
+  id: z.string().describe("Short unique id: 'i1', 'i2' and so on, in rank order"),
+  title: z.string(),
+  format: z.enum(FORMATS),
+  platforms: z.array(Platform),
+  goal: z.enum(GOALS),
+  pillar: z.string().describe("One of the brand's content pillars"),
+  trend: z.string().describe("Name of the trend or moment it rides, or 'Evergreen'"),
+  day: z.string().nullable().describe("ISO date (YYYY-MM-DD) to post it, for forecast briefs; null otherwise"),
+  angle: z.string().describe("The hook direction and concept in one or two sentences, so the full idea can be written from it"),
+});
+
+export const BriefPlanSchema = z.object({
+  headline: z.string().describe("One line that sums up the opportunity today"),
+  summary: z.string().describe("Three to five sentences: what is moving and what we should do about it"),
+  trends: z.array(TrendSchema),
+  idea_outlines: z.array(IdeaOutlineSchema).describe("The ideas, ranked best first"),
+  days: z.array(DaySchema).nullable().describe("Three-day plan for forecast briefs; null for daily briefs"),
+  local: LocalSchema.nullable().describe("Findings for the target area; null when the brief is UK-wide"),
+  watch_outs: z.array(z.string()).describe("Things to avoid or check (licensing, claims, tone)"),
+  sources: z.array(z.object({ title: z.string(), url: z.string() })),
+});
 
 export const BrandUpdateSchema = z.object({
   summary: z.string().describe("What was learned and from where"),
@@ -136,4 +183,9 @@ export const BrandUpdateSchema = z.object({
     voice_notes: z.string().nullable(),
   }),
   sources: z.array(z.string()),
+});
+
+// Local ads for the lead-gen ideas of a brief with a target area, written after the ideas.
+export const LocalAdsSchema = z.object({
+  ads: z.array(LocalAdSchema.extend({ idea_id: z.string().describe("The id of the idea the ad is cut from") })),
 });

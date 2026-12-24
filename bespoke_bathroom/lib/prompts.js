@@ -17,6 +17,20 @@ const SOURCE_TEXT = {
   pinterest: "Pinterest (Pinterest Trends, Pinterest Predicts, what bathroom pins are being saved)",
 };
 
+// The team's own request, typed in the studio. It steers the whole run.
+function requestBlock(request) {
+  return request ? `\nTHE TEAM'S REQUEST (top priority: shape everything around it, while keeping every brand and writing rule):\n<request>\n${request}\n</request>\n` : "";
+}
+
+// The UK area the team wants leads from.
+function areaBlock(location, stage) {
+  if (!location) return "";
+  const common = `Do not claim the fitting team covers ${location} unless the Brand Brain says so; products and the free 3D design studio are available UK-wide.`;
+  if (stage === "research")
+    return `\nTARGET AREA: ${location}. The team wants leads from homeowners in and around ${location}. Research what matters there: local news and moments in the date window (events, weather, school holidays, openings, local property and renovation news), the local housing stock (for example Victorian terraces, new-build estates, flats), local search and hashtag activity, and how local bathroom and home businesses are posting (formats only, never knock them). Note anything that makes content or an ad feel local (landmarks, place names, local phrases). ${common}\n`;
+  return `\nTARGET AREA: ${location}. At least half the ideas should carry a clear local angle for ${location} (place names, housing types, local moments), and every lead-gen idea should work as a local ad. ${common}\n`;
+}
+
 export function buildSystemPrompt(brand, strategy) {
   const pillars =
     strategy?.sections
@@ -77,7 +91,7 @@ export function windowDates(kind, today) {
   return { dates: [today], label: nice(base), days: [{ iso: today, nice: nice(base) }] };
 }
 
-export function researchTask({ kind, focus, sources, pinterest, today, depth }) {
+export function researchTask({ kind, focus, sources, pinterest, today, depth, location = "", request = "" }) {
   const win = windowDates(kind, today);
   const srcList = sources.map((s) => `- ${SOURCE_TEXT[s]}`).join("\n");
   const searches = depth === "deep" ? "25 to 35" : "12 to 18";
@@ -92,7 +106,7 @@ export function researchTask({ kind, focus, sources, pinterest, today, depth }) 
 ${when}
 
 Focus: ${FOCUS_TEXT[focus]}
-
+${requestBlock(request)}${areaBlock(location, "research")}
 Platforms to research:
 ${srcList}
 ${
@@ -111,7 +125,7 @@ Work method:
 Then write a RESEARCH DOSSIER in markdown (no JSON yet) with these sections:
 ## Trends (for each: name, platforms, kind, what it is, evidence of momentum with dates, how ${"Bespoke Bathroom UK"} could use it, brand fit 0-100, momentum, likely lifespan, source URLs)
 ## Moments in the window (dated)
-${pinterest ? "## Pinterest signals (aesthetics, searches, pin formats, moodboard search phrases)\n" : ""}## What is working for comparable brands
+${location ? `## Local signals for ${location} (moments, housing, searches, hashtags, ad targeting ideas)\n` : ""}${pinterest ? "## Pinterest signals (aesthetics, searches, pin formats, moodboard search phrases)\n" : ""}## What is working for comparable brands
 ## Lead-gen angles${focus === "leadgen" ? " (go deep: offers, objections, DM mechanics, formats that convert)" : ""}
 ## Watch-outs (licensing, claims, sensitivities)
 ## Sources (title and URL for every source used)
@@ -119,47 +133,91 @@ ${pinterest ? "## Pinterest signals (aesthetics, searches, pin formats, moodboar
 Aim for 6 to 10 strong trends. Quality over quantity.`;
 }
 
-export function synthesisTask({ kind, focus, pinterest, today, dossier, ideaCount }) {
-  const win = windowDates(kind, today);
-  const mix = pinterest
-    ? "At least half the ideas must be Pinterest-led static posts, pins or carousels built from the Pinterest signals (fill static_design or slides, plus the pinterest block with keyword-led pin copy). The rest can be reels."
+// The brief is written in two steps (see BriefPlanSchema in schema.js): planTask plans the
+// brief with an outline per idea, then ideaTask writes each idea in full.
+const formatMix = (pinterest) =>
+  pinterest
+    ? "At least half the ideas must be Pinterest-led static posts, pins or carousels built from the Pinterest signals. The rest can be reels."
     : "Mix formats: about half reels (or Shorts), the rest carousels, statics and stories, matched to what the research says is working.";
-  const forecastRules =
-    kind === "forecast"
-      ? `This is a FORECAST for ${win.label}. Set each idea's "day" to one of: ${win.dates.join(", ")}. Spread ideas across all three days (2 to 4 per day). Fill "days" with one entry per date: label (weekday, date and the main moment), moments, the day's focus, the idea ids for that day, and prep (what to film or design the day before).`
-      : `This is the DAILY brief for ${win.label}. Set "day" to null on every idea and "days" to null.`;
 
+const IDEA_RULES = `- Reels, Shorts and stories: fill "reel" with 3 to 8 shots with timecodes, word-for-word on-screen text, voiceover where used, audio direction and edit notes. The hook lands in the first two seconds.
+- Carousels: fill "slides" with 5 to 10 slides; slide 1 is the hook, the last slide is the CTA.
+- Statics and pins: fill "static_design" with headline, subline, visual, layout and a palette from the brand colours (#081C26, #174A5C, #F5F2ED, #C5A16B, #E4C99B, #8A6A3B) plus any trend colours.
+- Pinterest ideas: fill "pinterest" with keyword-led pin title and description, board, keywords and alt text. Set the blocks that do not apply to the format to null.
+- moodboard_searches: 2 to 4 phrases the team can type into Pinterest.
+- Scores are honest predictions (0-100). Ease reflects a small team with a phone, the 3D studio and access to fitted projects.
+- post_time in UK time with the day name.
+- Follow every writing rule in the system prompt: British English, no em-dashes, no invented proof.`;
+
+export function dossierBlock(dossier) {
   return `Here is today's research dossier:
 
 <dossier>
 ${dossier}
-</dossier>
-
-Turn it into the content brief as JSON matching the schema.
-
-Rules:
-- ${ideaCount} ideas, ranked best first. Every idea must ride a trend or moment from the dossier (or be marked 'Evergreen' when it is a signature series that suits the day).
-- Focus: ${FOCUS_TEXT[focus]}
-- ${mix}
-- ${forecastRules}
-- Reels: 3 to 8 shots with timecodes, word-for-word on-screen text, voiceover where used, audio direction, edit notes. Hook lands in the first two seconds.
-- Carousels: 5 to 10 slides, slide 1 is the hook, last slide is the CTA.
-- Statics and pins: headline, subline, visual, layout and a palette from the brand colours (#081C26, #174A5C, #F5F2ED, #C5A16B, #E4C99B, #8A6A3B) plus any trend colours.
-- moodboard_searches: 2 to 4 phrases the team can type into Pinterest.
-- Scores are honest predictions (0-100). Ease reflects a small team with a phone, the 3D studio and access to fitted projects.
-- post_time in UK time with the day name.
-- Trends: include the 6 to 10 strongest from the dossier with their source URLs.
-- watch_outs: specific to today's ideas.
-- Follow every writing rule in the system prompt: British English, no em-dashes, no invented proof.`;
+</dossier>`;
 }
 
-export function reworkTask({ idea, instruction, focus }) {
+export function planTask({ kind, focus, pinterest, today, ideaCount, location = "", request = "" }) {
+  const win = windowDates(kind, today);
+  const forecastRules =
+    kind === "forecast"
+      ? `This is a FORECAST for ${win.label}. Set each outline's "day" to one of: ${win.dates.join(", ")}. Spread ideas across all three days (2 to 4 per day). Fill "days" with one entry per date: label (weekday, date and the main moment), moments, the day's focus, the idea ids for that day, and prep (what to film or design the day before).`
+      : `This is the DAILY brief for ${win.label}. Set "day" to null on every outline and "days" to null.`;
+
+  return `Plan the content brief from the dossier above, as JSON matching the schema. The full ideas are written next, one at a time, from your outlines.
+
+Rules:
+- ${ideaCount} idea outlines, ranked best first, with ids i1, i2 and so on. Every idea must ride a trend or moment from the dossier (or be marked 'Evergreen' when it is a signature series that suits the day). Make the ideas clearly different from each other.
+- Focus: ${FOCUS_TEXT[focus]}
+- ${formatMix(pinterest)}
+- ${forecastRules}
+- Trends: include the 6 to 10 strongest from the dossier with their source URLs.
+- ${location ? `local: fill it for ${location} from the dossier's local signals (insights with dates, recommended ad geo-targeting, local hashtags seen in use).` : "local: set it to null (this brief is UK-wide)."}
+- watch_outs: specific to today's ideas.
+- Follow every writing rule in the system prompt: British English, no em-dashes, no invented proof.
+${requestBlock(request)}${areaBlock(location, "plan")}`;
+}
+
+export function ideaTask({ focus, plan, outline, location = "", request = "" }) {
+  const others = plan.idea_outlines
+    .filter((o) => o.id !== outline.id)
+    .map((o) => `- ${o.id}: ${o.title} (${o.format})`)
+    .join("\n");
+  return `The brief's plan: ${plan.headline}
+${plan.summary}
+
+Write this idea in full, as JSON in the "idea" field:
+${JSON.stringify(outline, null, 2)}
+
+Keep its id, title, format, platforms, goal, pillar, trend and day. Build the hook, concept and everything else from its angle and the dossier evidence for its trend.
+
+The other ideas in this brief (do not repeat them):
+${others || "- none"}
+
+Rules:
+- Focus: ${FOCUS_TEXT[focus]}
+${IDEA_RULES}
+${requestBlock(request)}${areaBlock(location, "plan")}`;
+}
+
+export function localAdsTask({ location, ideas }) {
+  const list = ideas
+    .map((i) => `- ${i.id}: ${i.title} (${i.format}). Hook: ${i.hook} CTA: ${i.cta}. Lead capture: ${i.lead_capture ?? "none"}`)
+    .join("\n");
+  return `Write one paid social ad (Meta and TikTok) for each of these lead-gen ideas, targeting homeowners in and around ${location}. Use the dossier's local signals.
+
+${list}
+
+For each ad: idea_id, area, a headline of up to 40 characters, primary text of two to four short lines that names the area naturally, the ad button, targeting (a radius or postcode districts around ${location}, ages and interests that fit the audiences in the Brand Brain) and the creative (which part of the idea to cut into the ad, and the aspect ratio). Every ad points to one action: start a free 3D design. Do not claim the fitting team covers ${location} unless the Brand Brain says so. Follow every writing rule in the system prompt: British English, no em-dashes, no invented proof.`;
+}
+
+export function reworkTask({ idea, instruction, focus, location = "" }) {
   return `Rework this content idea for ${"Bespoke Bathroom UK"}.
 
 Instruction from the team: ${instruction}
 
 Focus: ${FOCUS_TEXT[focus] ?? FOCUS_TEXT.balanced}
-
+${location ? `Target area: ${location}. Keep the idea's local angle for ${location}.\n` : ""}
 Current idea (JSON):
 ${JSON.stringify(idea, null, 2)}
 

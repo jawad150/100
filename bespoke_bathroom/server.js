@@ -9,6 +9,7 @@ import { ResearchEngine, MODELS, EngineError, scoreIdeas } from "./lib/research.
 import { windowDates } from "./lib/prompts.js";
 import { renderBriefPdf, renderStrategyPdf } from "./lib/pdf.js";
 import { PLATFORMS } from "./lib/schema.js";
+import { authStatus, signInCommand, startLogin, submitCode, cancelLogin, loginState } from "./lib/auth.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 try {
@@ -19,6 +20,16 @@ try {
 
 const PORT = Number(process.env.PORT) || 4321;
 const HOST = process.env.HOST || "127.0.0.1";
+// Hosted mode: the studio is reachable by other people (a server on a subdomain). It then
+// needs STUDIO_PASSWORD, signs in only with the server's Anthropic API key
+// (ANTHROPIC_API_KEY, set in the host's dashboard), and offers no Claude plan sign-in.
+const LOCAL_HOSTS = ["127.0.0.1", "localhost", "::1"];
+const HOSTED = process.env.STUDIO_HOSTED === "1" || !LOCAL_HOSTS.includes(HOST);
+const PASSWORD = process.env.STUDIO_PASSWORD || "";
+if (HOSTED && PASSWORD.length < 8) {
+  console.error("\n  Hosted mode needs STUDIO_PASSWORD (at least 8 characters) so strangers cannot use the studio. Not starting.\n");
+  process.exit(1);
+}
 const store = createStore(here);
 const engine = new ResearchEngine({
   getConfig: () => store.getConfig(),
@@ -70,6 +81,19 @@ const jobInfo = (j) => j && { id: j.id, type: j.type, meta: j.meta, status: j.st
 
 // ---------- App ----------
 const app = express();
+app.disable("x-powered-by");
+// For the host's health check; answers before the password gate and reveals nothing.
+app.get("/healthz", (req, res) => res.type("text").send("ok"));
+if (PASSWORD) {
+  // Browser sign-in box (HTTP Basic): any user name, the studio password.
+  const want = crypto.createHash("sha256").update(PASSWORD).digest();
+  app.use((req, res, next) => {
+    const [scheme, encoded] = String(req.headers.authorization || "").split(" ");
+    const given = scheme === "Basic" && encoded ? Buffer.from(encoded, "base64").toString("utf8").split(":").slice(1).join(":") : "";
+    if (given && crypto.timingSafeEqual(crypto.createHash("sha256").update(given).digest(), want)) return next();
+    res.set("WWW-Authenticate", 'Basic realm="Social Studio", charset="UTF-8"').status(401).send("Password required");
+  });
+}
 app.use(express.json({ limit: "2mb" }));
 app.use(express.static(path.join(here, "public"), { extensions: ["html"] }));
 app.use("/fonts/inter", express.static(path.join(here, "node_modules/@fontsource/inter/files")));
@@ -81,23 +105,31 @@ const wrap = (fn) => (req, res) =>
     res.status(500).json({ error: err.message || "Something went wrong" });
   });
 
-app.get("/api/status", (req, res) => {
+app.get("/api/status", async (req, res) => {
   const today = londonDate();
   const briefs = store.listBriefs();
   const todays = briefs.filter((b) => b.date === today && !b.sample);
   const cfg = store.getConfig();
+  const auth = await authStatus(HOSTED ? "console" : cfg.authMode, { fresh: req.query.fresh === "1" });
   res.json({
     today,
     todayNice: windowDates("daily", today).label,
-    hasKey: !!store.keySource(),
-    keySource: store.keySource(),
+    authMode: auth.mode,
+    hosted: HOSTED,
+    signedIn: auth.signedIn,
+    account: auth.account,
+    plan: auth.plan,
+    missingTool: auth.missing ?? null,
+    signInCommand: signInCommand(auth.mode),
     model: cfg.model,
     depth: cfg.depth,
+    defaultLocation: cfg.defaultLocation ?? "",
     autoResearch: cfg.autoResearch,
     defaultFocus: cfg.defaultFocus,
     defaultSources: cfg.defaultSources,
     todayDaily: todays.find((b) => b.kind === "daily") ?? null,
     todayForecast: todays.find((b) => b.kind === "forecast") ?? null,
+    autoRanToday: cfg.lastAutoResearch === today,
     latest: briefs[0] ?? null,
     job: jobInfo(runningJob()),
     models: MODELS,
@@ -130,6 +162,12 @@ app.get(
 // Research jobs
 app.post("/api/research", (req, res) => {
   if (runningJob("research")) return res.status(409).json({ error: "Research is already running", job: jobInfo(runningJob("research")) });
+  // Auto-research runs at most once a day, even if that run fails, so reopening the
+  // studio never starts another paid run on its own.
+  if (req.body.auto) {
+    if (store.getConfig().lastAutoResearch === londonDate()) return res.status(409).json({ error: "Auto-research already ran today", skipped: true });
+    store.saveConfig({ lastAutoResearch: londonDate() });
+  }
   const kind = req.body.kind === "forecast" ? "forecast" : "daily";
   const focus = ["balanced", "leadgen", "brand"].includes(req.body.focus) ? req.body.focus : "balanced";
   const pinterest = !!req.body.pinterest;
@@ -139,12 +177,15 @@ app.post("/api/research", (req, res) => {
   if (!sources.length) sources = ["instagram", "tiktok", "youtube", "facebook"];
   const today = londonDate();
   const win = windowDates(kind, today);
-  const job = createJob("research", { kind, focus, pinterest, sources, date: today, window: win.label });
+  // The UK area to target (empty means UK-wide) and the team's own request for this run.
+  const location = String(req.body.location ?? store.getConfig().defaultLocation ?? "").trim().slice(0, 80);
+  const request = String(req.body.request ?? "").trim().slice(0, 1500);
+  const job = createJob("research", { kind, focus, pinterest, sources, date: today, window: win.label, location, request });
   res.json({ job: jobInfo(job) });
 
   const t0 = Date.now();
   engine
-    .runBrief({ kind, focus, sources, pinterest, today, onEvent: (e) => emit(job, e), signal: job.controller.signal })
+    .runBrief({ kind, focus, sources, pinterest, today, location, request, onEvent: (e) => emit(job, e), signal: job.controller.signal })
     .then(({ brief, dossier, usage, model }) => {
       const record = store.saveBrief({
         id: store.newBriefId({ date: today, kind, focus, pinterest }),
@@ -152,6 +193,8 @@ app.post("/api/research", (req, res) => {
         focus,
         pinterest,
         sources,
+        location,
+        request,
         date: today,
         window: { label: win.label, dates: win.dates },
         created_at: new Date().toISOString(),
@@ -165,6 +208,7 @@ app.post("/api/research", (req, res) => {
     })
     .catch((err) => {
       const e = err instanceof EngineError ? err : new EngineError(String(err?.message || err), "unknown");
+      console.error(`  Research failed (${e.code}): ${e.message}`);
       finish(job, "error", { message: e.message, code: e.code });
     });
 });
@@ -198,16 +242,19 @@ app.post(
     const idx = record?.brief?.ideas?.findIndex((i) => i.id === ideaId) ?? -1;
     if (idx < 0) return res.status(404).json({ error: "Idea not found" });
     try {
-      const { idea, usage } = await engine.rework({ idea: record.brief.ideas[idx], instruction: String(instruction || "Make it stronger"), focus: record.focus });
+      const before = record.brief.ideas[idx];
+      const { idea, usage } = await engine.rework({ idea: before, instruction: String(instruction || "Make it stronger"), focus: record.focus, location: record.location ?? "" });
+      if (before.local_ad) idea.local_ad = before.local_ad;
       idea.id = ideaId;
       idea.day = record.brief.ideas[idx].day;
       record.brief.ideas[idx] = idea;
       scoreIdeas(record.brief, record.focus);
       record.usage = record.usage ?? {};
-      record.usage.cost = (record.usage.cost ?? 0) + usage.cost;
+      if (usage.cost != null) record.usage.cost = (record.usage.cost ?? 0) + usage.cost;
       store.saveBrief(record);
       res.json({ idea: record.brief.ideas[idx], top_picks: record.brief.top_picks });
     } catch (err) {
+      console.error(`  Rework failed (${err.code ?? "unknown"}): ${err.message}`);
       res.status(err.code === "auth" ? 401 : 502).json({ error: err.message, code: err.code });
     }
   })
@@ -229,7 +276,10 @@ app.post("/api/brand/learn", (req, res) => {
   engine
     .learnBrand({ website, handles, onEvent: (e) => emit(job, e), signal: job.controller.signal })
     .then(({ proposal, usage }) => finish(job, "done", { proposal, usage }))
-    .catch((err) => finish(job, "error", { message: err.message, code: err.code }));
+    .catch((err) => {
+      console.error(`  Brand learning failed (${err.code ?? "unknown"}): ${err.message}`);
+      finish(job, "error", { message: err.message, code: err.code });
+    });
 });
 
 // Strategy
@@ -260,14 +310,20 @@ app.delete("/api/plan/:id", (req, res) => {
 });
 
 // Settings
-app.get("/api/settings", (req, res) => {
+app.get("/api/settings", async (req, res) => {
   const cfg = store.getConfig();
-  const k = cfg.apiKey || "";
+  const auth = await authStatus(HOSTED ? "console" : cfg.authMode, { fresh: true });
   res.json({
-    keySource: store.keySource(),
-    keyPreview: k ? `${k.slice(0, 7)}…${k.slice(-4)}` : "",
+    authMode: auth.mode,
+    hosted: HOSTED,
+    signedIn: auth.signedIn,
+    account: auth.account,
+    plan: auth.plan,
+    missingTool: auth.missing ?? null,
+    signInCommand: signInCommand(auth.mode),
     model: cfg.model,
     depth: cfg.depth,
+    defaultLocation: cfg.defaultLocation ?? "",
     autoResearch: cfg.autoResearch,
     defaultFocus: cfg.defaultFocus,
     defaultSources: cfg.defaultSources,
@@ -277,9 +333,10 @@ app.get("/api/settings", (req, res) => {
 app.put("/api/settings", (req, res) => {
   const patch = {};
   const b = req.body ?? {};
-  if (typeof b.apiKey === "string") patch.apiKey = b.apiKey.trim();
+  if (["console", "plan"].includes(b.authMode) && !HOSTED) patch.authMode = b.authMode;
   if (MODELS.some((m) => m.id === b.model)) patch.model = b.model;
   if (["standard", "deep"].includes(b.depth)) patch.depth = b.depth;
+  if (typeof b.defaultLocation === "string") patch.defaultLocation = b.defaultLocation.trim().slice(0, 80);
   if (typeof b.autoResearch === "boolean") patch.autoResearch = b.autoResearch;
   if (["balanced", "leadgen", "brand"].includes(b.defaultFocus)) patch.defaultFocus = b.defaultFocus;
   if (Array.isArray(b.defaultSources)) patch.defaultSources = b.defaultSources.filter((s) => PLATFORMS.includes(s));
@@ -287,8 +344,29 @@ app.put("/api/settings", (req, res) => {
   res.json({ ok: true });
 });
 
-app.listen(PORT, HOST, () => {
+// In-app sign-in: runs the sign-in command for the chosen mode, shows its link, and passes
+// the code the person pastes back to it. The code goes straight to the command, never stored.
+// Hosted: sign-in comes from the server's environment, never from a visitor.
+app.use("/api/login", (req, res, next) => (HOSTED ? res.status(403).json({ error: "This hosted studio signs in with the server's Anthropic API key." }) : next()));
+app.get("/api/login", (req, res) => res.json(loginState()));
+app.post("/api/login", (req, res) => {
+  const mode = ["console", "plan"].includes(req.body?.mode) ? req.body.mode : store.getConfig().authMode;
+  res.json(startLogin(mode));
+});
+app.post("/api/login/code", (req, res) => {
+  const code = String(req.body?.code ?? "").trim();
+  if (!code) return res.status(400).json({ error: "Paste the code from the sign-in page" });
+  res.json(submitCode(code));
+});
+app.delete("/api/login", (req, res) => {
+  cancelLogin();
+  res.json({ state: "idle" });
+});
+
+app.listen(PORT, HOST, async () => {
   const url = `http://localhost:${PORT}`;
   console.log(`\n  Bespoke Bathroom UK · Social Studio\n  Open ${url}\n`);
-  if (!store.keySource()) console.log("  No API key yet: add it in Settings (or put ANTHROPIC_API_KEY in .env).\n");
+  const mode = HOSTED ? "console" : store.getConfig().authMode;
+  if (HOSTED) console.log(`  Hosted mode: password required${process.env.STUDIO_DATA_DIR ? `, data in ${process.env.STUDIO_DATA_DIR}` : ""}.`);
+  if (!(await authStatus(mode)).signedIn) console.log(`  Not signed in yet: open the studio and press Sign in (or run ${signInCommand(mode)}).\n`);
 });

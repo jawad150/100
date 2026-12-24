@@ -4,9 +4,21 @@ import path from "node:path";
 import crypto from "node:crypto";
 
 export function createStore(root) {
-  const dataDir = path.join(root, "data");
+  // STUDIO_DATA_DIR puts the data on a persistent disk when the studio is hosted. On first
+  // start there, the Brand Brain, strategy and briefs that ship with the studio are copied in.
+  const shipped = path.join(root, "data");
+  const dataDir = process.env.STUDIO_DATA_DIR ? path.resolve(process.env.STUDIO_DATA_DIR) : shipped;
   const briefsDir = path.join(dataDir, "briefs");
   fs.mkdirSync(briefsDir, { recursive: true });
+  if (dataDir !== shipped && fs.existsSync(shipped)) {
+    for (const name of ["brand.json", "strategy.json"]) {
+      if (!fs.existsSync(path.join(dataDir, name)) && fs.existsSync(path.join(shipped, name))) fs.copyFileSync(path.join(shipped, name), path.join(dataDir, name));
+    }
+    const shippedBriefs = path.join(shipped, "briefs");
+    if (fs.existsSync(shippedBriefs) && fs.readdirSync(briefsDir).length === 0) {
+      for (const f of fs.readdirSync(shippedBriefs)) fs.copyFileSync(path.join(shippedBriefs, f), path.join(briefsDir, f));
+    }
+  }
 
   const file = (name) => path.join(dataDir, name);
   const readJSON = (p, fallback) => {
@@ -23,33 +35,29 @@ export function createStore(root) {
   };
 
   const DEFAULT_CONFIG = {
-    apiKey: "",
+    // "console" (Anthropic Console, billed per use; for teams) or "plan" (your own Claude plan).
+    authMode: "console",
     model: "claude-opus-5-5",
     depth: "standard",
     autoResearch: true,
     defaultFocus: "balanced",
+    // The UK area research targets by default; empty means UK-wide.
+    defaultLocation: "",
     defaultSources: ["instagram", "tiktok", "youtube", "facebook"],
   };
 
   const safeId = (id) => String(id).replace(/[^a-zA-Z0-9_-]/g, "");
 
   return {
-    // Settings (data/config.json is git-ignored; it holds the API key).
+    // Settings (data/config.json is git-ignored). Sign-in comes from the Console login
+    // (lib/auth.js), so no key is kept here; an old saved apiKey is dropped on next save.
     getConfig() {
-      const cfg = { ...DEFAULT_CONFIG, ...readJSON(file("config.json"), {}) };
-      if (!cfg.apiKey && process.env.ANTHROPIC_API_KEY) cfg.apiKey = process.env.ANTHROPIC_API_KEY;
+      const { apiKey, ...cfg } = { ...DEFAULT_CONFIG, ...readJSON(file("config.json"), {}) };
       return cfg;
-    },
-    keySource() {
-      const saved = readJSON(file("config.json"), {});
-      if (saved.apiKey) return "settings";
-      if (process.env.ANTHROPIC_API_KEY) return "env";
-      if (process.env.ANTHROPIC_AUTH_TOKEN) return "env";
-      return null;
     },
     saveConfig(patch) {
       const current = readJSON(file("config.json"), {});
-      const next = { ...DEFAULT_CONFIG, ...current, ...patch };
+      const { apiKey, ...next } = { ...DEFAULT_CONFIG, ...current, ...patch };
       writeJSON(file("config.json"), next);
       return next;
     },
@@ -96,6 +104,8 @@ export function createStore(root) {
           headline: b.brief?.headline,
           ideas: b.brief?.ideas?.length ?? 0,
           cost: b.usage?.cost ?? null,
+          billing: b.usage?.billing ?? "api",
+          location: b.location ?? "",
           sample: !!b.sample,
         }))
         .sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));

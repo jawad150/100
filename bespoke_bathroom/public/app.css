@@ -293,7 +293,7 @@ main { width: min(1320px, calc(100% - 28px)); margin: 22px auto 80px; }
 :root[data-theme="light"] .notice .n-icon { color: var(--gold-dark); }
 .notice .n-icon svg { width: 20px; height: 20px; }
 .notice p { margin: 2px 0 0; color: var(--text-2); font-size: 13.5px; }
-.notice .btn { margin-left: auto; }
+.notice .btn { margin-left: auto; flex: none; white-space: nowrap; }
 
 /* ---------- brief ---------- */
 .brief-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 26px 4px 0; }
@@ -529,3 +529,48 @@ input:focus, select:focus, textarea:focus { border-color: rgba(228,201,155,0.6);
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+/* Inline commands, such as the sign-in command */
+code {
+  font-family: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.92em;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--glass-bottom);
+  border: 1px solid var(--glass-border);
+  color: var(--gold-light);
+  white-space: nowrap;
+}
+[data-theme="light"] code {
+  color: var(--gold-dark);
+}
+
+/* Settings: sign-in choice and in-app sign-in */
+.auth-modes { display: grid; gap: 8px; }
+.auth-mode { border: 1px solid var(--glass-border); border-radius: var(--radius-sm); padding: 10px 12px; }
+.auth-mode.on { border-color: rgba(228, 201, 155, 0.6); background: rgba(197, 161, 107, 0.1); }
+.signin-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.login-steps { margin-top: 10px; padding: 12px 14px; border-radius: var(--radius-sm); border: 1px solid var(--glass-border); background: var(--glass-bottom); }
+.login-steps p { margin: 0 0 8px; font-size: 13.5px; }
+.login-steps a { color: var(--gold-light); text-decoration: underline; cursor: pointer; }
+:root[data-theme="light"] .login-steps a { color: var(--gold-dark); }
+.login-steps a.disabled { opacity: 0.5; pointer-events: none; }
+.login-code { display: flex; gap: 8px; margin-bottom: 6px; }
+.login-code input { flex: 1; min-width: 0; }
+.login-msg { margin: 0; font-size: 12.5px; }
+.login-msg.err { color: #e8907f; }
+
+/* Target area and Ask the studio */
+.area-row { display: flex; align-items: center; gap: 8px; }
+.area-row input { flex: 1; min-width: 0; }
+.composer { margin-top: 18px; padding: 18px 22px; border-radius: var(--radius-lg); display: grid; gap: 10px; }
+.composer textarea { width: 100%; resize: vertical; min-height: 64px; font: inherit; }
+.composer-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.composer .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.composer .chip { border: 1px solid var(--chip-border); background: var(--chip); color: var(--text-2); padding: 6px 11px; border-radius: 999px; font-size: 12.5px; cursor: pointer; }
+.composer .chip:hover { color: var(--text); border-color: rgba(228, 201, 155, 0.55); }
+.asked { margin: 8px 0 0; font-size: 13px; color: var(--gold-light); font-style: italic; }
+:root[data-theme="light"] .asked { color: var(--gold-dark); }
+.local { padding: 18px 22px; border-radius: var(--radius-lg); }
+.local ul { margin: 0 0 12px; padding-left: 18px; color: var(--text-2); }
+.local li { margin: 4px 0; }

@@ -385,6 +385,7 @@ export async function renderBriefPdf(record, brand, out, root) {
     summary: b.summary,
     chips: [
       `Focus: ${FOCUS_LABEL[record.focus] ?? record.focus}`,
+      `Area: ${record.location || "UK-wide"}`,
       ...(record.sources ?? []).map((s) => PLATFORM_LABEL[s] ?? s),
       `${b.ideas.length} ideas`,
       `${b.trends.length} trends`,
@@ -417,6 +418,21 @@ export async function renderBriefPdf(record, brand, out, root) {
       doc.opacity(1);
     },
   });
+
+  // The team's request and what the research found for the target area
+  if (record.request || b.local) {
+    k.newPage();
+    if (record.request) {
+      k.sectionTitle("Brief from the team", "What you asked for");
+      k.box("Request", record.request, { bg: C.card, size: 10 });
+    }
+    if (b.local) {
+      k.sectionTitle("Target area", `Local signals: ${b.local.area}`);
+      k.bullets(b.local.insights ?? []);
+      k.labelled("Ad targeting", b.local.ad_targeting);
+      if (b.local.hashtags?.length) k.chips(b.local.hashtags, { fill: "#EEF2F1" });
+    }
+  }
 
   // Three-day plan
   if (isForecast && b.days?.length) {
@@ -561,6 +577,15 @@ export async function renderBriefPdf(record, brand, out, root) {
     if (idea.hashtags?.length) k.write(idea.hashtags.map((h) => (h.startsWith("#") ? h : `#${h}`)).join("  "), { size: 8.5, color: C.teal, gap: 8 });
     k.labelled("Call to action", idea.cta, { font: "sans-sb", color: C.navy });
     if (idea.lead_capture) k.labelled("Lead capture", idea.lead_capture);
+    if (idea.local_ad) {
+      const a = idea.local_ad;
+      k.ensure(110);
+      k.eyebrow(`Local ad · ${a.area}`, { gap: 4 });
+      k.box("Headline and text", `${a.headline}\n${a.primary_text}`, { bg: "#EEF2F1", bar: C.teal, labelColor: C.teal, size: 9.5 });
+      k.labelled("Button", a.cta_button, { size: 9 });
+      k.labelled("Targeting", a.targeting, { size: 9 });
+      k.labelled("Creative", a.creative, { size: 9 });
+    }
     k.labelled("Production", idea.production, { size: 9 });
     if (idea.moodboard_searches?.length) {
       // One wrapped row of clickable Pinterest searches.

@@ -48,6 +48,16 @@ const STATUSES = [
   ["posted", "Posted"],
 ];
 
+// UK places offered in the target-area box (any town, city or region can be typed).
+const UK_AREAS = [
+  "London", "North London", "South London", "East London", "West London", "Greater Manchester", "Manchester", "Birmingham", "West Midlands",
+  "Leeds", "Sheffield", "Bradford", "Liverpool", "Merseyside", "Bristol", "Bath", "Newcastle upon Tyne", "Nottingham", "Leicester", "Coventry",
+  "Cardiff", "Swansea", "Edinburgh", "Glasgow", "Aberdeen", "Belfast", "Surrey", "Kent", "Essex", "Hertfordshire", "Berkshire", "Buckinghamshire",
+  "Oxfordshire", "Cambridgeshire", "Cheshire", "Lancashire", "West Yorkshire", "North Yorkshire", "East Sussex", "West Sussex", "Hampshire",
+  "Dorset", "Devon", "Cornwall", "Norfolk", "Suffolk", "Northamptonshire", "Milton Keynes", "Reading", "Brighton", "Southampton", "Portsmouth",
+];
+const REQUEST_EXAMPLES = ["Lead ads for walk-in showers", "Christmas reels for small en-suites", "Carousels on what a bathroom costs", "Viral before and after ideas"];
+
 // ------------------------------------------------------------------ state
 const S = {
   view: "studio",
@@ -57,6 +67,8 @@ const S = {
   focus: "balanced",
   sources: new Set(["instagram", "tiktok", "youtube", "facebook"]),
   pinterest: false,
+  location: "", // target UK area; empty = UK-wide
+  request: "", // the team's own words for the next run
   job: null,
   live: null,
   filter: { format: "all", goal: "all" },
@@ -119,6 +131,8 @@ const niceDate = (iso, opts = { weekday: "long", day: "numeric", month: "long" }
   new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-GB", { ...opts, timeZone: "UTC" });
 const timeOf = (iso) => new Date(iso).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/London" });
 const money = (n) => (n == null ? "" : `$${Number(n).toFixed(2)}`);
+// Runs on the Claude plan carry no charge of their own: show that instead of a price.
+const costLabel = (usage) => (usage?.billing === "plan" ? "Claude plan" : money(usage?.cost));
 
 function greeting() {
   const h = Number(new Date().toLocaleString("en-GB", { hour: "2-digit", hour12: false, timeZone: "Europe/London" }));
@@ -174,9 +188,9 @@ function updateStatusPill() {
   if (S.job) {
     pill.classList.add("busy");
     label.textContent = S.job.type === "learn" ? "Learning the brand" : "Researching";
-  } else if (!S.status?.hasKey) {
+  } else if (!S.status?.signedIn) {
     pill.classList.add("off");
-    label.textContent = "Add API key";
+    label.textContent = "Sign in";
   } else {
     label.textContent = S.status?.todayDaily ? "Up to date" : "Ready";
   }
@@ -231,6 +245,11 @@ function renderStudio() {
           ${PLATFORMS.map(([k, l]) => `<button class="toggle ${S.sources.has(k) ? "on" : ""}" data-src="${k}"><span class="tick"></span>${I[k]}${l}</button>`).join("")}
         </div>
       </div>
+      <div>
+        <div class="ctl-label"><span class="eyebrow">Target area</span><span>Where do you want leads from?</span></div>
+        <div class="area-row"><input type="text" id="areaInput" list="ukAreas" autocomplete="off" placeholder="UK-wide. Type a town, city or region" value="${esc(S.location)}" />${S.location ? `<button class="btn small ghost" id="areaClear" title="Back to UK-wide">UK-wide</button>` : ""}</div>
+        <datalist id="ukAreas">${UK_AREAS.map((a) => `<option value="${a}"></option>`).join("")}</datalist>
+      </div>
       <div class="pin-lab ${S.pinterest ? "on" : ""}" id="pinLab" role="switch" aria-checked="${S.pinterest}" tabindex="0">
         <span class="pin-icon">${I.pinterest}</span>
         <span><b>Pinterest Lab</b><small>Research Pinterest trends and build static post and carousel ideas from them</small></span>
@@ -241,6 +260,14 @@ function renderStudio() {
         <button class="btn" id="updateBtn" ${S.job ? "disabled" : ""}>${I.calendar}Update · next 3 days</button>
         <a class="btn" id="pdfBtn" ${brief ? `href="/api/briefs/${encodeURIComponent(brief.id)}/pdf" download` : 'aria-disabled="true"'}>${I.download}Download PDF</a>
       </div>
+    </div>
+  </section>
+  <section class="composer glass">
+    <div class="ctl-label"><span class="eyebrow">Ask the studio</span><span>Optional: say what you want in your own words, then research</span></div>
+    <textarea id="requestInput" rows="2" maxlength="1500" placeholder="For example: lead ads for walk-in showers aimed at families, or three Christmas reels about small en-suites">${esc(S.request)}</textarea>
+    <div class="composer-foot">
+      <div class="chips">${REQUEST_EXAMPLES.map((e) => `<button class="chip" data-example="${esc(e)}">${esc(e)}</button>`).join("")}</div>
+      <button class="btn primary" id="askBtn" ${S.job ? "disabled" : ""}>${I.search}Research this</button>
     </div>
   </section>
   <div id="liveSlot"></div>
@@ -281,6 +308,38 @@ function bindStudioControls() {
   };
   pin.addEventListener("click", flipPin);
   pin.addEventListener("keydown", (e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), flipPin()));
+  const area = $("#areaInput");
+  const saveArea = async (value) => {
+    const next = value.trim();
+    if (next === S.location) return;
+    S.location = next;
+    await api("/api/settings", { method: "PUT", body: { defaultLocation: next } }).catch(() => null);
+    toast(next ? `Target area: ${next}. Research now looks for leads there` : "Target area: UK-wide");
+    renderStudio();
+  };
+  area.addEventListener("change", () => saveArea(area.value));
+  area.addEventListener("keydown", (e) => e.key === "Enter" && (e.preventDefault(), area.blur()));
+  $("#areaClear")?.addEventListener("click", () => saveArea(""));
+  const req = $("#requestInput");
+  const keepRequest = () => {
+    S.request = req.value;
+    try {
+      localStorage.setItem("bb-request", S.request);
+    } catch {}
+  };
+  req.addEventListener("input", keepRequest);
+  req.addEventListener("keydown", (e) => e.key === "Enter" && (e.ctrlKey || e.metaKey) && (e.preventDefault(), startResearch("daily")));
+  $$(".composer .chip").forEach((c) =>
+    c.addEventListener("click", () => {
+      req.value = c.dataset.example;
+      keepRequest();
+      req.focus();
+    })
+  );
+  $("#askBtn").addEventListener("click", () => {
+    if (!req.value.trim()) return (req.focus(), toast("Type what you want first, or press Research today"));
+    startResearch("daily");
+  });
   $("#researchBtn").addEventListener("click", () => startResearch("daily"));
   $("#updateBtn").addEventListener("click", () => startResearch("forecast"));
   $("#pdfBtn").addEventListener("click", (e) => {
@@ -294,37 +353,37 @@ function bindStudioControls() {
 function renderNotice() {
   const slot = $("#noticeSlot");
   if (!slot) return;
-  if (S.status?.hasKey || S.job) {
+  if (S.status?.signedIn || S.job) {
     slot.innerHTML = "";
     return;
   }
   slot.innerHTML = `
   <div class="notice glass">
     <span class="n-icon">${I.key}</span>
-    <div><b>Switch on live research</b><p>Add your Anthropic API key once. After that, every morning the studio researches the day's trends on its own when you open it. You're looking at the launch brief researched on 26 November.</p></div>
-    <button class="btn primary small" id="addKeyBtn">${I.key}Add API key</button>
+    <div><b>Switch on live research</b><p>${S.status?.hosted ? "This hosted studio has no Anthropic API key yet. Ask the person who runs it to add ANTHROPIC_API_KEY in the hosting dashboard." : "Sign in once on this computer, with an Anthropic Console account or your own Claude plan. After that, every morning the studio researches the day's trends on its own when you open it."}</p></div>
+    <button class="btn primary small" id="recheckBtn">${I.key}Sign in</button>
   </div>`;
-  $("#addKeyBtn").addEventListener("click", openSettings);
+  $("#recheckBtn").addEventListener("click", openSettings);
 }
 
 // ------------------------------------------------------------------ research jobs
 async function startResearch(kind, { auto = false } = {}) {
   if (S.job) return toast("Research is already running");
-  if (!S.status?.hasKey) {
+  if (!S.status?.signedIn) {
     openSettings();
-    return toast("Add your Anthropic API key to run live research", "err");
+    return toast("Sign in to run live research", "err");
   }
   const sources = [...S.sources];
   try {
     const { job } = await api("/api/research", {
       method: "POST",
-      body: { kind, focus: S.focus, sources, pinterest: S.pinterest },
+      body: { kind, focus: S.focus, sources, pinterest: S.pinterest, auto, location: S.location, request: auto ? "" : S.request.trim() },
     });
     toast(auto ? "Good morning. Researching today's trends for you" : kind === "forecast" ? "Planning the next three days" : "Researching today's trends");
     attachJob(job);
   } catch (err) {
     if (err.status === 409 && err.data?.job) attachJob(err.data.job);
-    else toast(err.message, "err");
+    else if (!(auto && err.data?.skipped)) toast(err.message, "err");
   }
 }
 
@@ -334,6 +393,7 @@ function attachJob(job) {
   updateStatusPill();
   if (S.view === "studio") {
     $("#researchBtn") && ($("#researchBtn").disabled = true);
+    $("#askBtn") && ($("#askBtn").disabled = true);
     $("#updateBtn") && ($("#updateBtn").disabled = true);
     renderLive();
     renderNotice();
@@ -358,7 +418,7 @@ function attachJob(job) {
     } else if (e.kind === "progress") {
       L.ideas = e.count;
     } else if (e.kind === "usage") {
-      L.cost = e.usage.cost;
+      L.usage = e.usage;
     } else if (e.kind === "done") {
       es.close();
       onJobDone(job, e.result);
@@ -429,11 +489,11 @@ function renderLive(partial = false) {
         <div><b data-c="searches">${L.searches}</b><span>Searches</span></div>
         <div><b data-c="reads">${L.reads}</b><span>Pages read</span></div>
         <div><b data-c="ideas">${L.ideas}</b><span>Ideas</span></div>
-        <div><b data-c="cost">${money(L.cost)}</b><span>Cost so far</span></div>
+        <div><b data-c="cost">${costLabel(L.usage) || "Claude plan"}</b><span>${L.usage && L.usage.billing !== "plan" ? "Cost so far" : "Billed to"}</span></div>
       </div>
     </div>
     <div>
-      <span class="eyebrow">${meta.kind === "forecast" ? "Planning the next three days" : "Researching today"} · ${esc(FOCUS_LABEL[meta.focus] ?? "")}${meta.pinterest ? " · Pinterest Lab" : ""}</span>
+      <span class="eyebrow">${meta.kind === "forecast" ? "Planning the next three days" : "Researching today"} · ${esc(FOCUS_LABEL[meta.focus] ?? "")}${meta.pinterest ? " · Pinterest Lab" : ""}${meta.location ? ` · ${esc(meta.location)}` : ""}</span>${meta.request ? `<p class="asked">You asked: ${esc(meta.request)}</p>` : ""}
       <h3 id="liveText">${esc(L.text)}</h3>
       <p class="muted" style="margin:0">This takes two to six minutes. Keep working; the brief appears here when it is ready.</p>
       <div class="stages">${stages
@@ -447,7 +507,7 @@ function renderLive(partial = false) {
     // update in place so the orb keeps spinning smoothly
     slot.querySelector("#liveText").textContent = L.text;
     for (const k of ["searches", "reads", "ideas"]) slot.querySelector(`[data-c="${k}"]`).textContent = L[k];
-    slot.querySelector('[data-c="cost"]').textContent = money(L.cost);
+    slot.querySelector('[data-c="cost"]').textContent = costLabel(L.usage) || "Claude plan";
     slot.querySelector(".stages").innerHTML = stages
       .map(([k, l], i) => `<span class="stage ${i < cur ? "done" : i === cur ? "now" : ""}"><i></i>${l}</span>`)
       .join("");
@@ -507,13 +567,15 @@ function renderBriefArea() {
       <span class="eyebrow">${isForecast ? `Next three days · ${esc(rec.window?.label ?? "")}` : `Daily brief · ${esc(niceDate(rec.date))}`}</span>
       <h2>${esc(b.headline)}</h2>
       <p>${esc(b.summary)}</p>
+      ${rec.request ? `<p class="asked">You asked: ${esc(rec.request)}</p>` : ""}
     </div>
     <div class="meta">
       <span class="badge gold">${esc(FOCUS_LABEL[rec.focus] ?? rec.focus)}</span>
       ${rec.pinterest ? `<span class="badge pin">Pinterest Lab</span>` : ""}
+      <span class="badge teal">${esc(rec.location || "UK-wide")}</span>
       ${rec.sample ? `<span class="badge teal">Launch brief</span>` : ""}
       <span class="badge">${created.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Europe/London" })} · ${timeOf(rec.created_at)}</span>
-      ${rec.usage?.cost != null ? `<span class="badge">Cost ${money(rec.usage.cost)}</span>` : ""}
+      ${rec.usage?.billing === "plan" ? `<span class="badge">Claude plan</span>` : rec.usage?.cost != null ? `<span class="badge">Cost ${money(rec.usage.cost)}</span>` : ""}
     </div>
   </section>
 
@@ -534,6 +596,17 @@ function renderBriefArea() {
     </article>`
     )
     .join("")}</div>
+
+  ${
+    b.local
+      ? `<div class="section-head"><div><span class="eyebrow">What the research found locally</span><h2>Local signals · ${esc(b.local.area)}</h2></div></div>
+  <section class="local glass">
+    <ul>${(b.local.insights ?? []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+    <dl class="kv"><dt>Ad targeting</dt><dd>${esc(b.local.ad_targeting)}</dd>${b.local.hashtags?.length ? `<dt>Local hashtags</dt><dd>${esc(b.local.hashtags.join(" "))}</dd>` : ""}</dl>
+    ${b.ideas.some((i) => i.local_ad) ? `<p class="faint" style="margin:10px 0 0;font-size:12.5px">${b.ideas.filter((i) => i.local_ad).length} lead-gen ideas come with a ready-to-run local ad. Open an idea to see it.</p>` : ""}
+  </section>`
+      : ""
+  }
 
   ${
     isForecast && b.days?.length
@@ -632,7 +705,7 @@ function renderIdeasGrid() {
         .map(
           (i, n) => `
     <article class="idea glass" data-idea="${esc(i.id)}" style="--i:${n}">
-      <div class="top"><div class="tags" style="display:flex;gap:6px;flex-wrap:wrap"><span class="badge gold">${esc(FORMAT_LABEL[i.format] ?? i.format)}</span><span class="badge">${esc(GOAL_LABEL[i.goal] ?? i.goal)}</span>${i.day ? `<span class="badge teal">${esc(niceDate(i.day, { weekday: "short", day: "numeric" }))}</span>` : ""}</div>${ring(i.scores?.overall, true)}</div>
+      <div class="top"><div class="tags" style="display:flex;gap:6px;flex-wrap:wrap"><span class="badge gold">${esc(FORMAT_LABEL[i.format] ?? i.format)}</span><span class="badge">${esc(GOAL_LABEL[i.goal] ?? i.goal)}</span>${i.day ? `<span class="badge teal">${esc(niceDate(i.day, { weekday: "short", day: "numeric" }))}</span>` : ""}${i.local_ad ? '<span class="badge teal">Local ad</span>' : ""}</div>${ring(i.scores?.overall, true)}</div>
       <h3>${esc(i.title)}</h3>
       <p class="hook">${esc(i.hook)}</p>
       <div class="tags" style="display:flex;gap:6px;flex-wrap:wrap">${(i.platforms ?? []).map((p) => `<span class="badge">${esc(P_LABEL[p] ?? p)}</span>`).join("")}</div>
@@ -666,8 +739,13 @@ function ideaText(i) {
   if (i.pinterest) lines.push(`PIN: ${i.pinterest.pin_title}`, i.pinterest.pin_description, "");
   lines.push("CAPTION", i.caption, "", (i.hashtags ?? []).join(" "), "", `CTA: ${i.cta}`);
   if (i.lead_capture) lines.push(`Lead capture: ${i.lead_capture}`);
+  if (i.local_ad) lines.push("", adText(i.local_ad));
   lines.push(`Post: ${i.post_time}`, `Production: ${i.production}`);
   return lines.join("\n");
+}
+
+function adText(a) {
+  return [`LOCAL AD (${a.area})`, `Headline: ${a.headline}`, `Text: ${a.primary_text}`, `Button: ${a.cta_button}`, `Targeting: ${a.targeting}`, `Creative: ${a.creative}`].join("\n");
 }
 
 function ideaDetailHTML(i, { planItem } = {}) {
@@ -727,6 +805,12 @@ function ideaDetailHTML(i, { planItem } = {}) {
   }
   <div class="d-block"><h4>Caption <button class="btn small ghost" data-act="copy-caption">${I.copy}Copy</button></h4><div class="copy-box">${esc(i.caption)}\n\n${esc((i.hashtags ?? []).join(" "))}</div></div>
   <div class="d-block"><h4>Call to action</h4><p><b style="color:var(--text)">${esc(i.cta)}</b></p>${i.lead_capture ? `<p style="margin-top:6px">Lead capture: ${esc(i.lead_capture)}</p>` : ""}</div>
+  ${
+    i.local_ad
+      ? `<div class="d-block"><h4>Local ad · ${esc(i.local_ad.area)} <button class="btn small ghost" data-act="copy-ad">${I.copy}Copy ad</button></h4>
+      <dl class="kv"><dt>Headline</dt><dd><b>${esc(i.local_ad.headline)}</b></dd><dt>Primary text</dt><dd>${nl(i.local_ad.primary_text)}</dd><dt>Button</dt><dd>${esc(i.local_ad.cta_button)}</dd><dt>Targeting</dt><dd>${esc(i.local_ad.targeting)}</dd><dt>Creative</dt><dd>${esc(i.local_ad.creative)}</dd></dl></div>`
+      : ""
+  }
   <div class="d-block"><h4>Production</h4><p>${nl(i.production)}</p></div>
   ${
     i.moodboard_searches?.length
@@ -772,6 +856,7 @@ function bindIdeaActions(idea, planItem) {
       if (act === "copy-caption") copy(`${idea.caption}\n\n${(idea.hashtags ?? []).join(" ")}`, "Caption copied");
       if (act === "copy-all") copy(ideaText(idea), "Full post copied");
       if (act === "copy-pin" && idea.pinterest) copy(`${idea.pinterest.pin_title}\n\n${idea.pinterest.pin_description}`, "Pin copy copied");
+      if (act === "copy-ad" && idea.local_ad) copy(adText(idea.local_ad), "Ad copied");
       if (act === "plan") {
         await api("/api/plan", { method: "POST", body: { idea, briefId: S.current?.id, date: idea.day ?? S.current?.date ?? null } });
         S.plan = null;
@@ -781,7 +866,7 @@ function bindIdeaActions(idea, planItem) {
     })
   );
   const doRework = async (instruction, btn) => {
-    if (!S.status?.hasKey) return (openSettings(), toast("Add your API key to rework ideas", "err"));
+    if (!S.status?.signedIn) return (openSettings(), toast("Sign in to rework ideas", "err"));
     btn.disabled = true;
     const old = btn.innerHTML;
     btn.innerHTML = `${I.refresh}Reworking…`;
@@ -926,7 +1011,7 @@ async function renderHistory() {
       <div><div class="d">${esc(niceDate(m.date, { weekday: "short", day: "numeric", month: "short" }))}</div><span class="faint" style="font-size:12px">${timeOf(m.created_at)}</span></div>
       <div>
         <div class="h">${esc(m.headline ?? "")}</div>
-        <div class="tags"><span class="badge gold">${m.kind === "forecast" ? "3-day plan" : "Daily"}</span><span class="badge">${esc(FOCUS_LABEL[m.focus] ?? m.focus)}</span>${m.pinterest ? '<span class="badge pin">Pinterest</span>' : ""}<span class="badge">${m.ideas} ideas</span>${m.cost != null ? `<span class="badge">${money(m.cost)}</span>` : ""}${m.sample ? '<span class="badge teal">Launch brief</span>' : ""}</div>
+        <div class="tags"><span class="badge gold">${m.kind === "forecast" ? "3-day plan" : "Daily"}</span><span class="badge">${esc(FOCUS_LABEL[m.focus] ?? m.focus)}</span>${m.pinterest ? '<span class="badge pin">Pinterest</span>' : ""}<span class="badge">${m.ideas} ideas</span>${m.billing === "plan" ? `<span class="badge">Claude plan</span>` : m.cost != null ? `<span class="badge">${money(m.cost)}</span>` : ""}${m.sample ? '<span class="badge teal">Launch brief</span>' : ""}</div>
       </div>
       <div class="acts">
         <button class="btn small" data-open="${esc(m.id)}">${I.open}Open</button>
@@ -1060,7 +1145,7 @@ async function saveBrand() {
 }
 
 async function startLearn() {
-  if (!S.status?.hasKey) return (openSettings(), toast("Add your API key so the agent can read the website", "err"));
+  if (!S.status?.signedIn) return (openSettings(), toast("Sign in so the agent can read the website", "err"));
   try {
     const { job } = await api("/api/brand/learn", { method: "POST", body: { website: $('[data-k="website"]').value } });
     openModal(`<button class="icon-btn close-x" data-close aria-label="Close">${I.x}</button>
@@ -1161,42 +1246,127 @@ function closeModal() {
   $("#modal").setAttribute("aria-hidden", "true");
 }
 
+const AUTH_MODES = {
+  console: {
+    title: "Anthropic Console",
+    text: "For teams. Each person signs in with their own Console login and runs are billed per use to your organisation.",
+    note: "Each run's cost is shown live while it runs and saved with the brief.",
+  },
+  plan: {
+    title: "Claude plan",
+    text: "Your own Pro or Max plan, on your own computer only. Runs use the plan's allowance instead of money.",
+    note: "Runs count towards your Claude plan's usage limits. A deep run or a 3-day plan uses more of the allowance than a standard daily brief. Anthropic does not allow plan sign-in in tools shared with other people, so a team should use the Console.",
+  },
+};
+
 async function openSettings() {
   const st = await api("/api/settings");
+  const mode = st.authMode;
+  const m = AUTH_MODES[mode];
+  const who = st.account ? `${esc(st.account)}${st.plan ? ` (${esc(st.plan)} plan)` : ""}` : "";
   openModal(`
     <button class="icon-btn close-x" data-close aria-label="Close">${I.x}</button>
     <span class="eyebrow">Settings</span><h2>Research engine</h2>
-    <p class="muted">The studio uses Claude with live web search. Your key stays on this computer in data/config.json.</p>
+    <p class="muted">The studio uses Claude with live web search.${st.hosted ? "" : " No API key is needed: choose how it signs in."}</p>
     <div class="stack">
-      <div class="field"><label for="sKey">Anthropic API key</label>
-        <input type="password" id="sKey" placeholder="${st.keySource ? `Saved (${esc(st.keyPreview || "from .env")}). Paste a new key to replace it` : "sk-ant-..."}" autocomplete="off" />
-        <small>Get one at console.anthropic.com. ${st.keySource === "env" ? "Currently read from the .env file." : ""}</small>
+      ${st.hosted ? `<div class="field"><label>Sign in</label><p style="margin:0">${st.signedIn ? "This studio runs on the server's Anthropic API key. Live research is on." : "This hosted studio has no Anthropic API key yet. Ask the person who runs it to set ANTHROPIC_API_KEY in the hosting dashboard."}</p></div>` : `
+      <div class="field"><label>Sign in with</label>
+        <div class="auth-modes">${Object.entries(AUTH_MODES)
+          .map(([id, a]) => `<label class="check-row auth-mode ${id === mode ? "on" : ""}" style="cursor:pointer"><input type="radio" name="sAuth" value="${id}" ${id === mode ? "checked" : ""} /><span><b>${a.title}</b>${a.text}</span></label>`)
+          .join("")}</div>
       </div>
+      <div class="field"><label>Account</label>
+        <div class="signin-row"><p style="margin:0">${st.signedIn ? `Signed in${who ? ` as ${who}` : ""}. Live research is on.` : "Not signed in yet."}</p>
+        <button class="btn ${st.signedIn ? "" : "primary"} small" id="sLogin">${I.key}${st.signedIn ? "Switch account" : "Sign in"}</button></div>
+        <div id="loginBox"></div>
+      </div>`}
       <div class="form-grid">
-        <div class="field"><label for="sModel">Model</label><select id="sModel">${st.models.map((m) => `<option value="${m.id}" ${st.model === m.id ? "selected" : ""}>${esc(m.label)}</option>`).join("")}</select></div>
+        <div class="field"><label for="sModel">Model</label><select id="sModel">${st.models.map((x) => `<option value="${x.id}" ${st.model === x.id ? "selected" : ""}>${esc(x.label)}</option>`).join("")}</select></div>
         <div class="field"><label for="sDepth">Research depth</label><select id="sDepth"><option value="standard" ${st.depth === "standard" ? "selected" : ""}>Standard (about 15 searches)</option><option value="deep" ${st.depth === "deep" ? "selected" : ""}>Deep (about 30 searches)</option></select></div>
       </div>
       <label class="check-row" style="cursor:pointer"><input type="checkbox" id="sAuto" ${st.autoResearch ? "checked" : ""} /><span><b>Daily auto-research</b>Research today's trends automatically the first time you open the studio each day.</span></label>
-      <p class="faint" style="font-size:12px;margin:0">Each run's cost is shown live while it runs and saved with the brief. Server-side fallback is on, so a declined request retries on a fallback model automatically.</p>
-      <div style="display:flex;gap:8px;justify-content:flex-end">${st.keySource === "settings" ? `<button class="btn danger" id="sClear">${I.trash}Remove key</button>` : ""}<button class="btn primary" id="sSave">Save settings</button></div>
+      <p class="faint" style="font-size:12px;margin:0">${m.note}</p>
+      <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn primary" id="sSave">Save settings</button></div>
     </div>`);
+  $$('input[name="sAuth"]').forEach((r) =>
+    r.addEventListener("change", async () => {
+      await api("/api/login", { method: "DELETE" }).catch(() => null);
+      await api("/api/settings", { method: "PUT", body: { authMode: r.value } });
+      await loadStatus();
+      renderNotice();
+      openSettings();
+    })
+  );
+  $("#sLogin")?.addEventListener("click", () => beginLogin(mode));
   $("#sSave").addEventListener("click", async () => {
     const body = { model: $("#sModel").value, depth: $("#sDepth").value, autoResearch: $("#sAuto").checked };
-    const key = $("#sKey").value.trim();
-    if (key) body.apiKey = key;
     await api("/api/settings", { method: "PUT", body });
     await loadStatus();
     closeModal();
     renderNotice();
-    toast(key ? "Key saved. Live research is on" : "Settings saved");
+    toast("Settings saved");
   });
-  $("#sClear")?.addEventListener("click", async () => {
-    await api("/api/settings", { method: "PUT", body: { apiKey: "" } });
-    await loadStatus();
-    closeModal();
-    renderNotice();
-    toast("Key removed");
-  });
+  const live = st.hosted ? null : await api("/api/login").catch(() => null);
+  if (live && live.mode === mode && ["starting", "waiting", "checking"].includes(live.state)) showLogin(live);
+}
+
+let loginTimer = 0;
+
+async function beginLogin(mode) {
+  const st = await api("/api/login", { method: "POST", body: { mode } });
+  showLogin(st);
+}
+
+function showLogin(st) {
+  const box = $("#loginBox");
+  if (!box) return;
+  clearTimeout(loginTimer);
+  if (st.state === "failed") {
+    box.innerHTML = `<p class="login-msg err">${esc(st.error || "The sign-in did not finish.")}</p>`;
+    return;
+  }
+  if (st.state === "done") {
+    box.innerHTML = `<p class="login-msg">Signed in.</p>`;
+    loadStatus().then(() => {
+      renderNotice();
+      toast("Signed in. Live research is on");
+      openSettings();
+    });
+    return;
+  }
+  const where = st.mode === "plan" ? "claude.ai" : "the Anthropic Console";
+  const linkReady = !!st.url;
+  if (!box.querySelector(".login-steps")) {
+    box.innerHTML = `
+      <div class="login-steps">
+        <p><b>1.</b> <a id="loginLink" target="_blank" rel="noopener">Open the sign-in page</a> and sign in with your ${where} account. ${st.mode === "plan" ? "A browser tab may also open by itself." : ""}</p>
+        <p><b>2.</b> If the page shows a code, copy it and paste it here:</p>
+        <div class="login-code"><input id="loginCode" type="text" autocomplete="off" spellcheck="false" placeholder="Paste the code" /><button class="btn primary small" id="loginSend">Finish sign-in</button></div>
+        <p class="login-msg faint" id="loginMsg"></p>
+      </div>`;
+    $("#loginSend").addEventListener("click", async () => {
+      const code = $("#loginCode").value.trim();
+      if (!code) return toast("Paste the code from the sign-in page", "err");
+      $("#loginCode").value = "";
+      showLogin(await api("/api/login/code", { method: "POST", body: { code } }));
+    });
+  }
+  const link = $("#loginLink");
+  if (linkReady) link.href = st.url;
+  link.classList.toggle("disabled", !linkReady);
+  $("#loginMsg").textContent = st.state === "checking" ? "Checking the code…" : linkReady ? "Waiting for you to sign in." : "Preparing the sign-in page…";
+  loginTimer = setTimeout(async () => {
+    const next = await api("/api/login").catch(() => null);
+    if (next && next.state !== "idle") showLogin(next);
+  }, 1500);
+}
+
+async function recheckSignIn() {
+  await api("/api/status?fresh=1").catch(() => null);
+  await loadStatus();
+  renderNotice();
+  if (S.status?.signedIn) toast("Signed in. Live research is on");
+  else openSettings();
 }
 
 // ------------------------------------------------------------------ theme + glass sheen
@@ -1259,6 +1429,10 @@ window.addEventListener("resize", moveGlider);
   }
   const st = S.status;
   S.focus = st.defaultFocus ?? "balanced";
+  S.location = st.defaultLocation ?? "";
+  try {
+    S.request = localStorage.getItem("bb-request") ?? "";
+  } catch {}
   S.sources = new Set((st.defaultSources ?? []).filter((s) => s !== "pinterest"));
   if (!S.sources.size) S.sources = new Set(["instagram", "tiktok", "youtube", "facebook"]);
   const pick = st.todayDaily ?? st.latest;
@@ -1267,7 +1441,7 @@ window.addEventListener("resize", moveGlider);
   render();
   moveGlider();
   // Keep the bot up to date: research today's trends the first time the studio opens each day.
-  if (st.autoResearch && st.hasKey && !st.todayDaily && !st.job && !S.autoTried) {
+  if (st.autoResearch && st.signedIn && !st.todayDaily && !st.autoRanToday && !st.job && !S.autoTried) {
     S.autoTried = true;
     startResearch("daily", { auto: true });
   }

@@ -1,0 +1,1170 @@
+{
+  "id": "2026-12-09-daily-balanced-101625",
+  "kind": "daily",
+  "focus": "balanced",
+  "pinterest": false,
+  "sources": [
+    "instagram",
+    "tiktok",
+    "youtube",
+    "facebook"
+  ],
+  "date": "2026-12-09",
+  "window": {
+    "label": "Wednesday 9 December 2026",
+    "dates": [
+      "2026-12-09"
+    ]
+  },
+  "created_at": "2026-12-09T10:16:25.882Z",
+  "duration_s": 564,
+  "model": "claude-opus-5-5",
+  "usage": {
+    "billing": "plan",
+    "input": 545473,
+    "output": 141689,
+    "cacheWrite": 206256,
+    "cacheRead": 359386,
+    "searches": 19,
+    "fetches": 12,
+    "cost": null
+  },
+  "brief": {
+    "headline": "Aqua Splash, the hotel bathroom and a new cost survey all lead to one thing: show the finished room, priced to the pound, and invite people into the studio.",
+    "summary": "Three fresh hooks landed this fortnight: Pantone's Aqua Splash (1 Dec), Pinterest Predicts 2027's Room Service and Ancient Abodes trends (reported 8 Dec), and a Mira Showers survey (5 Dec) showing UK adults expect a bathroom to cost under £5,000. All three play to our strengths: a teal and gold palette, spa-style rooms and prices shown before anyone orders. On Reels the winning pattern is to open on the finished result, use a narrow hook and end with a 'comment a word' prompt, while seasonal formats (Dear Santa, 5 Stages) are peaking until Christmas Eve. Today's lead is the cost-gap Budget Ladder and an Aqua Splash studio Reel, with save-led carousels behind them for reach. Hold the 'Wrapped' recap until we have real studio data, and confirm Pinterest's figures at the 10 Dec webinar before quoting them.",
+    "trends": [
+      {
+        "name": "Aqua Splash, Pantone Colour of the Year 2027",
+        "platforms": [
+          "instagram",
+          "pinterest",
+          "tiktok",
+          "facebook"
+        ],
+        "kind": "aesthetic",
+        "what_it_is": "Pantone named 14-4812 Aqua Splash, a water-borne blue-green, as its 2027 colour. Interiors writers suggest using it as an accent (glazed tiles, a painted vanity, a splashback) against oak, brass and earthy tones.",
+        "why_now": "Announced 1 Dec 2026 and covered the same day by Dezeen, Creative Boom and Wallpaper. UK how-to pieces followed on 3 Dec, including tips from UK bathroom retailers, and Livingetc and Domino keep adding articles.",
+        "how_we_use_it": "Show the colour inside our existing teal, walnut, warm stone and brushed gold palette. Use the studio to let people try it in their own room before they order a single tile.",
+        "brand_fit": 85,
+        "momentum": "rising",
+        "lifespan": "weeks",
+        "sources": [
+          "https://www.dezeen.com/?p=2390397",
+          "https://www.creativeboom.com/news/pantones-colour-of-the-year-for-2027/",
+          "https://wallpaper.com/design-interiors/pantone-colour-of-the-year-2027",
+          "https://techfinancials.co.za/2026/12/03/uk-interiors-experts-share-tips-on-how-to-use-pantones-aqua-splash-in-uk-homes/",
+          "https://livingetc.com/news/pantone-color-of-the-year-2027",
+          "https://domino.com/style-shopping/pantone-color-of-the-year-2027"
+        ]
+      },
+      {
+        "name": "Room Service: hotel touches at home",
+        "platforms": [
+          "pinterest",
+          "instagram",
+          "facebook"
+        ],
+        "kind": "aesthetic",
+        "what_it_is": "People recreating hotel details at home: monogrammed towels, guest slippers, bedside carafes and hotel-style bathrooms. The press frames it as a Gen X and Boomer trend.",
+        "why_now": "Pinterest Predicts 2027 was reported on 8 Dec by The Thursday Times, Country & Townhouse and Yahoo Lifestyle. Pinterest's webinar on 10 Dec should confirm the official list and figures.",
+        "how_we_use_it": "Show the hotel bathroom people remember (rain shower, heated rail, demister mirror, walk-in screen) designed at real budget tiers in the studio. It also fits the Christmas guest season.",
+        "brand_fit": 88,
+        "momentum": "rising",
+        "lifespan": "weeks",
+        "sources": [
+          "https://thursdaytimes.com/2026/12/08/life/home/pinterest-predicts-2027-home-trends-hotel-bedrooms-plaster/",
+          "https://www.countryandtownhouse.com/style/pinterest-predicts-2027/",
+          "https://www.yahoo.com/lifestyle/food-drink/articles/pinterest-just-revealed-biggest-home-110000514.html",
+          "https://community.pinterest.biz/t/rsvp-now-for-the-pinterest-predicts-2027-december-10th-webinar/53661"
+        ]
+      },
+      {
+        "name": "Ancient Abodes: patina, raw plaster, exposed stone",
+        "platforms": [
+          "pinterest",
+          "instagram"
+        ],
+        "kind": "aesthetic",
+        "what_it_is": "Aged, lived-in finishes: brass that is meant to wear, raw plaster and honed stone. UK bathroom forecasts also point to antique-style fittings and mixed metals.",
+        "why_now": "Pinterest Predicts 2027 was reported on 8 Dec. Homebuilding's forecast (updated 30 Nov) and Homes & Gardens (Oct 2026) point the same way.",
+        "how_we_use_it": "Use slow macro shots of our warm stone and brass, and 'this vs that' finish guides that talk about longevity and buying once. Only say a finish patinas if the product specification says so.",
+        "brand_fit": 80,
+        "momentum": "rising",
+        "lifespan": "weeks",
+        "sources": [
+          "https://thursdaytimes.com/2026/12/08/life/home/pinterest-predicts-2027-home-trends-hotel-bedrooms-plaster/",
+          "https://www.homebuilding.co.uk/ideas/bathroom-trends",
+          "https://www.homesandgardens.com/uk/decor/bathrooms/bathroom-trends-2027"
+        ]
+      },
+      {
+        "name": "2027 bathroom forecasts: the bathroom becomes a room",
+        "platforms": [
+          "instagram",
+          "youtube",
+          "pinterest",
+          "facebook"
+        ],
+        "kind": "topic",
+        "what_it_is": "UK forecasts agree on bathrooms furnished like living rooms, zoning, more spa features, fluting used as an accent, colour in sanitaryware, gloss mixed with matte, and low-wattage towel warmers.",
+        "why_now": "Homebuilding's eight 2027 trends were updated on 30 Nov 2026 with quotes from Ripples, VitrA, Calypso and The Radiator Centre. Forecast searches peak from December into January.",
+        "how_we_use_it": "Show each forecast as our own studio render so it becomes something people can build. Present the warm reds vs aqua disagreement as a choice, not a verdict.",
+        "brand_fit": 85,
+        "momentum": "steady",
+        "lifespan": "weeks",
+        "sources": [
+          "https://www.homebuilding.co.uk/ideas/bathroom-trends",
+          "https://www.homesandgardens.com/uk/decor/bathrooms/bathroom-trends-2027",
+          "https://www.domino.com/design-by-room/nkba-2027-bath-trends-report/"
+        ]
+      },
+      {
+        "name": "The bathroom cost gap",
+        "platforms": [
+          "facebook",
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "kind": "topic",
+        "what_it_is": "A Mira Showers survey of 1,000 UK adults found people would pay about £4,300 for a full renovation and think it costs about £4,900. Mira's expert puts a full remodel at £7,500 to £15,000 plus contingency.",
+        "why_now": "Reported by PAD Magazine on 5 Dec 2026. Cost is a constant worry for planning homeowners and peaks again in January.",
+        "how_we_use_it": "Use the survey as the hook (credited to Mira), then show what real budgets buy in the studio, priced to the pound with VAT included.",
+        "brand_fit": 92,
+        "momentum": "rising",
+        "lifespan": "weeks",
+        "sources": [
+          "https://www.padmagazine.co.uk/property-renovation-refurbishment/mira-showers-research-finds-brits-would-spend-4300-on-average-on-a-bathroom-renovation/",
+          "https://www.bestbuilders.co.uk/costs/bathrooms-cost-index-2026"
+        ]
+      },
+      {
+        "name": "Dear Santa, I'm a size… wishlist Reels",
+        "platforms": [
+          "instagram",
+          "tiktok",
+          "facebook"
+        ],
+        "kind": "meme",
+        "what_it_is": "A wishlist joke that opens 'Dear Santa, I'm a size…' and ends on something that doesn't come in sizes. A sister format opens 'idk what to get you for Christmas' and shows a quiet product list.",
+        "why_now": "Later added 'Dear Santa' on 20 Nov and 'Christmas list' on 4 Dec. NewEngen listed 'Dear Santa' in its 4 Dec update.",
+        "how_we_use_it": "Make the bathroom the one writing to Santa, giving its real dimensions and wishes, then cut to the studio render of exactly that room, priced. Use original audio or a licensed library sound.",
+        "brand_fit": 75,
+        "momentum": "peaking",
+        "lifespan": "days",
+        "sources": [
+          "https://later.com/blog/instagram-reels-trends/",
+          "https://newengen.com/insights/instagram-trends/",
+          "https://virlo.ai/data/trending-songs-on-instagram"
+        ]
+      },
+      {
+        "name": "5 Stages of… relatable Reels",
+        "platforms": [
+          "instagram",
+          "tiktok",
+          "facebook"
+        ],
+        "kind": "format",
+        "what_it_is": "Five numbered clips that move from confident to chaotic around a familiar role. Most versions use original audio, and service businesses use it to show the stages of working with them.",
+        "why_now": "Listed in NewEngen's Instagram and TikTok updates on 4 Dec 2026.",
+        "how_we_use_it": "Show the five stages of renovating with three separate companies, ending calmly with one team. Aim the humour at the process, never at customers.",
+        "brand_fit": 82,
+        "momentum": "steady",
+        "lifespan": "weeks",
+        "sources": [
+          "https://newengen.com/insights/instagram-trends/",
+          "https://newengen.com/insights/tiktok-trends/"
+        ]
+      },
+      {
+        "name": "Payoff first, then 'comment a word'",
+        "platforms": [
+          "instagram",
+          "tiktok"
+        ],
+        "kind": "format",
+        "what_it_is": "Reels that open on the finished result are beating slow set-ups. Narrow identity hooks beat broad inspiration, and 'comment a word' prompts deliver the link by DM.",
+        "why_now": "Lightreel's report for 28 Nov to 5 Dec 2026, plus December round-ups from Market Research Media and Later.",
+        "how_we_use_it": "Every lead-gen Reel opens on the finished render or room, uses a narrow hook (for example 'a 1.7 m bathroom with no window') and ends with 'Comment DESIGN' or a topic keyword that sends the studio link.",
+        "brand_fit": 90,
+        "momentum": "steady",
+        "lifespan": "evergreen",
+        "sources": [
+          "https://lightreel.ai/blogs/viral-ugc-trends",
+          "https://marketresearchmedia.com/instagram-digital-trends-december-2026/",
+          "https://later.com/blog/instagram-reels-trends/"
+        ]
+      },
+      {
+        "name": "Year-end Wrapped recap",
+        "platforms": [
+          "instagram",
+          "facebook",
+          "tiktok"
+        ],
+        "kind": "moment",
+        "what_it_is": "Spotify Wrapped-style carousels of a brand's year and month-by-month recap Reels.",
+        "why_now": "NewEngen (4 Dec) and Later (20 Nov) list it as peaking. It runs until about 2 Jan.",
+        "how_we_use_it": "Hold it for now. Only make 'Bespoke Bathrooms, Wrapped' if real studio and order data is available (most-chosen style, finish, budget band). No estimates.",
+        "brand_fit": 70,
+        "momentum": "peaking",
+        "lifespan": "weeks",
+        "sources": [
+          "https://newengen.com/insights/instagram-trends/",
+          "https://later.com/blog/instagram-reels-trends/",
+          "https://www.officialcharts.com/chart-news/spotify-wrapped-2026-release-date/"
+        ]
+      }
+    ],
+    "ideas": [
+      {
+        "id": "i1",
+        "title": "Guess the Price: the under-£5k myth",
+        "format": "reel",
+        "platforms": [
+          "instagram",
+          "facebook",
+          "tiktok",
+          "youtube"
+        ],
+        "goal": "lead_gen",
+        "pillar": "Know Before You Renovate",
+        "trend": "The bathroom cost gap (Mira Showers survey, 5 Dec) plus payoff-first Reels",
+        "day": null,
+        "hook": "On screen, over the finished £50k render: \"Most of us guess a bathroom costs under £5,000.\" Voiceover: \"Most people think a bathroom costs under five thousand pounds.\"",
+        "concept": "We open on the finished top-tier render and quote the Mira Showers survey: on average, 1,000 UK adults guessed a full bathroom renovation costs about £4,900. Then the same room, designed three times in our 3D studio at £5k, £15k and £50k, appears as A, B and C in shuffled order, and viewers guess which is which. Each one is then revealed with its studio total, priced to the pound with VAT included. The Reel ends on the budget slider and the offer: stop guessing, set your own budget for free, and comment COST for the studio link.",
+        "why_it_works": "The Mira survey (PAD Magazine, 5 Dec) gives us a fresh, credible number to push against, and cost is the biggest worry for our planning homeowners. Showing real prices is the brand's main difference from everyone else, so this is a story only we can tell with our own studio totals. Lightreel's 28 Nov to 5 Dec report shows payoff-first Reels beating slow build-ups, so we open on the finished room. The A, B, C guessing game uses the Guess the Price and Budget Ladder series to get comments, which helps distribution. The COST keyword uses the comment-to-DM pattern Later and Lightreel describe and turns comments into studio starts and [COST] lead-magnet sign-ups. The hook works now and gets stronger in January when spring renovations are being planned.",
+        "scores": {
+          "reach": 78,
+          "business": 86,
+          "ease": 68,
+          "brand_fit": 93,
+          "overall": 83
+        },
+        "reel": {
+          "duration_seconds": 30,
+          "audio": "Calm, unhurried voiceover recorded by our designer (original audio) over a soft piano or ambient bed from Meta's licensed Sound Collection, kept low under the voice. No commercial or trending tracks: business accounts cannot use most commercial music. If the Reel is boosted or used as a Facebook lead ad, use a library sound only, because 'original audio' from other accounts isn't guaranteed royalty-free. On TikTok, use the same voiceover with a track from TikTok's Commercial Music Library.",
+          "shots": [
+            {
+              "time": "0:00-0:02",
+              "visual": "The £50k render (Room C), full frame, with a slow push towards the freestanding bath and brushed gold mixer. Warm stone, low light. No logo.",
+              "on_screen_text": "Most of us guess a bathroom costs under £5,000.",
+              "voiceover": "Most people think a bathroom costs under five thousand pounds."
+            },
+            {
+              "time": "0:02-0:05",
+              "visual": "Hold on the same render. A small source line fades in at the bottom of the frame in Inter, cream on navy.",
+              "on_screen_text": "The average guess was about £4,900 for a full renovation. (Mira Showers survey of 1,000 UK adults, Dec 2026)",
+              "voiceover": "In a survey of a thousand UK adults, the average guess was about four thousand nine hundred."
+            },
+            {
+              "time": "0:05-0:09",
+              "visual": "A three-way split of the three studio renders, all from the same camera angle, labelled A, B and C in Cormorant Garamond. A = £15k, B = £5k, C = £50k, but the labels don't show prices yet.",
+              "on_screen_text": "Same room. Designed three times. £5k, £15k, £50k. Which is which? Guess in the comments.",
+              "voiceover": "So we designed one room three times. Five, fifteen and fifty thousand. Which is which?"
+            },
+            {
+              "time": "0:09-0:14",
+              "visual": "Room A fills the frame. A slow pan picks out the walk-in shower screen, the walnut vanity and the stone counter-top basin. A price card slides in from the right.",
+              "on_screen_text": "A: £15,000 budget. Studio total £[ADD: exact studio total, VAT incl.]. Includes Jaquar walk-in shower screen £1,162 and Artize stone basin £1,243.",
+              "voiceover": "A is fifteen thousand. Walk-in shower, stone basin, walnut vanity."
+            },
+            {
+              "time": "0:14-0:19",
+              "visual": "Room B fills the frame. A pan across the wall-hung walnut vanity and the round LED mirror. The price card slides in.",
+              "on_screen_text": "B: £5,000 budget. Studio total £[ADD: exact studio total, VAT incl.]. Includes Onsen Vanity Unit W.120, Light Walnut £950 and Dell LED Mirror Demister 600 mm £263.84.",
+              "voiceover": "B is five thousand. Still designed, still warm, every piece priced."
+            },
+            {
+              "time": "0:19-0:24",
+              "visual": "Back to Room C, the opening shot, to close the loop. Slow pull back from the freestanding bath. The price card slides in.",
+              "on_screen_text": "C: £50,000 budget. Studio total £[ADD: exact studio total, VAT incl.]. Includes Artize Tiaara freestanding bath £6,626 and Jaquar floor-mounted bath mixer £2,251.",
+              "voiceover": "And C, the one you saw first, is fifty."
+            },
+            {
+              "time": "0:24-0:28",
+              "visual": "Screen recording of the 3D Design Studio: the budget slider is dragged across its range from £1,000 to £100,000, then a style and gold finish are chosen.",
+              "on_screen_text": "Stop guessing. Set your own budget. Free, no sign-up.",
+              "voiceover": "Stop guessing. Set your own budget and see your room, priced to the pound."
+            },
+            {
+              "time": "0:28-0:30",
+              "visual": "End card on deep navy-teal #081C26 with the Bespoke Bathrooms wordmark in brushed gold.",
+              "on_screen_text": "Comment COST for the studio link. Product prices include VAT. Fitting is quoted separately and agreed before work starts.",
+              "voiceover": "Comment COST and we'll send you the link."
+            }
+          ],
+          "edit_notes": "Vertical 9:16, 30 seconds. Keep the same camera angle for all three renders, and the same mood and gold finish, so budget is the only thing that changes. Use slow, controlled moves only: no zoom-punches, whooshes or flash cuts. Price cards: Cormorant Garamond numerals in #E4C99B on a #081C26 panel at 85% opacity, with product lines in Inter in cream #F5F2ED. Burn in captions for viewers watching without sound. The survey credit must stay on screen for at least 2 seconds and be readable. Don't present Mira's figure as our quote, or our studio totals as fitted prices. Replace every [ADD] with the exact total from the studio design sheet before export. Pick a cover frame that shows the split A, B, C screen with the text 'Which one is £5k?'. For the YouTube Short, put the studio link in the pinned comment. On TikTok, swap the end card line to 'Studio link in bio' if keyword DMs aren't set up there."
+        },
+        "slides": null,
+        "static_design": null,
+        "pinterest": null,
+        "moodboard_searches": [
+          "warm stone bathroom brushed brass",
+          "walnut vanity wall hung small bathroom",
+          "freestanding bath stone bathroom gold taps",
+          "budget vs high end bathroom same room"
+        ],
+        "caption": "Most of us guess a bathroom costs under £5,000. In a Mira Showers survey of 1,000 UK adults, the average guess for a full renovation was about £4,900. So we designed one room three times in our 3D studio: £5k, £15k and £50k. A, B or C? Guess before the reveal. Every piece is tagged and priced to the pound, VAT included. Fitting is quoted separately and agreed before work starts. Comment COST and we'll send you the studio link and our budget tiers. The design is free and needs no sign-up.",
+        "hashtags": [
+          "#bathroomrenovation",
+          "#bathroomdesign",
+          "#bespokebathroom",
+          "#bathroomideas",
+          "#3Ddesign",
+          "#ukbathrooms",
+          "#homerenovationuk",
+          "#bathroomcost",
+          "#renovationbudget"
+        ],
+        "cta": "Comment COST for the studio link, then set your own budget and start your free 3D design.",
+        "lead_capture": "Comment keyword COST triggers an automated DM (Instagram, plus Facebook via Messenger) with the studio link (https://bespokebathroomsuk.co.uk) and the [COST] 'What a bathroom costs in 2026' budget tiers. On TikTok and YouTube, use a pinned comment or link in bio and reply to COST comments by hand.",
+        "post_time": "Thursday 10 December, 7:30pm UK on Instagram and Facebook; TikTok the same evening at 8:00pm; YouTube Short on Friday 11 December at 12:30pm. Repost to Facebook in the first week of January for planning season.",
+        "production": "Designer (about 2.5 hours): in the 3D studio, design one main bathroom (for example 2.7 by 2.2 m, so a freestanding bath fits in the top tier) three times, at budgets of £5,000, £15,000 and £50,000. Keep the mood (warm stone) and the gold finish the same each time. Export the room photos from the same angle and screen-record a walk-around of each. Write down the exact studio totals and the tagged products from each design sheet. Only name a product on screen if it is actually in that design. Screen-record the budget slider and style picker (10 minutes). Record the voiceover on a phone in a quiet room, using a clip-on mic if you have one (15 minutes). Edit in Edits or CapCut with branded price-card templates (about 1.5 hours). Before posting, check the Mira wording against the PAD Magazine article (https://www.padmagazine.co.uk/property-renovation-refurbishment/mira-showers-research-finds-brits-would-spend-4300-on-average-on-a-bathroom-renovation/) and set up the COST auto-DM. Total: about half a day for one person. No customer homes or faces are needed."
+      },
+      {
+        "id": "i2",
+        "title": "Try Aqua Splash in your room before you commit",
+        "format": "reel",
+        "platforms": [
+          "instagram",
+          "tiktok",
+          "pinterest"
+        ],
+        "goal": "lead_gen",
+        "pillar": "Designed in 3D",
+        "trend": "Aqua Splash, Pantone Colour of the Year 2027",
+        "day": null,
+        "hook": "For anyone who loves the colour of 2027 but daren't paint a whole wall.",
+        "concept": "We open on the finished studio render: an aqua-inspired glazed splashback, the Onsen Vanity Unit 2D W.120 in Light Walnut (£950) and brushed gold brassware, shown in slow cuts. Then we rewind into the studio to show how it was built: budget, mood, metal finish, style. We finish with every piece tagged and priced, VAT included. The point is simple: try the colour of 2027 on screen in your own room before a single tile is ordered. Comment AQUA for the free 3D studio.",
+        "why_it_works": "Pantone named Aqua Splash on 1 December and the interiors press is still publishing on it (Dezeen, Wallpaper, Creative Boom, Livingetc, Domino). The UK how-to pieces from 3 December, including tips from a UK bathroom retailer, all give the same advice: use it as an accent on tiles, a vanity or a splashback, against oak, brass and earthy tones. That is exactly the hesitation this Reel answers. Our teal and brushed gold palette already sits next to the colour, so it reads as ours, not borrowed. The structure follows what is working on Reels right now (Lightreel, 28 Nov to 5 Dec): payoff first, a narrow identity hook and a comment-a-word prompt that drives DMs and saves. The trend has about 4 to 6 weeks of life on Reels and TikTok and all of 2027 on Pinterest, so the same edit keeps earning as a video pin.",
+        "scores": {
+          "reach": 72,
+          "business": 80,
+          "ease": 82,
+          "brand_fit": 88,
+          "overall": 80
+        },
+        "reel": {
+          "duration_seconds": 26,
+          "audio": "Original audio. Use soft, slow ambient piano or a gentle water texture from Meta's licensed library (Instagram) and TikTok's Commercial Music Library, plus a calm, close-mic voiceover from a designer. Do not use a commercial trending track: business accounts cannot use most commercial music. If this goes out as a paid ad, use a library sound only.",
+          "shots": [
+            {
+              "time": "0:00-0:02",
+              "visual": "The finished studio render, full frame. Wide shot of the aqua-inspired glazed splashback behind the Light Walnut vanity, brushed gold tap catching the light. Slow push-in starts on frame one. No logo.",
+              "on_screen_text": "For anyone who loves the colour of 2027 but daren't paint a whole wall.",
+              "voiceover": "For anyone who loves the colour of 2027 but daren't paint a whole wall."
+            },
+            {
+              "time": "0:02-0:06",
+              "visual": "Slow pan across the splashback tiles, then a tight crop where the aqua glaze meets the walnut grain and the gold tap.",
+              "on_screen_text": "Aqua Splash, Pantone's colour of 2027. Used as an accent, not the whole room.",
+              "voiceover": "Use it where it counts. One splashback, next to walnut and brushed gold."
+            },
+            {
+              "time": "0:06-0:11",
+              "visual": "Screen recording of the 3D Design Studio: budget set to £12,000, mood chosen, brushed gold metal finish selected, style picked, room dragged to size. Quick and clean, cursor moves slowed.",
+              "on_screen_text": "Set a budget. Pick a mood. Pick a finish. Drag your room to size.",
+              "voiceover": "This is how we built it. Budget, mood, finish, your room's real size."
+            },
+            {
+              "time": "0:11-0:16",
+              "visual": "Walk-around of the 3D room. Product tags appear on the vanity and the mirror as the camera passes.",
+              "on_screen_text": "Onsen Vanity Unit 2D W.120, Light Walnut: £950\nDell LED Mirror Demister Round 600 mm: £263.84",
+              "voiceover": "Every piece is tagged and priced. VAT included."
+            },
+            {
+              "time": "0:16-0:20",
+              "visual": "Split screen: the aqua version on the left, a second studio design of the same room with a warm stone splashback on the right. Same angle.",
+              "on_screen_text": "Not sure? Design it again in warm stone. Compare both.",
+              "voiceover": "Not sure about the colour? Run it again in warm stone and compare."
+            },
+            {
+              "time": "0:20-0:23",
+              "visual": "Back to the hero aqua render, wide. Total appears in a cream card at the bottom of frame.",
+              "on_screen_text": "This room, priced to the pound: [ADD: studio total, VAT included]. Nothing ordered until you approve it.",
+              "voiceover": "A designer checks stock and lead times before you pay anything."
+            },
+            {
+              "time": "0:23-0:26",
+              "visual": "End card: deep navy-teal (#081C26) background, Cormorant Garamond headline in cream, thin brushed gold rule. Small wordmark at the bottom.",
+              "on_screen_text": "Try the colour in your own room first. Comment AQUA for the free 3D studio.",
+              "voiceover": "Try the colour in your own room first. Comment AQUA and we'll send you the studio."
+            }
+          ],
+          "edit_notes": "Open on the finished render. No intro and no logo in the first two seconds. Keep camera moves slow and controlled, with cuts on the beat of the ambient track and no whip transitions. Use Inter for captions and Cormorant Garamond for the end card. Grade towards warm cream highlights so the aqua reads fresh but not cold. Keep on-screen text inside the safe zone for both Instagram and TikTok UI. Pantone rule: call the tile 'aqua-inspired' or 'close to Aqua Splash'. Never say a product is Aqua Splash unless it has been colour-matched, and do not imply a partnership. Before filming, check the Grespania tile range for the closest glazed aqua and use that tile's real name and price in the tags. Fill the [ADD: studio total] placeholder from the actual studio design, VAT included. For TikTok, swap the end card text to 'Free 3D studio: link in bio' unless keyword auto-DM is set up there. Export the Pinterest version as a 2:3 crop of the same edit with captions burned in, and leave out the comment prompt."
+        },
+        "slides": null,
+        "static_design": null,
+        "pinterest": {
+          "pin_title": "Aqua Splash bathroom ideas 2027: aqua splashback with walnut vanity and brushed gold",
+          "pin_description": "How to use Aqua Splash, Pantone's Colour of the Year 2027, in a bathroom without painting every wall. Use one aqua-inspired glazed splashback with a Light Walnut vanity (Onsen Vanity Unit 2D W.120, £950) and brushed gold taps. This room was designed in our free 3D bathroom studio, with every piece priced, VAT included. Set your budget, pick a finish and see the colour in your own room before you buy.",
+          "board": "Aqua Splash Bathroom Ideas 2027",
+          "keywords": [
+            "Aqua Splash bathroom ideas",
+            "Pantone colour of the year 2027 bathroom",
+            "aqua bathroom splashback",
+            "teal and gold bathroom",
+            "walnut vanity bathroom",
+            "brushed gold bathroom taps",
+            "bathroom colour ideas 2027",
+            "3D bathroom design"
+          ],
+          "alt_text": "A 3D-designed bathroom with an aqua blue-green glazed tile splashback, a wall-hung light walnut vanity unit with brushed gold tap and a round LED mirror, in warm soft lighting."
+        },
+        "moodboard_searches": [
+          "aqua tile splashback walnut vanity",
+          "teal bathroom brushed brass",
+          "blue green glazed zellige bathroom",
+          "Aqua Splash Pantone 2027 interiors"
+        ],
+        "caption": "For anyone who loves the colour of 2027 but daren't paint a whole wall. Pantone named Aqua Splash on 1 December. Used as an accent, it sits quietly next to walnut and brushed gold. We designed one room in the studio: an aqua-inspired glazed splashback, the Onsen Vanity Unit 2D W.120 in Light Walnut (£950) and brushed gold throughout. Every piece is tagged and priced to the pound, VAT included. Nothing is ordered until you approve it. Comment AQUA and we'll send you the free 3D studio link. No sign-up needed.",
+        "hashtags": [
+          "#bespokebathroom",
+          "#bathroomdesign",
+          "#bathroominspo",
+          "#bathroomideas",
+          "#3Ddesign",
+          "#aquasplash",
+          "#pantone2027",
+          "#colouroftheyear2027",
+          "#ukbathrooms"
+        ],
+        "cta": "Comment AQUA to design your bathroom in 3D (free)",
+        "lead_capture": "Comment keyword AQUA on Instagram triggers an auto-DM with the free 3D studio link (https://bespokebathroomsuk.co.uk), plus a one-line follow-up offering 'Talk to a designer'. On TikTok, use the link in bio. The Pinterest video pin links straight to the studio.",
+        "post_time": "Thursday 10 December, 7:30pm UK (Instagram Reel and TikTok). Pinterest video pin the same evening at 8:30pm, then repin to the board through January.",
+        "production": "Designer builds the room in the 3D Design Studio: £12,000 budget, a calm mood, brushed gold finish, aqua-inspired glazed splashback (closest real tile from the Grespania range), Onsen Vanity Unit 2D W.120 Light Walnut and Dell LED Mirror Demister Round 600 mm. Run a second version with a warm stone splashback for the comparison shot. Screen-record the studio flow and the 3D walk-around on desktop at high resolution, then crop to 9:16 and 2:3. Designer records the voiceover on a phone with a lav mic in a quiet room. Edit in CapCut or Premiere with brand fonts and the navy-teal end card. Set up the AQUA keyword auto-DM before posting. People: one designer and one editor. Time: about 1 hour of studio design, 1 hour of recording and VO, 2 hours of editing and Pinterest export. Fill [ADD: studio total] from the real design before publishing. No customer homes or faces are used."
+      },
+      {
+        "id": "i3",
+        "title": "Dear Santa, I'm a 2.4 by 1.8 metre bathroom",
+        "format": "reel",
+        "platforms": [
+          "instagram",
+          "tiktok",
+          "facebook"
+        ],
+        "goal": "viral",
+        "pillar": "Designed in 3D",
+        "trend": "Dear Santa wishlist Reels",
+        "day": null,
+        "hook": "Dear Santa, I'm a 2.4 by 1.8 metre bathroom.",
+        "concept": "A tired bathroom writes its own letter to Santa, using the 'Dear Santa, I'm a size…' joke. It asks for three things: a walk-in shower, a walnut vanity and a mirror that doesn't fog. A hand wipes the steamed-up mirror and the shot match-cuts into the studio render of that same 2.4 by 1.8 m room, with each wish tagged and priced (VAT included). The end card swaps Santa for the free 3D studio, and viewers comment SANTA to get the link.",
+        "why_it_works": "Later added 'Dear Santa' to its Reels trend tracker on 20 November, and NewEngen listed it in its 4 December update. The format is peaking and has about two weeks left (it ends around 24 December). That gives a format people already recognise, which helps reach, and a natural reason to share it with a partner. The punchline doesn't depend on a sound, so it works with original or library audio. Our version replaces the 'size' with real room dimensions. That is the narrow-identity hook Lightreel's 28 Nov to 5 Dec report found beating broad inspiration: anyone with a small UK bathroom sees their own room. The payoff (the room designed and priced) shows the brand's main difference: see it before you buy it, priced to the pound. The wishes are everyday pains (no walk-in shower, no storage, a mirror that fogs), so the joke is on the room, never the customer. On Facebook, it gives older homeowners a light seasonal post that still ends in a price and a free design. Sources: https://later.com/blog/instagram-reels-trends/ , https://newengen.com/insights/instagram-trends/ , https://newengen.com/insights/tiktok-trends/ , https://lightreel.ai/blogs/viral-ugc-trends",
+        "scores": {
+          "reach": 72,
+          "business": 55,
+          "ease": 78,
+          "brand_fit": 75,
+          "overall": 69
+        },
+        "reel": {
+          "duration_seconds": 22,
+          "audio": "Original audio or a sound from Meta's licensed library (on TikTok, the Commercial Music Library). Choose a soft, slow instrumental: solo piano or a music box with a light festive feel and no lyrics. One alternative: a team member plays a public-domain carol (for example 'Deck the Halls') slowly on piano and we record it as our own original audio. Do not use 'Last Christmas' (Wham!) or any other commercial track, even though Virlo lists the instrumental in its top Reels sounds this week. Business accounts can't use it. Add a soft whoosh or chime on the mirror wipe at 0:09. Optional: a calm voiceover on the last line only.",
+          "shots": [
+            {
+              "time": "0:00-0:02",
+              "visual": "A slow push-in on a dated bathroom in flat, cool light: a shower curtain over the bath and a pedestal basin. Use our own staged space, a showroom bay before its refit, or licensed stock footage. Never film a customer's home. A cream letter card animates on in the corner.",
+              "on_screen_text": "Dear Santa, I'm a 2.4 by 1.8 metre bathroom.",
+              "voiceover": ""
+            },
+            {
+              "time": "0:02-0:05",
+              "visual": "A close-up of a hand pulling back a tired shower curtain over the bath.",
+              "on_screen_text": "I'd like a walk-in shower,",
+              "voiceover": ""
+            },
+            {
+              "time": "0:05-0:07",
+              "visual": "Pedestal basin with toiletries crowded on the sill and no storage. Slow tilt down.",
+              "on_screen_text": "a walnut vanity,",
+              "voiceover": ""
+            },
+            {
+              "time": "0:07-0:09",
+              "visual": "A fully fogged mirror. A hand comes into the frame and starts to wipe it.",
+              "on_screen_text": "and a mirror that doesn't fog.",
+              "voiceover": ""
+            },
+            {
+              "time": "0:09-0:15",
+              "visual": "Match cut on the wipe: the clear patch reveals the 3D studio render of the same 2.4 by 1.8 m room. Show a walk-in shower behind glass, a light walnut vanity, a round LED mirror and warm stone tones. Slow, controlled glide through the walkable 3D room. A product tag pops up as the camera passes each piece.",
+              "on_screen_text": "Jaquar walk-in shower screen £1,162 / Onsen Vanity Unit 2D W.120, Light Walnut £950 / Dell LED Mirror Demister Round 600 mm £263.84",
+              "voiceover": ""
+            },
+            {
+              "time": "0:15-0:18",
+              "visual": "Hold on the hero still from the studio (one of the four photographs), with the vanity and mirror centred. Lights warm up slightly.",
+              "on_screen_text": "All three wishes: £2,375.84. VAT included. Priced to the pound.",
+              "voiceover": ""
+            },
+            {
+              "time": "0:18-0:22",
+              "visual": "End card on deep navy-teal (#081C26). Cormorant Garamond headline in cream, Inter subline in brushed gold, Bespoke Bathrooms wordmark small at the bottom.",
+              "on_screen_text": "Santa's busy. The studio isn't. Design yours free. Comment SANTA for the link.",
+              "voiceover": "Santa's busy. The studio isn't."
+            }
+          ],
+          "edit_notes": "Vertical 9:16, 22 seconds. Set the letter lines in Cormorant Garamond italic on a cream (#F5F2ED) card so they read like a handwritten note. Set product tags and prices in Inter, cream text on a translucent navy-teal pill with a thin gold (#C5A16B) rule. Grade the dated-room shots cool and slightly flat, then let the render come in warm (walnut, stone, gold), so the mirror wipe does the emotional work. Make the wipe the only flashy transition. Every other move is a slow push or glide. Each wish line should stay on screen for at least 1.5 seconds. Burn in captions for viewers watching without sound. Prices must match the website on the day of posting, so check all three before export. For TikTok, put 'Comment SANTA' in the first caption line as well. Before posting, have a designer confirm the three products fit a 2.4 by 1.8 m layout as rendered. Don't mention fitting dates before Christmas."
+        },
+        "slides": null,
+        "static_design": null,
+        "pinterest": null,
+        "moodboard_searches": [
+          "small bathroom walk in shower walnut vanity",
+          "round LED mirror warm stone bathroom",
+          "compact en-suite layout walk-in shower",
+          "walnut and brushed gold bathroom"
+        ],
+        "caption": "Dear Santa, I'm a 2.4 by 1.8 metre bathroom.\nI'd like a walk-in shower, a walnut vanity and a mirror that doesn't fog.\nSo we designed it in the 3D studio, every piece tagged and priced: £2,375.84 for all three, VAT included.\nFitting is quoted separately and agreed before any work starts.\nSanta's busy. The studio isn't. Comment SANTA and we'll send you the link to design yours, free.",
+        "hashtags": [
+          "#bespokebathroom",
+          "#bathroomdesign",
+          "#bathroomideas",
+          "#3Ddesign",
+          "#ukbathrooms",
+          "#smallbathroom",
+          "#walkinshower",
+          "#dearsanta",
+          "#christmaswishlist"
+        ],
+        "cta": "Comment SANTA for the studio link. Design your bathroom in 3D (free).",
+        "lead_capture": "Comment keyword SANTA triggers an automated DM with the free 3D Design Studio link (https://bespokebathroomsuk.co.uk). Add a second message offering 'Talk to a designer'. Facebook: pin a comment with the link. TikTok: link in bio plus a reply to SANTA comments.",
+        "post_time": "Thursday 10 December, 19:30 UK on Instagram and Facebook; TikTok the same evening at 20:30. Reshare to Stories on Sunday 13 December and again by Friday 18 December. Retire it after 23 December.",
+        "production": "About 3 to 4 hours for one person with a phone and the studio. (1) Footage of the dated room, about 45 minutes. Film 4 clips (wide push-in, shower curtain, pedestal basin, fogged mirror with a hand wiping it) in our own staged space or a showroom bay before its refit, or license stock footage. Run a hot shower or a steamer to fog the mirror. No customer homes, no faces. Props: an old shower curtain, cluttered toiletries, a towel. (2) Studio, about 60 minutes. Set the room to 2.4 by 1.8 m. Choose a warm stone mood and a gold finish. Add the Jaquar walk-in shower screen (laminated framed, £1,162), the Onsen Vanity Unit 2D W.120 in Light Walnut (£950) and the Dell LED Mirror Demister Round 600 mm (£263.84). Export the hero photograph and screen-record a slow walk-through of the 3D room. A designer checks the layout works and confirms stock. (3) Edit, about 90 minutes in CapCut or Premiere: cool-to-warm grade, mirror-wipe match cut, product tags, end card in brand colours, library or original audio. (4) Set up the SANTA auto-DM before posting. Check all three prices against the website on the day."
+      },
+      {
+        "id": "i4",
+        "title": "The hotel bathroom you keep thinking about, at £8k, £15k and £30k",
+        "format": "carousel",
+        "platforms": [
+          "instagram",
+          "facebook",
+          "pinterest"
+        ],
+        "goal": "lead_gen",
+        "pillar": "Designed in 3D",
+        "trend": "Room Service: hotel touches at home (Pinterest Predicts 2027)",
+        "day": null,
+        "hook": "That hotel bathroom you still think about. It can be yours.",
+        "concept": "A Budget Ladder spin-off on the Room Service trend. We start with the £30k studio render, then name the four hotel details people actually remember: the rain shower, the warm towel rail, the mirror that stays clear and the walk-in with nothing to step over. Then we show the same room designed three times in the 3D studio at £8k, £15k and £30k. Every design has its own total, priced to the pound with VAT included. The last slide asks people to set their own budget and design their own room for free.",
+        "why_it_works": "Room Service is new this week. Pinterest Predicts 2027 was reported on 8 December by The Thursday Times, Country & Townhouse and Yahoo Lifestyle. The press frames it as a Gen X and Boomer trend, which matches our planning homeowners (30 to 65) and our wellness and spa seekers. Putting a budget on each design answers this audience's biggest worry, which is not knowing what a bathroom costs, and shows our main difference: a real room, priced to the pound, before anything is ordered. We open on the finished £30k render because finished results are beating slow set-ups right now (Lightreel, 28 Nov to 5 Dec). Comparing three budgets gives people a reason to save, and interiors carousels get saved as planning references (Urban Splatter, Nov 2026). The comment-keyword ending matches the current 'comment a word' behaviour. On Pinterest the trend lasts for months, so the pin keeps bringing people to the studio into spring. We quote no Pinterest figures until they are confirmed.",
+        "scores": {
+          "reach": 70,
+          "business": 84,
+          "ease": 70,
+          "brand_fit": 90,
+          "overall": 79
+        },
+        "reel": null,
+        "slides": [
+          {
+            "slide": 1,
+            "headline": "That hotel bathroom you still think about. It can be yours.",
+            "body": "Designed in our 3D studio at £8k, £15k and £30k. Swipe for all three, each priced to the pound.",
+            "visual": "Full-bleed £30k studio render. Warm stone walls, Artize Tiaara freestanding bath in soft morning light, brushed gold brassware, a folded white towel on the rail. Cormorant Garamond headline in cream (#F5F2ED) on a navy-teal (#081C26) gradient at the bottom third. Small gold (#C5A16B) tag in the corner: '£30k design'."
+          },
+          {
+            "slide": 2,
+            "headline": "It was never the little soaps.",
+            "body": "It was the rain shower. The warm towel. The mirror that stayed clear. Walking into the shower with nothing to step over.",
+            "visual": "Four-up grid of slow, moody close-ups from the renders: water falling from a rain head, a towel on a heated rail, a round mirror with no fog, a low glass screen edge. Cream background (#F5F2ED), thin gold dividers (#C5A16B)."
+          },
+          {
+            "slide": 3,
+            "headline": "The shower you stand in a little too long",
+            "body": "A rain head over a walk-in. Jaquar walk-in shower screen, laminated framed: £1,162 inc. VAT. [ADD: rain shower model and price from the website]",
+            "visual": "Studio render crop of the walk-in shower with the rain head running. Price set small in Inter, cream text on teal (#174A5C) band."
+          },
+          {
+            "slide": 4,
+            "headline": "A warm towel and a clear mirror",
+            "body": "Dell LED Mirror Demister Round 600 mm: £263.84 inc. VAT. Heated towel rail from Capital Towel Rails: [ADD: model and price]. Small things you notice every morning.",
+            "visual": "Split slide: left, the round LED mirror lit and clear; right, a brushed gold heated towel rail with a folded towel. Navy-teal (#081C26) background, gold (#E4C99B) price labels."
+          },
+          {
+            "slide": 5,
+            "headline": "£8k: the hotel feeling, sized for a real bathroom",
+            "body": "Walk-in shower with rain head, demister mirror, wall-hung walnut vanity, heated rail. Total: £[ADD: studio total] inc. VAT, inside an £8,000 budget.",
+            "visual": "Main studio photo of the £8k design, same room and same camera angle as slides 6 and 7. Gold ribbon label '£8,000 budget' top left. Three small product tags with prices."
+          },
+          {
+            "slide": 6,
+            "headline": "£15k: add stone and warmth",
+            "body": "Artize Stone Counter Top Basin, Bottocino Classico Beige (£1,243) on an Onsen Vanity Unit 2D W.120, Light Walnut (£950). Larger walk-in, warm stone tiles. Total: £[ADD: studio total] inc. VAT, inside a £15,000 budget.",
+            "visual": "Main studio photo of the £15k design, matched angle. Warm stone, walnut and brushed gold. Product tags with prices in Inter on cream chips."
+          },
+          {
+            "slide": 7,
+            "headline": "£30k: the bath you remember",
+            "body": "Artize Tiaara Solid Surface Free Standing Bathtub (£6,626) with a Jaquar floor-mounted single lever bath mixer (£2,251). Separate shower and bathing zones, layered lighting. Total: £[ADD: studio total] inc. VAT, inside a £30,000 budget.",
+            "visual": "Main studio photo of the £30k design, matched angle, bath in the foreground. Dim, warm evening lighting. Gold ribbon label '£30,000 budget'."
+          },
+          {
+            "slide": 8,
+            "headline": "Same feeling. Different budget.",
+            "body": "As the budget rises, you get a bath, more stone and more space. The quiet morning is the same at every level.",
+            "visual": "The three designs side by side as narrow vertical strips, each labelled £8k, £15k, £30k in Cormorant Garamond. Cream background, teal (#174A5C) labels."
+          },
+          {
+            "slide": 9,
+            "headline": "Before you pay anything",
+            "body": "A designer checks every design and confirms stock, lead times and delivery. One order, one delivery plan. If you want us to fit it, the fitting is priced separately and agreed before work starts.",
+            "visual": "Screenshot of the studio's product list with tagged prices and VAT shown, softly blurred behind a navy-teal (#081C26) panel with cream text."
+          },
+          {
+            "slide": 10,
+            "headline": "Set your budget and design your own, free.",
+            "body": "Any budget from £1,000 to £100,000. Up to 4 photos of your room plus a 3D room to walk around, every piece priced. No sign-up. Comment HOTEL and we'll send you the link.",
+            "visual": "The £30k render softly darkened, cream headline centred, gold (#C5A16B) button shape reading 'Design your bathroom in 3D (free)'. Bespoke Bathrooms wordmark small at the bottom."
+          }
+        ],
+        "static_design": null,
+        "pinterest": {
+          "pin_title": "Hotel-style bathroom ideas at three budgets: £8k, £15k and £30k",
+          "pin_description": "Hotel-style bathroom ideas you can actually build in a UK home. We designed the same room three times: a walk-in rain shower, heated towel rail, demister mirror, warm stone and walnut, then a freestanding bath at £30k. Every design is priced to the pound with VAT included. Design your own spa bathroom free in our 3D studio, at any budget from £1,000 to £100,000.",
+          "board": "Hotel and Spa Bathroom Ideas",
+          "keywords": [
+            "hotel bathroom ideas",
+            "hotel style bathroom",
+            "spa bathroom ideas",
+            "bathroom renovation cost UK",
+            "walk-in shower ideas",
+            "freestanding bath ideas",
+            "warm stone bathroom",
+            "walnut vanity bathroom",
+            "bathroom budget ideas"
+          ],
+          "alt_text": "A warm stone bathroom with a freestanding bath, brushed gold bath mixer, walnut vanity with a stone basin and a round LED mirror, designed in a 3D studio for a £30,000 budget."
+        },
+        "moodboard_searches": [
+          "boutique hotel bathroom warm stone brass",
+          "spa bathroom walk in rain shower walnut",
+          "freestanding bath hotel bathroom moody lighting",
+          "heated towel rail brushed brass bathroom"
+        ],
+        "caption": "The hotel bathroom you still think about. Here it is at £8k, £15k and £30k. It was never the little soaps. It was the rain shower, the warm towel and the mirror that stayed clear. We designed the same room three times in our 3D studio. Every piece is priced to the pound, VAT included, and a designer checks stock and lead times before you pay anything. Set your own budget and see your room before anything is ordered. Comment HOTEL and we'll send you the studio link. Free, no sign-up.",
+        "hashtags": [
+          "#bespokebathroom",
+          "#bathroomdesign",
+          "#bathroominspo",
+          "#bathroomrenovation",
+          "#hotelbathroom",
+          "#spabathroom",
+          "#ukbathrooms",
+          "#homerenovationuk",
+          "#3Ddesign"
+        ],
+        "cta": "Design your bathroom in 3D (free)",
+        "lead_capture": "Instagram: comment HOTEL and the studio link (https://bespokebathroomsuk.co.uk) is sent by DM. Facebook: link to the studio in the first comment, or run it as a lead-form ad. Pinterest: the pin links straight to the studio.",
+        "post_time": "Sunday, 7:30 pm UK on Instagram and Facebook (an evening when people plan). Pin the slide 1 render to Pinterest the same evening, then pin slides 5 to 7 as separate pins on Tuesday and Thursday at 8:00 pm UK.",
+        "production": "Studio (about 1.5 hours): build one room, about 2.4 by 2.0 m, three times at £8,000, £15,000 and £30,000. Use the same warm stone mood, the brushed gold finish and the same style each time. Export up to 4 photos per design and pick one matched camera angle for slides 5 to 7. Pull the close-ups for slides 2 to 4 from the same renders. Write down each design's real total (VAT included) and paste it over the [ADD] placeholders. Never round or estimate. Check every product price against the website on the day you post, and add the rain shower and Capital Towel Rails model and price. Design (about 2 hours, one person): 1080 by 1350 carousel in Canva or Figma, Cormorant Garamond headlines, Inter body, brand palette. Pinterest: export slide 1 and slides 5 to 7 at 1000 by 1500. Set up the HOTEL keyword auto-DM before posting. Compliance: use renders only (no customer homes). Do not quote Pinterest's Room Service figures until they are confirmed at the 10 Dec webinar or on Pinterest's newsroom. Do not promise fitting dates before [ADD: holiday closure dates and January lead times]. Total time: about 4 hours."
+      },
+      {
+        "id": "i5",
+        "title": "2027 bathroom trends worth building (and two to think twice about)",
+        "format": "carousel",
+        "platforms": [
+          "instagram",
+          "pinterest",
+          "facebook"
+        ],
+        "goal": "viral",
+        "pillar": "Know Before You Renovate",
+        "trend": "2027 bathroom forecasts: the bathroom becomes a room",
+        "day": null,
+        "hook": "2027 bathroom trends worth building. And two to think twice about.",
+        "concept": "A save-first carousel that turns this season's UK bathroom forecasts into rooms we designed ourselves. Each of six trends is shown as one of our own 3D studio renders, never a borrowed image: the furnished bathroom, zoning, home spa features, gloss with matte, colour in sanitaryware and low-wattage towel warmers. Two slides flag what to think twice about: fluting on every surface, and following one colour forecast blindly. It closes by inviting people to try the look they like in their own room, free.",
+        "why_it_works": "Forecast searches peak from December into January, and Homebuilding's 2027 bathroom trends list (updated 30 Nov, quoting Ripples, VitrA, Calypso and The Radiator Centre) is being read right now. Home carousels get saved as a planning reference (Urban Splatter, Nov 2026), so a clear 'worth building' list should earn saves and shares. Most accounts will repost press images. Ours shows every trend as an original studio render, which proves the studio works without making it a hard sell. The 'think twice' slides make it more than a list. The forecasts disagree (Pantone's Aqua Splash against Homebuilding's warm reds), and that gives people something to comment on. It also leads into the studio, the one place you can try both schemes in your own room before anything is ordered.",
+        "scores": {
+          "reach": 72,
+          "business": 52,
+          "ease": 62,
+          "brand_fit": 88,
+          "overall": 69
+        },
+        "reel": null,
+        "slides": [
+          {
+            "slide": 1,
+            "headline": "2027 bathroom trends worth building. And two to think twice about.",
+            "body": "Every room here was designed in our 3D studio. Swipe, then save it for when you plan yours.",
+            "visual": "Full-bleed studio render of the hero room: walnut vanity, warm stone, brushed gold, soft morning light. Cormorant Garamond headline in cream (#F5F2ED) over a deep navy-teal (#081C26) gradient at the bottom. Small Inter line in gold (#C5A16B): 'Forecasts: UK 2027 bathroom trend reports'. 4:5."
+          },
+          {
+            "slide": 2,
+            "headline": "1. The bathroom becomes a room",
+            "body": "Furniture, not just fittings. A freestanding-style vanity, a chair, a framed print. Onsen Vanity Unit 2D W.120, Light Walnut: £950.",
+            "visual": "Studio render of the same base room furnished like a living room: Onsen walnut vanity, a small upholstered stool, art on the wall, a warm lamp. Product tag in Inter, gold on cream. Slide number top left."
+          },
+          {
+            "slide": 3,
+            "headline": "2. Zones, not one open space",
+            "body": "A wet zone, a dressing zone, a calm zone. Your morning moves in a line instead of a loop. Jaquar walk-in shower screen, laminated framed: £1,162.",
+            "visual": "Split slide. Top: a top-down plan screenshot from the studio with three zones outlined in thin gold lines and labelled. Bottom: an eye-level render of the walk-in shower zone behind the Jaquar screen."
+          },
+          {
+            "slide": 4,
+            "headline": "3. Spa features step up",
+            "body": "A rain shower and a freestanding bath. You build it once, then come back to it every night. Artize Tiaara Solid Surface Free Standing Bathtub: £6,626.",
+            "visual": "Moody render, low light: the Artize Tiaara bath under a window, a rain shower head visible behind glass, steam and candlelight. Navy-teal (#174A5C) tones. Avoid towels and slippers styling so it doesn't overlap with the hotel bathroom carousel (i4)."
+          },
+          {
+            "slide": 5,
+            "headline": "4. Gloss with matte",
+            "body": "Glazed tiles against honed stone. The light moves across the room through the day. Artize Stone Counter Top Basin, Bottocino Classico Beige: £1,243.",
+            "visual": "Close crop render: the Artize stone basin (matte) against a wall of glazed handmade-look tiles (gloss), with a brushed gold tap. Raking light so both finishes read clearly."
+          },
+          {
+            "slide": 6,
+            "headline": "5. Colour comes off the wall",
+            "body": "Forecasts expect colour in basins and sanitaryware, not just paint. Start with one piece and keep everything around it quiet.",
+            "visual": "Render with a single coloured basin or WC set against warm stone and walnut. [CHECK: confirm a coloured basin or toilet in the range and its VAT-inclusive price before rendering; if none, swap this slide for a coloured vanity.]"
+          },
+          {
+            "slide": 7,
+            "headline": "6. Low-wattage towel warmers",
+            "body": "Warm towels on dark mornings, from a rail sized for the job. Capital Towel Rails, in the range: [ADD: chosen model and price, VAT included].",
+            "visual": "Close-up render of a brushed gold towel rail with a folded cream towel, soft dawn light through a frosted window. Don't put any wattage or running-cost figures on the slide unless they come from the product spec."
+          },
+          {
+            "slide": 8,
+            "headline": "Think twice: fluting on every surface",
+            "body": "The forecasts call it an accent. One fluted vanity front looks considered. Fluted walls, bath panel and vanity together will date fast.",
+            "visual": "Two small renders side by side. Left: one fluted vanity front in an otherwise plain room, marked with a gold tick. Right: fluting on the walls, bath panel and vanity, marked with a muted cross. Cream background (#F5F2ED), navy text."
+          },
+          {
+            "slide": 9,
+            "headline": "Think twice: following one colour forecast",
+            "body": "Pantone named Aqua Splash for 2027. Other UK forecasts say warm reds are replacing cool teals. Neither has seen your room. Try both before a tile is ordered.",
+            "visual": "Same room rendered twice, split down the middle. Left: aqua glazed tiles, labelled 'Inspired by Aqua Splash'. Right: warm terracotta-red tiles. Both have the same walnut vanity and brushed gold. Don't use the Pantone logo or chip."
+          },
+          {
+            "slide": 10,
+            "headline": "Pick the 2027 look you like. See it in your own room, free.",
+            "body": "Set a budget from £1,000 to £100,000. Choose a mood, a metal finish and a style. See your room with real products, priced to the pound, VAT included. No sign-up. Comment TRENDS for the link.",
+            "visual": "Deep navy-teal (#081C26) background, phone mock-up showing the 3D Design Studio budget screen. Headline in cream Cormorant Garamond, a thin gold rule, and the website URL in Inter, gold (#C5A16B). Small 'Bespoke Bathrooms' wordmark at the bottom."
+          }
+        ],
+        "static_design": null,
+        "pinterest": {
+          "pin_title": "2027 Bathroom Trends Worth Building: 6 Ideas Shown in Real 3D Designs",
+          "pin_description": "Six 2027 bathroom trends shown as complete rooms: the furnished bathroom, zoned layouts, spa showers and freestanding baths, gloss with matte tiles, colour in sanitaryware and low-wattage towel warmers. Plus two to think twice about: fluting everywhere, and following one colour forecast (Aqua Splash or warm reds). Every room was designed in the free Bespoke Bathrooms 3D studio and priced to the pound, VAT included. Try the look in your own room.",
+          "board": "Bathroom Trends 2027",
+          "keywords": [
+            "2027 bathroom trends",
+            "bathroom ideas 2027",
+            "bathroom design trends",
+            "furnished bathroom",
+            "bathroom zoning layout",
+            "spa bathroom ideas",
+            "gloss and matte tiles",
+            "fluted vanity",
+            "Aqua Splash bathroom",
+            "3D bathroom design"
+          ],
+          "alt_text": "Bathroom design with a light walnut vanity, warm beige stone basin, brushed gold tap and glazed wall tiles in soft morning light, with the title 2027 bathroom trends worth building."
+        },
+        "moodboard_searches": [
+          "furnished bathroom walnut vanity stool",
+          "bathroom zoning layout walk-in shower",
+          "gloss and matte tile bathroom stone basin",
+          "fluted vanity accent minimal bathroom"
+        ],
+        "caption": "Six 2027 bathroom trends worth building, and two to think twice about. Every image here is a room we designed in our 3D studio. None are borrowed photos.\nThe trends come from UK bathroom brands quoted in Homebuilding's 2027 forecast (updated 30 Nov).\nThe forecasts don't agree. Pantone has gone aqua, others say warm reds. So we designed both.\nSave this for when you start planning. Pick the look you like and see it in your own room, priced to the pound. Comment TRENDS and we'll send the free studio link.",
+        "hashtags": [
+          "#bathroomtrends2027",
+          "#bathroomdesign",
+          "#bathroominspo",
+          "#bathroomideas",
+          "#bathroomrenovation",
+          "#bespokebathroom",
+          "#3Ddesign",
+          "#ukbathrooms",
+          "#homerenovationuk"
+        ],
+        "cta": "Design your bathroom in 3D (free)",
+        "lead_capture": "Comment TRENDS to get the 3D studio link by DM (set up the keyword auto-reply before posting). The Pinterest pin links straight to the studio.",
+        "post_time": "Sunday, 7:30pm UK time on Instagram and Facebook (planning-mode scrolling). Pin the cover and slides 2 to 7 as separate pins on weekday mornings across the following fortnight.",
+        "production": "Designer builds one base room in the 3D studio, then saves seven variations from it (furnished, zoned plan, spa, gloss with matte, coloured sanitaryware, towel rail, fluting right and wrong, aqua against warm red). Using one base room keeps the series looking like one set. Export at the highest resolution and confirm every tagged product, price (VAT included) and stock status with the designer. Fill the two placeholders: a coloured sanitaryware piece and the Capital towel rail model and price. Lay out the slides in Canva or Figma using Cormorant Garamond and Inter in the brand palette: 4:5 for Instagram and Facebook, 2:3 for the Pinterest versions. Name Pantone only descriptively and don't use its logo. Time: about 2 hours rendering and 2 hours design and copy for one designer."
+      },
+      {
+        "id": "i6",
+        "title": "The 5 stages of renovating a bathroom with three companies",
+        "format": "reel",
+        "platforms": [
+          "instagram",
+          "tiktok",
+          "facebook"
+        ],
+        "goal": "viral",
+        "pillar": "Fitted by Our Team",
+        "trend": "5 Stages of… relatable Reels",
+        "day": null,
+        "hook": "The 5 stages of renovating a bathroom with three different companies.",
+        "concept": "Five numbered clips with original audio and a dry voiceover take a renovation from excited to chaotic: excited, three quotes, the bath arrives three weeks before the taps, the fitter has a different drawing. Stage five changes pace. Our own fitter works calmly from the approved design sheet in a warm, quiet room. It is part of The Bath Arrived Three Weeks Before the Taps series, and the joke is on the process, never on customers or tradespeople.",
+        "why_it_works": "NewEngen's 4 December update lists '5 Stages of…' as a live format, with service businesses showing 'the stages of working with them'. Most versions use original audio, which is safe for business accounts. The pain is real and public: delivery complaints show up under Victorian Plumbing's TikTok hashtag, so 'one order, one delivery plan' reads as a fix rather than a slogan. People send renovation pain to their partners, and Instagram is currently rewarding shares, saves and DMs. Lightreel and Later report that 'comment a word' prompts are common on Reels right now, so PLAN gives people who are planning a low-pressure next step. The format's 2 to 4 week window runs into early-January planning season.",
+        "scores": {
+          "reach": 72,
+          "business": 55,
+          "ease": 68,
+          "brand_fit": 82,
+          "overall": 69
+        },
+        "reel": {
+          "duration_seconds": 29,
+          "audio": "Original audio only. A dry, deadpan voiceover recorded on a phone with a clip mic, over real sound: a tape measure snapping back, paper shuffling, a heavy box landing. Stages 1 to 4 can have a light, quick bed from Meta's licensed library, or no music. At stage 5 the music cuts and you hear only a running tap and quiet room tone. Do not use commercial tracks. TikTok and Facebook get the same file, posted as original sound.",
+          "shots": [
+            {
+              "time": "0:00-0:02",
+              "visual": "Tight shot of a bare, stripped bathroom wall. A hand pulls a tape measure across it and lets it snap back.",
+              "on_screen_text": "The 5 stages of renovating a bathroom with three different companies",
+              "voiceover": "The five stages of a bathroom renovation. Three companies edition."
+            },
+            {
+              "time": "0:02-0:06",
+              "visual": "Over the shoulder: a thumb scrolls our own saved board of warm stone, walnut and brass renders on a phone. A mug of tea beside it. Slow push-in.",
+              "on_screen_text": "1. Excited",
+              "voiceover": "Stage one. You've saved every walnut vanity on the internet."
+            },
+            {
+              "time": "0:06-0:10",
+              "visual": "Three unbranded quote sheets are dropped one by one onto a kitchen table. Each has a different layout, and the totals are blurred. A hand slides them side by side.",
+              "on_screen_text": "2. Three quotes",
+              "voiceover": "Stage two. Three quotes. Three different bathrooms. None of them line up."
+            },
+            {
+              "time": "0:10-0:15",
+              "visual": "A large boxed bath fills a narrow hallway. Someone squeezes past it holding a laundry basket. Quick insert: a calendar page flips three times.",
+              "on_screen_text": "3. The bath arrives three weeks before the taps",
+              "voiceover": "Stage three. The bath arrives. The taps don't. It lives in the hallway now."
+            },
+            {
+              "time": "0:15-0:19",
+              "visual": "Two hands hold two different layout drawings side by side. In one, the toilet and vanity are swapped. A pencil taps the gap between them.",
+              "on_screen_text": "4. The fitter has a different drawing",
+              "voiceover": "Stage four. The fitter has a drawing. It isn't the one you approved."
+            },
+            {
+              "time": "0:19-0:25",
+              "visual": "The pace changes. A slow gimbal move in a warm, finished or nearly finished room. Our fitter checks the printed design sheet (tile quantities visible), then lines up a tile. Ends on water running over a basin.",
+              "on_screen_text": "5. Calm. One team. Fitted to the design you approved.",
+              "voiceover": "Stage five. One team designs it, supplies it on one delivery plan, and fits it to the design you signed off."
+            },
+            {
+              "time": "0:25-0:29",
+              "visual": "End card: deep navy-teal background, cream Cormorant Garamond headline, a thin brushed-gold rule and the Bespoke Bathrooms wordmark small at the bottom.",
+              "on_screen_text": "Comment PLAN for our bathroom planning checklist",
+              "voiceover": "Comment PLAN and we'll send you the checklist."
+            }
+          ],
+          "edit_notes": "Stages 1 to 4: handheld, quick cuts, slightly cool grade, with a stage number card in cream Inter on a navy band, top left. Stage 5: gimbal, slower cuts and a warm grade (stone, walnut, brushed gold) so the contrast carries the payoff. Burn in captions for viewers watching without sound. Keep it under 30 seconds. Stage 4 must read as the brief getting lost between companies, not as a bad fitter. Show no competitor names or logos on the quotes or boxes. Pin a comment repeating the PLAN instruction. Instagram cover: the stage 3 hallway shot with the title."
+        },
+        "slides": null,
+        "static_design": null,
+        "pinterest": null,
+        "moodboard_searches": [
+          "moody bathroom renovation behind the scenes",
+          "warm stone walnut brass bathroom",
+          "bathroom fitter tiling close up",
+          "renovation planning flat lay drawings"
+        ],
+        "caption": "Stage three is the one nobody warns you about. Three companies means three briefs. The bath turns up early, the taps turn up late, and the fitter works from a drawing you never saw. Here, one team designs your bathroom, supplies it on one delivery plan and fits it to the design you approved. Comment PLAN and we'll send you our bathroom planning checklist.",
+        "hashtags": [
+          "#bespokebathroom",
+          "#bathroomrenovation",
+          "#bathroomdesign",
+          "#bathroomideas",
+          "#ukbathrooms",
+          "#homerenovationuk",
+          "#renovationlife",
+          "#5stages"
+        ],
+        "cta": "Comment PLAN for our planning checklist.",
+        "lead_capture": "Comment keyword PLAN. An automated Instagram DM sends the [PLAN] bathroom planning checklist and the free 3D studio link (https://bespokebathroomsuk.co.uk). On Facebook, reply to comments by Messenger. On TikTok, reply with 'link in bio'. [ADD: the checklist must be finished and the automation tested before posting.]",
+        "post_time": "Sunday 7:30pm UK time on Instagram and TikTok (evening planning on the sofa); Facebook on Monday at 12:30pm UK time. Post in the next 10 days while the format is live.",
+        "production": "Props: a phone showing our own renders (not other people's pins), three blank quote sheets with no company names, a large bath carton (from stock or a delivery), two printed layouts (one is our real printable design sheet), a tape measure and a mug. People: one team member as the homeowner (hands and back only), one of our own fitters (with written consent to show their face, or hands only), and one person filming on a phone and gimbal. Locations: the team's own premises or a staff member's home (with permission) for stages 1 to 4. Stage 5 needs a showroom or a fitted project, and a client's home only with their written consent and no faces or personal items. Time: about 2 hours to film, 2 hours to edit and record the voiceover, plus 30 minutes to set up the PLAN DM automation."
+      },
+      {
+        "id": "i7",
+        "title": "Materials that get better with age: brushed or polished brass?",
+        "format": "static",
+        "platforms": [
+          "instagram",
+          "pinterest"
+        ],
+        "goal": "brand",
+        "pillar": "Material & Mood",
+        "trend": "Ancient Abodes: patina, raw plaster, exposed stone (Pinterest Predicts 2027)",
+        "day": null,
+        "hook": "Brushed or polished. Which would you still love in twenty years?",
+        "concept": "A moody macro static split down the middle: brushed brass on the left, polished brass on the right, both sitting above the warm stone edge of the Artize Stone Counter Top Basin in Bottocino Classico Beige (£1,243), against a raw plaster backdrop. It rides Pinterest's Ancient Abodes direction (lived-in stone, plaster and brass) as a calm 'this vs that' question, not a trend lecture. The caption asks people to pick one and frames the choice as buying once. On Pinterest the same image becomes a keyword-led pin that links to the studio, so people can try both finishes in their own room.",
+        "why_it_works": "Pinterest Predicts 2027, reported on 8 Dec by The Thursday Times, Country & Townhouse and Yahoo Lifestyle, names Ancient Abodes as a 2027 home trend. The press reports 'rust patina' searches up 320% and verdigris lighting saves up 110%. Check those numbers at the 10 Dec webinar before quoting them anywhere. UK forecasts point the same way: Homebuilding (updated 30 Nov) on bathrooms furnished like living rooms, and Homes & Gardens on mixed metals and antique-style fittings. 'This vs that' choices get saved as planning references (Urban Splatter, Nov 2026), and asking 'which one?' gets easy comments. Haul and restock content is drawing complaints about waste, so a buy-once angle fits the mood and our premium range. Warm stone and gold is already our look, and Pinterest keeps the pin working well into 2027, months before people renovate.",
+        "scores": {
+          "reach": 55,
+          "business": 30,
+          "ease": 72,
+          "brand_fit": 90,
+          "overall": 59
+        },
+        "reel": null,
+        "slides": null,
+        "static_design": {
+          "headline": "Brushed or polished?",
+          "subline": "Two brasses, one warm stone. Choose the one you'd live with for twenty years.",
+          "visual": "Macro photograph, side-lit from one window or a single LED panel at a low angle. Left half: a brushed brass spout or handle with a soft, low sheen and a few water droplets. Right half: the same shape in polished brass, catching one clean highlight. Across the bottom third of both halves runs the honed edge of the Artize Stone Counter Top Basin in Bottocino Classico Beige. Behind it is a raw, uneven plaster sample board in warm off-white, slightly out of focus. Shadows fall to deep navy. No people, no customer homes.",
+          "layout": "Instagram 4:5 (1080 x 1350) and Pinterest 2:3 (1000 x 1500), built from the same shoot. A thin vertical cream hairline (#F5F2ED, 1 px) splits the frame in the centre. Headline in Cormorant Garamond, cream, centred in the top 15% over the dark shadow area. Small Inter labels in brushed gold (#C5A16B) at the bottom of each half: 'Brushed' and 'Polished'. Subline in Inter, cream at 80% opacity, under the headline. Pinterest version only: a small text line at the foot, 'Artize stone basin, Bottocino Classico Beige, £1,243 inc. VAT', and the Bespoke Bathrooms wordmark bottom right at small size. Instagram version keeps the wordmark off the image so the photo leads.",
+          "palette": [
+            "#081C26",
+            "#174A5C",
+            "#F5F2ED",
+            "#C5A16B",
+            "#E4C99B",
+            "#8A6A3B",
+            "#D8C8AC"
+          ]
+        },
+        "pinterest": {
+          "pin_title": "Warm Stone and Brass Bathroom Ideas 2027: Brushed vs Polished Brass",
+          "pin_description": "Brushed or polished brass in a bathroom? Brushed has a soft, low sheen and is more forgiving of water marks. Polished is bright and reflective, and a little more formal. Both look at home beside warm natural stone and raw plaster, a material palette that 2027 interiors forecasts keep coming back to. Shown here with the Artize Stone Counter Top Basin in Bottocino Classico Beige, £1,243 including VAT. Try either finish in your own room with a free 3D bathroom design, priced to the pound, no sign-up needed.",
+          "board": "Warm Stone and Brass Bathrooms",
+          "keywords": [
+            "brushed brass bathroom",
+            "polished brass bathroom",
+            "brass and stone bathroom",
+            "warm stone bathroom ideas",
+            "bathroom trends 2027",
+            "raw plaster bathroom",
+            "stone countertop basin",
+            "aged brass bathroom ideas"
+          ],
+          "alt_text": "Close-up split image of two brass bathroom fittings, brushed on the left and polished on the right, above the honed edge of a warm beige stone countertop basin, against a raw plaster wall in low, warm side light."
+        },
+        "moodboard_searches": [
+          "brushed brass tap warm stone basin",
+          "raw plaster bathroom brass",
+          "polished vs brushed brass bathroom",
+          "moody travertine brass bathroom close up"
+        ],
+        "caption": "Brushed or polished. Which would you still love in twenty years? Left: brushed brass. A soft, low sheen that is more forgiving of water marks.\nRight: polished brass. Bright and reflective, a little more formal.\nBetween them, warm stone: the Artize Stone Counter Top Basin in Bottocino Classico Beige, £1,243 including VAT. The rooms that last are made from materials you choose once and live with happily. Tell us below: brushed or polished? Then try both in your own room in our free 3D studio. No sign-up. Link in bio.",
+        "hashtags": [
+          "#bespokebathroom",
+          "#bathroomdesign",
+          "#bathroominspo",
+          "#bathroomideas",
+          "#ukinteriors",
+          "#ukbathrooms",
+          "#brassbathroom",
+          "#naturalstone",
+          "#bathroomtrends2027"
+        ],
+        "cta": "Try both finishes in your own room: start your free 3D design.",
+        "lead_capture": "Soft lead path: the pin links to the 3D studio (https://bespokebathroomsuk.co.uk), with a second pin variant linking to the basin product page [ADD: basin product URL]. The Instagram caption points to the studio link in bio. There is no comment keyword because this is a brand and saves post.",
+        "post_time": "Instagram: Saturday 12 December, 09:30 UK (a slow weekend-morning scroll suits a calm materials post). Pinterest: pin on Sunday 13 December at 20:30 UK, then repin to a second board ('Bathroom Trends 2027') in January.",
+        "production": "One photo shoot plus layout, about 2.5 hours in total, for one person with a phone. Props: brushed and polished brass fittings from the range [ADD: confirm which taps or handles we stock in both finishes, with their exact finish names and VAT-inclusive prices from the website], the Artize Bottocino Classico Beige basin or a stone offcut from it, a raw plaster sample board (an inexpensive skimmed board is fine), and a spray bottle for droplets. Shoot in a dark room with one low side light and a navy cloth behind, using the phone's macro or 2x lens. Take 20 to 30 frames of each finish and match the angle and light exactly so the split looks honest. Lay out both crops in Canva or Figma using Cormorant Garamond and Inter. Do not describe either finish as one that 'patinas' or 'ages' unless the product specification says so. Keep the Pinterest Predicts percentages out of the caption until they are confirmed at the 10 Dec webinar."
+      },
+      {
+        "id": "i8",
+        "title": "Your Bathroom, Redesigned: the guest bathroom edition",
+        "format": "story",
+        "platforms": [
+          "instagram",
+          "facebook"
+        ],
+        "goal": "lead_gen",
+        "pillar": "Offer & Invite",
+        "trend": "Christmas guest season (24 to 26 Dec) and Room Service",
+        "day": null,
+        "hook": "The guest bathroom. Redesigned in 3D.",
+        "concept": "A four-frame story sequence that opens on the finished room. Frame 1 is a before-and-after of our own example room in the 3D studio, ending on hotel-style touches (demister mirror, warm towel rail, folded towel) with the price shown. Frame 2 asks 'Which bathroom do your guests use?' with a question sticker. Frame 3 invites followers to DM a photo for an on-camera redesign, shown only with written permission, and frame 4 links straight to the free studio for anyone who would rather start alone.",
+        "why_it_works": "Stories go to warm followers, so this is where the season's reach turns into DMs and studio starts. The dossier notes that Instagram is now built for saves, shares and DMs, and that Reels and stories work best when the finished result comes first (Lightreel, 28 Nov to 5 Dec). Pinterest Predicts 2027 (reported 8 Dec) names 'Room Service', hotel touches at home, as a trend for our 30 to 65 audience. Christmas guests give the question a reason to land now, and the warm framing ('you use it every morning after') avoids guilt. Each DM'd photo becomes a future 'Your Bathroom, Redesigned' Reel, and the dossier's competitor notes show that reveals carry reach. Pinterest's percentage figures are left out until they are checked at the 10 Dec webinar.",
+        "scores": {
+          "reach": 30,
+          "business": 74,
+          "ease": 85,
+          "brand_fit": 88,
+          "overall": 66
+        },
+        "reel": {
+          "duration_seconds": 24,
+          "audio": "Soft original audio: a recording of running water and a tap turning off, under a quiet piano bed from Meta's licensed Sound Collection. No commercial Christmas tracks. Business accounts cannot use most commercial music, so stick to original audio or library sounds. Frames 2 to 4 work with the sound off, because most people watch stories muted.",
+          "shots": [
+            {
+              "time": "0:00-0:02",
+              "visual": "Frame 1a. The finished studio render, slow push-in on a round demister mirror above a warm stone basin, brushed gold tap, a towel folded on a heated rail. Warm, low light.",
+              "on_screen_text": "The guest bathroom. Redesigned in 3D.",
+              "voiceover": "This is the bathroom your guests use."
+            },
+            {
+              "time": "0:02-0:04",
+              "visual": "Frame 1b. Hard cut to the 'before': the bare room drawn to size in the studio (plain walls, no products), or a team member's own guest bathroom photographed with their written permission.",
+              "on_screen_text": "Before: [ADD: room size, e.g. 2.0 by 1.6 m]",
+              "voiceover": ""
+            },
+            {
+              "time": "0:04-0:08",
+              "visual": "Frame 1c. Back to the finished room: slow 3D walk-around in the studio with product tags visible. Use the real website design (£15,000 budget, warm stone, gold finish) if it suits a guest room. Product sticker on the mirror only if it is in the design.",
+              "on_screen_text": "After: £15,000 budget. Warm stone, gold finish. Every piece priced, VAT included. Dell LED Mirror Demister Round 600 mm, £263.84",
+              "voiceover": "Designed in our studio. Every piece priced to the pound."
+            },
+            {
+              "time": "0:08-0:13",
+              "visual": "Frame 2. Still close-up of the folded towel on the heated rail, darkened to deep navy-teal at the top for text. Question sticker in the centre.",
+              "on_screen_text": "Your guests use it at Christmas. You use it every morning after. Question sticker: 'Which bathroom do your guests use?'",
+              "voiceover": ""
+            },
+            {
+              "time": "0:13-0:19",
+              "visual": "Frame 3. Screen recording of the studio: a room being dragged to size, then a style and metal finish being picked. A small cream card sits over the bottom third.",
+              "on_screen_text": "Send us a photo of it. We'll redesign it in the studio, on camera. We only show your room with your written permission. DM us a photo or the word DESIGN.",
+              "voiceover": ""
+            },
+            {
+              "time": "0:19-0:24",
+              "visual": "Frame 4. The finished render held still on cream (#F5F2ED) with a gold rule line. Link sticker below the text.",
+              "on_screen_text": "Or start your own design now. Free, no sign-up. A designer confirms stock and lead times before you pay anything. Link sticker: 'Start your design, free'",
+              "voiceover": ""
+            }
+          ],
+          "edit_notes": "Build as four story frames: frame 1 is one 8-second video and frames 2 to 4 are around 5 to 6 seconds each. Cormorant Garamond for headlines and Inter for body, in cream (#F5F2ED) on deep navy-teal (#081C26), with brushed gold (#C5A16B) for rules and sticker accents. Keep all text clear of the top 250 px and the bottom 340 px. Slow, controlled moves only, with no zoom whips. Link sticker URL: https://bespokebathroomsuk.co.uk. Check in the app that Facebook Page stories show the link sticker, and if not, end frame 4 with 'Link in our page bio'. Save the sequence to an Instagram Highlight called 'Redesigned'. Only share question-sticker replies back with the sender's permission, and remove their name. Never suggest a fitting date before Christmas."
+        },
+        "slides": null,
+        "static_design": null,
+        "pinterest": null,
+        "moodboard_searches": [
+          "hotel style guest bathroom warm stone brass",
+          "small guest bathroom walnut vanity round mirror",
+          "heated towel rail folded towels spa bathroom",
+          "minimal instagram story question sticker design navy cream"
+        ],
+        "caption": "The bathroom your guests use this Christmas.\nSend us a photo and we'll redesign it in the 3D studio, on camera.\nWe only show your room with your written permission.\nOr start your own design now. Free, no sign-up.\nStart your design: bespokebathroomsuk.co.uk",
+        "hashtags": [
+          "#bespokebathroom",
+          "#bathroomdesign",
+          "#bathroomrenovation",
+          "#3Ddesign",
+          "#ukbathrooms",
+          "#homerenovationuk",
+          "#guestbathroom",
+          "#hotelbathroom"
+        ],
+        "cta": "Start your design (free)",
+        "lead_capture": "Two routes. (1) DM a photo of your guest bathroom, or the word DESIGN, to be considered for an on-camera redesign. Set an auto-reply that sends the studio link plus the written permission form [ADD: consent form link]. (2) A link sticker to the free 3D Design Studio at https://bespokebathroomsuk.co.uk.",
+        "post_time": "Sunday 13 December, 19:30 UK. Re-run frames 2 to 4 on Monday 28 December (bank holiday) at 10:00 UK with the frame 4 line 'Use the quiet days to design it.'",
+        "production": "About 1.5 hours for one designer and one person on a phone. Export the finished render, then screen-record a 3D walk-around and the drag-to-size step in the studio. Use the real £15,000 warm stone and gold website design, or a team member's own guest bathroom with their written permission. Do not use any customer's home. Design the four frames in Canva or CapCut with the brand fonts and colours. Before posting: write the DM auto-reply and the permission form [ADD: consent form link], decide who answers DMs and when, and add [ADD: fitting team holiday closure dates and January lead times] to the reply template so nobody is promised a date before Christmas. Choose one or two consented submissions to film as 'Your Bathroom, Redesigned' Reels in late December or early January."
+      }
+    ],
+    "days": null,
+    "watch_outs": [
+      "Mira survey (i1): credit the figures to Mira Showers and PAD Magazine and quote them exactly. Do not present them as our prices. Every studio total must include VAT and match the website on the day of posting.",
+      "Pantone (i2): say 'inspired by' or 'close to' Aqua Splash. No Pantone logo, nothing that implies a partnership, and never claim a product is Aqua Splash unless it has been colour-matched.",
+      "Pinterest Predicts figures (i4, i7): do not quote the percentages until they are confirmed on Pinterest's newsroom or at the 10 Dec webinar.",
+      "Audio (i3, i6): do not use 'Last Christmas' or any commercial track. Use original audio, voiceover or Meta's licensed library. Paid boosts must use library sounds only.",
+      "Dear Santa before-shot (i3): use our own or licensed stock imagery. Never a customer's home without written permission.",
+      "Story submissions (i8): get written consent before showing any follower's bathroom on camera, and do not show faces or identifying details.",
+      "Comment keywords: set up the DM automation for COST, AQUA and PLAN before posting. The planning checklist and the budget-tier guide are still marked [PLAN] and [COST], so build them first or have COST and PLAN send the studio link.",
+      "Guest and Christmas tone (i4, i8): no guilt or 'your guests will judge you' framing, and no sale or discount language near Boxing Day.",
+      "Lead times: do not imply fitting before Christmas or a January start date until [ADD: fitting team holiday closure dates and January lead times] is confirmed.",
+      "Patina claims (i7): only say a finish ages or patinas if the product specification says so.",
+      "Forecast conflict (i5): present the aqua vs warm reds split as a choice. Don't declare a winner.",
+      "Hold the Wrapped recap until real studio and order data exists. No invented 'most popular' claims or counts."
+    ],
+    "sources": [
+      {
+        "title": "PAD Magazine: Mira Showers research, £4,300 average",
+        "url": "https://www.padmagazine.co.uk/property-renovation-refurbishment/mira-showers-research-finds-brits-would-spend-4300-on-average-on-a-bathroom-renovation/"
+      },
+      {
+        "title": "Best Builders: Bathroom cost index 2026",
+        "url": "https://www.bestbuilders.co.uk/costs/bathrooms-cost-index-2026"
+      },
+      {
+        "title": "Dezeen: Pantone Colour of the Year 2027, Aqua Splash",
+        "url": "https://www.dezeen.com/?p=2390397"
+      },
+      {
+        "title": "Creative Boom: Pantone names Aqua Splash",
+        "url": "https://www.creativeboom.com/news/pantones-colour-of-the-year-for-2027/"
+      },
+      {
+        "title": "Wallpaper: Pantone Colour of the Year 2027",
+        "url": "https://wallpaper.com/design-interiors/pantone-colour-of-the-year-2027"
+      },
+      {
+        "title": "TechFinancials: UK interiors experts on using Aqua Splash",
+        "url": "https://techfinancials.co.za/2026/12/03/uk-interiors-experts-share-tips-on-how-to-use-pantones-aqua-splash-in-uk-homes/"
+      },
+      {
+        "title": "Livingetc: Pantone Color of the Year 2027",
+        "url": "https://livingetc.com/news/pantone-color-of-the-year-2027"
+      },
+      {
+        "title": "Domino: Pantone Color of the Year 2027",
+        "url": "https://domino.com/style-shopping/pantone-color-of-the-year-2027"
+      },
+      {
+        "title": "The Thursday Times: Pinterest's 2027 home trends",
+        "url": "https://thursdaytimes.com/2026/12/08/life/home/pinterest-predicts-2027-home-trends-hotel-bedrooms-plaster/"
+      },
+      {
+        "title": "Country & Townhouse: Pinterest Predicts 2027, all 21 trends",
+        "url": "https://www.countryandtownhouse.com/style/pinterest-predicts-2027/"
+      },
+      {
+        "title": "Yahoo Lifestyle: Pinterest's biggest home trends for 2027",
+        "url": "https://www.yahoo.com/lifestyle/food-drink/articles/pinterest-just-revealed-biggest-home-110000514.html"
+      },
+      {
+        "title": "Pinterest Business Community: Predicts 2027 webinar, 10 December",
+        "url": "https://community.pinterest.biz/t/rsvp-now-for-the-pinterest-predicts-2027-december-10th-webinar/53661"
+      },
+      {
+        "title": "Homebuilding: 8 bathroom trends for 2027",
+        "url": "https://www.homebuilding.co.uk/ideas/bathroom-trends"
+      },
+      {
+        "title": "Homes & Gardens: Bathroom trends 2027",
+        "url": "https://www.homesandgardens.com/uk/decor/bathrooms/bathroom-trends-2027"
+      },
+      {
+        "title": "Domino: NKBA 2027 bath trends",
+        "url": "https://www.domino.com/design-by-room/nkba-2027-bath-trends-report/"
+      },
+      {
+        "title": "Later: Instagram Reels trends (updated weekly)",
+        "url": "https://later.com/blog/instagram-reels-trends/"
+      },
+      {
+        "title": "NewEngen: Instagram trends, December 2026",
+        "url": "https://newengen.com/insights/instagram-trends/"
+      },
+      {
+        "title": "NewEngen: TikTok trends, December 2026",
+        "url": "https://newengen.com/insights/tiktok-trends/"
+      },
+      {
+        "title": "Virlo: Trending songs on Instagram, December 2026",
+        "url": "https://virlo.ai/data/trending-songs-on-instagram"
+      },
+      {
+        "title": "Lightreel: Viral UGC trends, weekly report",
+        "url": "https://lightreel.ai/blogs/viral-ugc-trends"
+      },
+      {
+        "title": "Market Research Media: Instagram digital trends, December 2026",
+        "url": "https://marketresearchmedia.com/instagram-digital-trends-december-2026/"
+      },
+      {
+        "title": "Official Charts: Spotify Wrapped 2026 release date",
+        "url": "https://www.officialcharts.com/chart-news/spotify-wrapped-2026-release-date/"
+      }
+    ],
+    "top_picks": [
+      "i1",
+      "i2",
+      "i4"
+    ]
+  },
+  "dossier": "I've finished the research. Here is the dossier.\n\n# Research dossier: Bespoke Bathroom UK, Wednesday 9 December 2026\n\n**How sure we can be:** I ran about 25 searches and page reads. The strongest evidence is Pantone's 2027 colour (announced 1 Dec), Pinterest Predicts 2027 (reported 8 Dec), the Reels trend trackers updated 4 to 8 Dec, and a UK bathroom cost survey published 5 Dec. The weak spot is evidence of what rival bathroom brands are posting right now. I've marked where it's thin.\n\n---\n\n## Trends\n\n### 1. Aqua Splash, Pantone Colour of the Year 2027\n- **Platforms:** Instagram, Pinterest, TikTok, Facebook\n- **Kind:** Colour and aesthetic news hook\n- **What it is:** On 1 Dec Pantone named PANTONE 14-4812 Aqua Splash, \"a water-borne blue-green hue that refreshes and revives\", as its 2027 colour. Interiors writers advise using it as an accent: glazed tiles, a painted vanity or a splashback, set against oak, brass and earthy tones.\n- **Evidence:** Dezeen, Creative Boom, Wallpaper and ABC covered it on 1 Dec. UK how-to articles followed on 3 Dec, including tips from Royal Bathrooms, a UK bathroom retailer. Livingetc, Domino and Galerie have published \"how to decorate with it\" pieces.\n- **How we use it:**\n  - **Reach:** A carousel called \"Aqua Splash in a bathroom, three ways\": tiles, vanity, accent wall. Each slide pairs it with walnut, warm stone and brushed gold. The brand already uses teal (#174A5C), so the trend sits naturally next to our palette.\n  - **Enquiry:** A Reel of the studio designing one room in an aqua scheme with a gold finish, priced to the pound. Last frame: \"Try the colour in your own room first. Free 3D design.\"\n  - **Pinterest:** Keyword titles such as \"Aqua Splash bathroom ideas 2027\".\n- **Brand fit:** 85. Water, calm and a teal-gold palette are already ours.\n- **Momentum:** High and still rising as the interiors press keeps adding pieces.\n- **Lifespan:** About 4 to 6 weeks on Reels and TikTok. All of 2027 on Pinterest.\n- **Sources:** Dezeen, Creative Boom, Wallpaper, TechFinancials (UK experts), Builder Online, Livingetc, Domino\n\n### 2. \"Room Service\": hotel touches at home (Pinterest Predicts 2027)\n- **Platforms:** Pinterest, Instagram, Facebook\n- **Kind:** Aesthetic and search trend\n- **What it is:** People bringing hotel details home. Pinterest's figures: \"hotel like bedroom\" searches up 70%, saves of \"monogrammed hand towels\" up 70%, clicks on \"hotel guest slippers\" up 105%, saves of \"bedside carafe\" up 220%. The press frames it as a Gen X and Boomer trend, which matches our planning homeowners aged 30 to 65.\n- **Evidence:** Reported 8 Dec by The Thursday Times, Country & Townhouse and Yahoo Lifestyle. Pinterest is running a Predicts 2027 webinar on 10 Dec. I could not find the report on Pinterest's own newsroom yet, so check the figures there before quoting them.\n- **How we use it:**\n  - **Reach:** \"The hotel bathroom you keep thinking about, at home.\" Use slow close-ups of a rain shower, a heated towel rail, a demister mirror and a folded towel.\n  - **Enquiry:** A Budget Ladder spin-off: \"Hotel bathroom at £8k, £15k and £30k\", designed in the studio. Hero pieces include the Dell LED Mirror Demister Round 600 mm (£263.84) and the Jaquar walk-in shower screen (£1,162).\n  - This also suits the guest season: \"Your Christmas guests will use it too.\"\n- **Brand fit:** 88. It fits the wellness and spa seeker audience.\n- **Momentum:** New this week and rising.\n- **Lifespan:** Months on Pinterest. 2 to 4 weeks as a news hook.\n- **Sources:** Thursday Times, Country & Townhouse, Yahoo Lifestyle, Pinterest Business Community\n\n### 3. \"Ancient Abodes\": patina, raw plaster, exposed stone (Pinterest Predicts 2027)\n- **Platforms:** Pinterest, Instagram\n- **Kind:** Material aesthetic\n- **What it is:** Finishes that look aged and lived-in. Pinterest's figures: \"rust patina\" searches up 320%, saves of verdigris lighting up 110%. Brass is meant to wear, and plaster and stone are left raw.\n- **Evidence:** Reported 8 Dec, same sources as trend 2. UK bathroom forecasts back the wider direction: Homebuilding (updated 30 Nov) says bathrooms are becoming \"living rooms\" with antique furniture, and Homes & Gardens (Oct 2026) highlights mixed metals and antique-style fittings.\n- **How we use it:**\n  - **Reach:** A Material & Mood macro Reel: stone, brass and water, with slow moves and no talking. Text on screen: \"Materials that get better with age.\"\n  - **Save bait:** A \"This vs that\" carousel: polished brass or brushed brass, honed stone or polished stone.\n  - **Product moment:** The Artize Stone Counter Top Basin, Bottocino Classico Beige (£1,243).\n- **Brand fit:** 80. Our warm stone and gold finishes match. Only say a finish \"patinas\" if the product specification says so.\n- **Momentum:** Rising.\n- **Lifespan:** Long on Pinterest. 2 to 3 weeks as a hook.\n- **Sources:** Thursday Times, Homebuilding, Homes & Gardens\n\n### 4. 2027 bathroom forecasts: the bathroom becomes a room\n- **Platforms:** Instagram carousels, YouTube, Pinterest, Facebook\n- **Kind:** Seasonal content trend (forecast season)\n- **What it is:** UK forecasts agree on a few things:\n  - Bathrooms furnished like living rooms\n  - Zones within the room\n  - A step up in home spa features\n  - Fluting used as an accent rather than everywhere\n  - More colour in sanitaryware\n  - Gloss mixed with matte\n  - Low-wattage towel warmers\n- **Evidence:** Homebuilding's list of eight trends, updated 30 Nov 2026, quotes Ripples, VitrA, Calypso and The Radiator Centre. The Homes & Gardens and Domino/NKBA 2027 reports are older but still being read.\n- **How we use it:**\n  - **Save bait:** \"2027 bathroom trends worth building (and two to skip).\" A carousel where each trend is shown as a studio render. This is new content, not borrowed images.\n  - **YouTube:** A Short, plus a section in the monthly long-form video.\n  - **Enquiry:** \"Pick the 2027 look you like. See it in your own room, free.\"\n- **Brand fit:** 85\n- **Momentum:** Steady and high. Forecast searches peak from December into January.\n- **Lifespan:** Through January.\n- **Note:** Forecasts disagree. Homebuilding says warm reds are replacing cool teals, while Pantone has gone aqua. Present them as choices and let the studio show both.\n- **Sources:** Homebuilding, Homes & Gardens, Domino\n\n### 5. \"What does a bathroom actually cost?\" (the cost-gap story)\n- **Platforms:** Facebook, Instagram, TikTok, YouTube\n- **Kind:** News hook and conversation\n- **What it is:** A Mira Showers survey of 1,000 UK adults, reported 5 Dec by PAD Magazine, found:\n  - People would pay about £4,300 for a full renovation and think it costs about £4,900.\n  - Mira's own expert puts a refresh at around £5,000 and a full remodel at £7,500 to £15,000, plus 10 to 15% contingency.\n- **Evidence:** PAD Magazine, 5 Dec 2026. 2026 cost guides give similar ranges.\n- **How we use it:**\n  - **Reach:** A Guess the Price hook. \"Most people think a bathroom costs under £5,000. Here's what £5k, £15k and £50k actually look like.\" Then a Budget Ladder in the studio.\n  - **Enquiry:** \"Stop guessing. Set your budget and see it priced to the pound, VAT included.\" This also fits the [COST] lead magnet: comment COST and we DM the budget tiers.\n  - Credit the survey as Mira's. Use only our own prices for our rooms.\n- **Brand fit:** 92. It is the brand's main point of difference.\n- **Momentum:** A fresh hook, and cost is a constant pain for this audience.\n- **Lifespan:** Hook lasts 2 to 3 weeks. The angle is evergreen and very strong in January.\n- **Sources:** PAD Magazine, Best Builders cost index\n\n### 6. \"Dear Santa, I'm a size…\" and \"Christmas list\" wishlist Reels\n- **Platforms:** Instagram Reels, TikTok, Facebook Reels\n- **Kind:** Format and meme\n- **What it is:** A wishlist joke that opens \"Dear Santa, I'm a size…\" and ends on something that doesn't come in sizes. A related format opens \"idk what to get you for Christmas\" and shows a quiet product wishlist.\n- **Evidence:** Later added \"Dear Santa\" on 20 Nov and \"Christmas list\" on 4 Dec. NewEngen listed \"Dear Santa\" in its 4 Dec update. \"Last Christmas (Instrumental)\" was in Virlo's top five Reels sounds for the week to 8–9 Dec.\n- **How we use it:**\n  - **Reach:** \"Dear Santa, I'm a 2.4 by 1.8 metre bathroom. I'd like a walk-in shower, a walnut vanity and a mirror that doesn't fog.\" Then cut to the studio render of exactly that, priced. Hero piece: the Onsen Vanity Unit 2D W.120, Light Walnut (£950).\n  - **Enquiry:** End card: \"Santa's busy. The studio isn't. Design yours free.\" Keep it warm and quiet, not shouty.\n  - **Audio:** Use original audio or a sound from Meta's licensed library. Do not use the Wham! track.\n- **Brand fit:** 75\n- **Momentum:** Peaking.\n- **Lifespan:** Ends around 24 Dec.\n- **Sources:** Later, NewEngen, Virlo\n\n### 7. \"5 Stages of…\" relatable stage Reels\n- **Platforms:** Instagram, TikTok, Facebook\n- **Kind:** Format\n- **What it is:** Five numbered clips that move from confident to chaotic around a familiar role. Most versions use original audio, which every account type can use.\n- **Evidence:** NewEngen listed it in its 4 Dec update, with service businesses showing \"the stages of working with them\".\n- **How we use it:** \"The 5 stages of renovating a bathroom with three different companies\":\n  1. Excited\n  2. Three quotes\n  3. The bath arrives three weeks before the taps\n  4. The fitter has a different drawing\n  5. Calm, because one team did it\n\n  This fits the existing series *The Bath Arrived Three Weeks Before the Taps*.\n  - **Enquiry:** The last stage shows the studio. CTA: \"Start your design.\"\n  - **Fitter's Eye spin-off:** \"5 stages of delivery day.\"\n- **Brand fit:** 82. The humour is aimed at the process, never at customers.\n- **Momentum:** Steady.\n- **Lifespan:** 2 to 4 weeks.\n- **Sources:** NewEngen\n\n### 8. Year-end recap: the \"2026 Wrapped\" carousel and the month-by-month Reel\n- **Platforms:** Instagram carousels, Facebook, TikTok\n- **Kind:** Seasonal format\n- **What it is:**\n  - A Spotify Wrapped-style carousel of the year's stats (top product as \"top artist\", busiest day, and so on).\n  - The \"I feel like I haven't done much this year\" Reel: one clip per month. Its usual audio is Harry Styles's \"Coming Up Roses\", which is licensed.\n- **Evidence:** NewEngen (4 Dec) and Later (added 20 Nov). Spotify said on 30 Nov that Wrapped \"drops soon\", and outlets expected it on 2 Dec. That date is not confirmed.\n- **How we use it:**\n  - **Reach:** \"Bespoke Bathrooms, Wrapped.\" Most-chosen style in the studio, most-picked metal finish, most-requested budget band.\n  - **Proof and People:** A fitters' year, with one fitted room per month, shown only with written consent.\n  - **Use real studio and order data only.** Where we don't have it, use placeholders: [ADD: most-chosen studio style 2026], [ADD: most-picked finish]. Do not estimate.\n- **Brand fit:** 70. It depends entirely on real data.\n- **Momentum:** Peaking now.\n- **Lifespan:** Until about 2 Jan.\n- **Sources:** NewEngen, Later, Official Charts / Scotsman (Wrapped timing)\n\n### 9. Payoff first, then \"comment a word\" (format behaviour)\n- **Platforms:** Instagram Reels (strongest), TikTok\n- **Kind:** Format and algorithm behaviour\n- **What it is:**\n  - Lightreel's 28 Nov to 5 Dec report: Reels that show the finished result first are beating slow set-ups.\n  - Prompts like \"comment a word\" (keyword in the comments, link sent by DM) are common.\n  - Instagram content is built for saves, shares and DMs.\n  - \"Narrow identity\" hooks beat broad inspiration.\n  - A separate December report says almost 45% of recommended Reels are under a day old. Treat that as one tracker's claim.\n- **How we use it:** This is the structure for every lead-gen Reel this fortnight:\n  1. Open on the finished render or room.\n  2. Use a narrow hook, for example \"For anyone with a 1.7 m bathroom and no window\".\n  3. End with \"Comment DESIGN and we'll send the studio link.\" This feeds the *Your Bathroom, Redesigned* series.\n  - Post when the audience is active. A Reel that doesn't take off on its first day rarely recovers.\n- **Brand fit:** 90\n- **Momentum:** Steady.\n- **Lifespan:** Evergreen right now.\n- **Sources:** Lightreel, Market Research Media, Later\n\n### Watched but dropped or kept as optional\n- **\"My coffee sounded weird this morning\"** (Later, 27 Nov; NewEngen, 4 Dec). A sound-sync gag: a running tap could \"play\" a carol, and turning it off stops it. It is optional at brand fit 60. It only works with our own recording of a public-domain carol (for example \"Deck the Halls\"). The Wham! version isn't safe for us. It ends on Christmas Eve.\n- **\"I'm With You\" slow-motion moment** (NewEngen; Virlo, week of 7 Dec). A calm fitter in the middle of delivery-day chaos could work, but the audio is licensed. Low priority, fit 50.\n- **Dropped:** Panem, My Moon My Man, Kung Fu bottle stack, the girl's version of GTA6, and mirror-selfie trends. They are either off-brand or rely on licensed music. The bathroom swearing trend (Oct) is dropped: it involves children and doesn't fit the brand.\n\n---\n\n## Moments in the window\n\n| Date | Moment | Use |\n|---|---|---|\n| Tue 1 Dec (still live) | Pantone names Aqua Splash | Trend 1 |\n| Tue 8 Dec (still live) | Pinterest Predicts 2027 reported | Trends 2 and 3 |\n| Thu 10 Dec | Pinterest Predicts 2027 webinar | Watch it and confirm the official list and figures |\n| Fri 18 Dec | Royal Mail 2nd class last posting date (YEP; check Royal Mail's live page) | Wishlist and gift tone peaks around here |\n| Mon 21 Dec | Winter solstice, the shortest day (calendar fact) | \"Dark mornings\" post on lighting, demister mirrors and warmth. Drench names \"lightscaping\" as a 2027 trend |\n| Mon 21 Dec | Royal Mail 1st class last posting date (YEP) | |\n| Thu 24 to Sat 26 Dec | Christmas Eve, Christmas Day, Boxing Day | Guest bathroom and Room Service angle. Avoid sale language around Boxing Day sales |\n| Mon 28 Dec | Substitute bank holiday (England and Wales; Boxing Day falls on a Saturday) | Quiet scrolling time. \"Design it over the holidays\" |\n| Thu 31 Dec and Fri 1 Jan | Hogmanay and New Year's Day | \"The year you finally do the bathroom.\" Lead with the 3D studio |\n| Early Jan | Planning season for spring renovations | Cost content (trend 5) and the planning checklist |\n\n[ADD: our fitting team's holiday closure dates and January lead times], so posts don't promise dates we can't meet.\n\n---\n\n## What is working for comparable brands\nThe evidence here is thinner than for the trends. I could not check how specific rival posts performed.\n- **Victorian Plumbing:** Mixes celebrity ads (Peter Crouch) with a TikTok creator stunt in November 2026 (\"Big John\" crowning the UK's hardest-water hotspot). It gets heavy reach from customer before-and-after posts under its hashtag, though those also surface complaints about delivery and products. **Lesson:** customer reveals carry reach, and delivery pain is a live public complaint. That supports our \"one order, one delivery plan\" message.\n- **Bathroom retailers in the trade press:** Ripples, VitrA, Calypso, The Radiator Centre and Royal Bathrooms are quoted in Homebuilding's 2027 piece and the 3 Dec Aqua Splash coverage. **Lesson:** reacting fast to news with expert tips gets press pick-up. We could offer a designer quote on Aqua Splash or 2027 trends to UK interiors writers this week.\n- **Format signals across interiors accounts:** Home content is saved \"as a planning reference\" (Urban Splatter, Nov 2026). Carousels that go before, then process, then after are recommended for saves. Polished, sensory Reels and organisation and restock content are strong, but restock content is drawing criticism for waste. **Lesson:** show longevity and quality materials, not hauls.\n- **Not copying:** Celebrity ads and stunts don't fit our calm, quietly premium voice. Our version is the designer and the studio on screen.\n\n---\n\n## Lead-gen angles (the enquiry half of the plan)\n1. **Aqua Splash in your room:** \"Comment AQUA for the studio link. Try the colour of 2027 before a single tile is ordered.\"\n2. **The cost gap:** \"Most people guess under £5k. See your real number, priced to the pound, VAT included.\" Use it with the [COST] budget-tier lead magnet.\n3. **Hotel bathroom Budget Ladder:** £8k, £15k and £30k versions of a Room Service bathroom, each with a studio CTA.\n4. **Dear Santa wishlist Reel:** Ends on \"Design it free in the studio.\"\n5. **Design over Christmas, fit in spring:** For the 28 Dec to early January window. \"Use the quiet days to design it. A designer confirms stock and lead times before you pay anything.\"\n6. **Your Bathroom, Redesigned, holiday edition:** Followers send a photo of the bathroom their guests will use, and we redesign it on camera. The CTA is \"Comment DESIGN\". Only show homes with written consent.\n7. **Planning checklist via comment-to-DM:** Keyword PLAN, paired with the 5 Stages Reel.\n\n---\n\n## Watch-outs\n- **Music licensing:** \"Last Christmas\", \"Coming Up Roses\", \"I'm With You\", \"Flower In A Hurricane\" and \"My Moon My Man\" are commercial tracks. Business accounts should use original audio, voiceover or Meta's licensed library. Later notes that \"original audio\" sounds aren't necessarily royalty-free, so paid ads must use library sounds.\n- **Pinterest figures:** These are Pinterest's own numbers as reported by the press. Credit them as \"Pinterest Predicts 2027 data\" and check them against Pinterest's newsroom or the 10 Dec webinar before using them in captions.\n- **Pantone:** Use the name descriptively. Don't imply a partnership, and don't say a product \"is Aqua Splash\" unless it has been colour-matched. Call it \"close to\" or \"inspired by\".\n- **Conflicting forecasts:** Homebuilding says teals are giving way to warm reds, while Pantone has gone aqua. Don't declare a winner.\n- **Third-party cost figures:** The Mira numbers belong to Mira. Our prices must match the website and include VAT. Don't present outside estimates as our quotes.\n- **Wrapped and recap posts:** Use real data only. No invented counts, \"most popular\" claims or customer numbers.\n- **Consent:** Don't show customers' homes or faces without written permission. That includes follower-submitted photos.\n- **Christmas sensitivity:** Money is tight for many people in December. Stay away from guilt (\"your guests will judge your bathroom\") and from discount language around Boxing Day.\n- **Overconsumption backlash:** Restock and haul formats are getting criticism. Talk about longevity and buying once.\n- **Lead times over the holidays:** Don't suggest a fitting date before Christmas without confirmation.\n- **Data quality:** The Reels and TikTok audio rankings come from third-party trackers that disagree. Confirm in-app before naming a sound.\n\n---\n\n## Sources\n- [Later: Instagram Reels trends (updated weekly)](https://later.com/blog/instagram-reels-trends/)\n- [NewEngen: Instagram trends, December 2026](https://newengen.com/insights/instagram-trends/)\n- [NewEngen: TikTok trends, December 2026](https://newengen.com/insights/tiktok-trends/)\n- [Virlo: What's trending on TikTok this week](https://virlo.ai/trending-on-tiktok-this-week)\n- [Virlo: Trending songs on Instagram, December 2026](https://virlo.ai/data/trending-songs-on-instagram)\n- [SocialBee: Trending Instagram songs this week](https://socialbee.com/blog/trending-instagram-songs-this-week/)\n- [Lightreel: Viral UGC trends, weekly report](https://lightreel.ai/blogs/viral-ugc-trends)\n- [Market Research Media: Instagram digital trends, December 2026](https://marketresearchmedia.com/instagram-digital-trends-december-2026/)\n- [Tubefilter: YouTube annual recap 2026](https://www.tubefilter.com/2026/12/01/youtube-annual-recap-2026/)\n- [Dezeen: Pantone Colour of the Year 2027, Aqua Splash](https://www.dezeen.com/?p=2390397)\n- [Creative Boom: Pantone names Aqua Splash](https://www.creativeboom.com/news/pantones-colour-of-the-year-for-2027/)\n- [Wallpaper: Pantone Colour of the Year 2027](https://wallpaper.com/design-interiors/pantone-colour-of-the-year-2027)\n- [TechFinancials: UK interiors experts on using Aqua Splash](https://techfinancials.co.za/2026/12/03/uk-interiors-experts-share-tips-on-how-to-use-pantones-aqua-splash-in-uk-homes/)\n- [Builder Online: Meet Aqua Splash](https://www.builderonline.com/design/consumer-trends/meet-aqua-splash-pantones-2027-color-of-the-year/)\n- [Livingetc: Pantone Color of the Year 2027](https://livingetc.com/news/pantone-color-of-the-year-2027)\n- [Domino: Pantone Color of the Year 2027](https://domino.com/style-shopping/pantone-color-of-the-year-2027)\n- [The Thursday Times: Pinterest's 2027 home trends](https://thursdaytimes.com/2026/12/08/life/home/pinterest-predicts-2027-home-trends-hotel-bedrooms-plaster/)\n- [Country & Townhouse: Pinterest Predicts 2027, all 21 trends](https://www.countryandtownhouse.com/style/pinterest-predicts-2027/)\n- [Yahoo Lifestyle: Pinterest's biggest home trends for 2027](https://www.yahoo.com/lifestyle/food-drink/articles/pinterest-just-revealed-biggest-home-110000514.html)\n- [Pinterest Business Community: Predicts 2027 webinar, 10 December](https://community.pinterest.biz/t/rsvp-now-for-the-pinterest-predicts-2027-december-10th-webinar/53661)\n- [Homebuilding: 8 bathroom trends for 2027](https://www.homebuilding.co.uk/ideas/bathroom-trends)\n- [Homes & Gardens: Bathroom trends 2027](https://www.homesandgardens.com/uk/decor/bathrooms/bathroom-trends-2027)\n- [Domino: NKBA 2027 bath trends](https://www.domino.com/design-by-room/nkba-2027-bath-trends-report/)\n- [Drench: Bathroom trends](https://www.drench.co.uk/blog/interior-inspiration/bathroom-trends) (seen in search results only; the page blocked direct reading)\n- [PAD Magazine: Mira Showers research, £4,300 average](https://www.padmagazine.co.uk/property-renovation-refurbishment/mira-showers-research-finds-brits-would-spend-4300-on-average-on-a-bathroom-renovation/)\n- [Best Builders: Bathroom cost index 2026](https://www.bestbuilders.co.uk/costs/bathrooms-cost-index-2026)\n- [Yorkshire Evening Post: Royal Mail Christmas posting dates 2026](https://www.yorkshireeveningpost.co.uk/business/consumer/royal-mail-christmas-posting-dates-2026-uk-international-deadlines-9346915)\n- [Royal Mail: Last posting dates](https://www.royalmail.com/christmas/last-posting-dates)\n- [Official Charts: Spotify Wrapped 2026 release date](https://www.officialcharts.com/chart-news/spotify-wrapped-2026-release-date/)\n- [Scotsman: When does Spotify Wrapped 2026 come out](https://www.scotsman.com/arts-and-culture/music/when-does-spotify-wrapped-2026-come-out-likely-release-date-tracking-9378628)\n- [KBBFocus: Victorian Plumbing recruits TikTok star](https://kbbfocus.com/news/6649-victorian-plumbing-recruits-tiktok-star-to-crown-uks-hardest-water-hotspot)\n- [TikTok: #victorianplumbing](https://www.tiktok.com/tag/victorianplumbing)\n- [Urban Splatter: Building a home-tour carousel worth saving](https://www.urbansplatter.com/2026/11/how-to-build-an-instagram-home-tour-carousel-worth-saving-and-sending/)"
+}
