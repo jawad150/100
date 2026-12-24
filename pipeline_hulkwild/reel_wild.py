@@ -43,7 +43,7 @@ def on(k, i):
 
 END_T = on('7', 1) - 0.45
 DUR = round(VS['7'] + VD['7'] + 2.4, 2)
-TR = 0.62                                              # transition length
+TR = 0.9                                               # transition length
 
 # scene cut times (the middle of each transition)
 CUTS = [0.0, on('1', 2) - 0.25, VS['2'] - 0.25, VS['3'] - 0.25, on('3', 2) - 0.2, VS['5'] - 0.25, VS['6'] - 0.25,
@@ -207,8 +207,11 @@ def phone_quad(img):
     m = (lab == i).astype(np.uint8)
     cs, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
     hull = cv2.convexHull(max(cs, key=cv2.contourArea))
-    (cx, cy), (rw, rh), ang = cv2.minAreaRect(hull)
-    box = cv2.boxPoints(((cx, cy), (rw, rh), ang))
+    for e in np.linspace(0.005, 0.08, 60):                # the glass as a true 4-corner perspective quad
+        ap = cv2.approxPolyDP(hull, e * cv2.arcLength(hull, True), True)
+        if len(ap) == 4:
+            break
+    box = ap.reshape(-1, 2).astype(np.float32)
     box = box[np.argsort(box[:, 1])]
     top = box[:2][np.argsort(box[:2, 0])]
     bot = box[2:][np.argsort(box[2:, 0])]
@@ -264,7 +267,7 @@ def make_phone_states():
         ui = post_ui(st)
         uh, uw = ui.shape[:2]
         c = quad.mean(0)
-        q = (c + (quad - c) * 1.03).astype(np.float32)
+        q = (c + (quad - c) * 1.045).astype(np.float32)
         M = cv2.getPerspectiveTransform(np.float32([(0, 0), (uw, 0), (uw, uh), (0, uh)]), q)
         warped = cv2.warpPerspective(ui, M, (base.shape[1], base.shape[0]), flags=cv2.INTER_AREA, borderMode=cv2.BORDER_REPLICATE)
         a = base * (1 - glass[..., None]) + warped * 0.93 * glass[..., None]
@@ -351,10 +354,15 @@ def quad3(x0, x1, y0, y1, z0, z1):
     return np.float32([(x0, y0, z0), (x1, y0, z1), (x1, y1, z1), (x0, y1, z0)])
 
 
+def smooth(x):
+    x = float(np.clip(x, 0, 1))
+    return 4 * x ** 3 if x < 0.5 else 1 - (-2 * x + 2) ** 3 / 2
+
+
 def transition(kind, A, B, p):
-    pe = ease(p)
+    pe = smooth(p)
     out = BACK.copy()
-    pull = 260 * math.sin(math.pi * p)                    # the camera eases back mid-move
+    pull = 180 * math.sin(math.pi * pe)                   # the camera eases back mid-move
     hw, hh = W / 2, H / 2
     if kind in ('cube_l', 'cube_r'):
         sgn = 1 if kind == 'cube_l' else -1
@@ -391,11 +399,13 @@ def transition(kind, A, B, p):
             pts[:, 2] += pull
             draw_face(out, B, pts, 0.5 + 0.5 * pe)
     elif kind == 'door':
-        out = B * (0.6 + 0.4 * pe)
+        out = B * (0.65 + 0.35 * pe)
         c = np.float32([-hw, 0, 0])
-        pts = roty(quad3(-hw, hw, -hh, hh, 0, 0), -pe * math.radians(105), c)
-        if pe < 0.98:
-            draw_face(out, A, pts, 1 - 0.4 * pe)
+        pts = roty(quad3(-hw, hw, -hh, hh, 0, 0), -pe * math.radians(100), c)
+        door = out.copy()
+        draw_face(door, A, pts, 1 - 0.4 * pe)
+        k = 1 - smooth(win(p, 0.8, 1.0))                  # the door fades as it closes the gap, no pop
+        out = out * (1 - k) + door * k
     elif kind == 'zoom':
         za = 1 + 3.0 * pe ** 2
         Ma = cv2.getRotationMatrix2D((W * 0.47, H * 0.56), 0, za)
@@ -652,14 +662,14 @@ def frame(t):
             pass
         # documentary overlays
         title(a, t)
-        lower_third(a, t, CUTS[1] + 0.4, CUTS[2] - 0.35, 'THE SMALL BUSINESS OWNER', 'Proprietor exhaustus')
-        timecode(a, t, CUTS[2] + 0.3, CUTS[3] - 0.3, '06:00  ·  THE HIGH STREET')
-        timecode(a, t, CUTS[3] + 0.3, CUTS[5] - 0.3, '23:07  ·  THE NEST')
+        lower_third(a, t, CUTS[1] + TR / 2 + 0.1, CUTS[2] - TR / 2 - 0.05, 'THE SMALL BUSINESS OWNER', 'Proprietor exhaustus')
+        timecode(a, t, CUTS[2] + TR / 2, CUTS[3] - TR / 2, '06:00  ·  THE HIGH STREET')
+        timecode(a, t, CUTS[3] + TR / 2, CUTS[5] - TR / 2, '23:07  ·  THE NEST')
         results_overlay(a, t)
-        lower_third(a, t, CUTS[5] + 0.4, CUTS[6] - 0.35, 'THE RIVAL', 'Competitor adaptus')
+        lower_third(a, t, CUTS[5] + TR / 2 + 0.1, CUTS[6] - TR / 2 - 0.05, 'THE RIVAL', 'Competitor adaptus')
         if M is not None and i == 6:
             fix_overlay(a, t, M)
-        lower_third(a, t, CUTS[7] + 0.4, END_T - 0.1, 'THE OWNER, THRIVING', 'Proprietor relaxus')
+        lower_third(a, t, CUTS[7] + TR / 2 + 0.1, END_T - 0.15, 'THE OWNER, THRIVING', 'Proprietor relaxus')
         caption(a, t)
     rr = np.hypot(_xx / W - 0.5, (_yy / H - 0.5) * 0.9)
     a = a * (1 - 0.32 * np.clip(rr * 1.6 - 0.35, 0, 1) ** 1.5)[..., None]
@@ -668,12 +678,27 @@ def frame(t):
     return np.clip(a, 0, 1)
 
 
+def in_motion(t):
+    if any(c - TR / 2 - 0.02 <= t < c + TR / 2 + 0.02 for c in CUTS[1:8]):
+        return True
+    return END_T - 0.1 <= t < END_T + 0.95
+
+
+def frame_mb(t, n=4):
+    if not in_motion(t):
+        return frame(t)
+    acc = np.zeros((H, W, 3), np.float32)
+    for k in range(n):
+        acc += frame(t + (k - (n - 1) / 2) / (n * FPS))
+    return acc / n
+
+
 def main():
     if len(sys.argv) > 2 and sys.argv[1] == 'still':
         for ts in sys.argv[2:]:
             tt = float(ts)
             p = f'{SCRATCH}/wild_{tt:05.2f}.jpg'
-            Image.fromarray((frame(tt) * 255).astype(np.uint8)).save(p, quality=88)
+            Image.fromarray((frame_mb(tt) * 255).astype(np.uint8)).save(p, quality=88)
             print(p)
         return
     print('timeline', VS, 'cuts', [round(c, 2) for c in CUTS], 'DUR', DUR)
@@ -686,7 +711,7 @@ def main():
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     n = int(DUR * FPS)
     for f in range(n):
-        p.stdin.write((frame(f / FPS) * 255).astype(np.uint8).tobytes())
+        p.stdin.write((frame_mb(f / FPS) * 255).astype(np.uint8).tobytes())
         if f % 150 == 0:
             print('frame', f, '/', n, flush=True)
     p.stdin.close()
