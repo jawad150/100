@@ -43,12 +43,12 @@ def on(k, i):
 
 END_T = on('7', 1) - 0.45
 DUR = round(VS['7'] + VD['7'] + 2.4, 2)
-TR = 0.9                                               # transition length
+TR = 0.7                                               # transition length
 
 # scene cut times (the middle of each transition)
 CUTS = [0.0, on('1', 2) - 0.25, VS['2'] - 0.25, VS['3'] - 0.25, on('3', 2) - 0.2, VS['5'] - 0.25, VS['6'] - 0.25,
         VS['7'] - 0.25, END_T]
-KINDS = ['cube_l', 'flip', 'cube_d', 'zoom', 'door', 'cube_r', 'flip', 'fold']
+KINDS = ['zoom_mix', 'push_l', 'push_d', 'zoom_mix', 'whip', 'push_l', 'zoom_mix', 'fold']
 
 
 def ease(x):
@@ -276,6 +276,9 @@ def make_phone_states():
 
 
 PHONE = make_phone_states()
+_q, _ = phone_quad(SRC['s4_phone'])
+PHONE_TILT = -float(np.degrees(np.mean([math.atan2(_q[3][0] - _q[0][0], _q[3][1] - _q[0][1]),
+                                         math.atan2(_q[2][0] - _q[1][0], _q[2][1] - _q[1][1])])))
 
 
 # ------------------------------------------------------------------ scenes: source and a slow long-lens drift
@@ -285,7 +288,7 @@ SCENES = [
     ('character', (950, 1000, 1.0), (960, 960, 1.07)),
     ('s2_dawn_door', (1020, 1000, 1.02), (1060, 980, 1.10)),
     ('s3_laptop', (1000, 1000, 1.0), (1000, 900, 1.12)),
-    ('s4_phone', (1230, 1050, 1.30), (1290, 1070, 1.48)),
+    ('s4_phone', (1290, 1075, 1.45), (1290, 1075, 1.58)),
     ('s5_rival', (500, 1000, 1.25), (580, 980, 1.30)),
     ('s6_serving', (1160, 1000, 1.0), (1180, 1020, 1.06)),
     ('s7_proud', (960, 1000, 1.0), (960, 960, 1.07)),
@@ -306,7 +309,11 @@ def scene_img(i, t):
         src = SRC[name]
     w, h = 1125 / z, 2000 / z
     s = H / h
-    M = np.float32([[s, 0, W / 2 - s * cx], [0, s, H / 2 - s * cy]])
+    if name == 's4_phone':
+        M = cv2.getRotationMatrix2D((cx, cy), PHONE_TILT, s).astype(np.float32)
+        M[:, 2] += np.float32([W / 2 - cx, H / 2 - cy])
+    else:
+        M = np.float32([[s, 0, W / 2 - s * cx], [0, s, H / 2 - s * cy]])
     out = cv2.warpAffine(src, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
     return out, M
 
@@ -359,65 +366,47 @@ def smooth(x):
     return 4 * x ** 3 if x < 0.5 else 1 - (-2 * x + 2) ** 3 / 2
 
 
+def zoomed(img, z, cx=W / 2, cy=H / 2):
+    M = cv2.getRotationMatrix2D((cx, cy), 0, z)
+    return cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+
+
 def transition(kind, A, B, p):
     pe = smooth(p)
-    out = BACK.copy()
-    pull = 180 * math.sin(math.pi * pe)                   # the camera eases back mid-move
-    hw, hh = W / 2, H / 2
-    if kind in ('cube_l', 'cube_r'):
-        sgn = 1 if kind == 'cube_l' else -1
-        c = np.float32([0, 0, hw])
-        a = -sgn * pe * math.pi / 2
-        fa = roty(quad3(-hw, hw, -hh, hh, 0, 0), a, c)
-        if sgn == 1:
-            fb = roty(np.float32([(hw, -hh, 0), (hw, -hh, W), (hw, hh, W), (hw, hh, 0)]), a, c)
+    if kind in ('push_l', 'push_d', 'whip'):
+        pe = 0.5 - 0.5 * math.cos(math.pi * p)             # a gentle sine ease: no sudden speed
+        horiz = kind != 'push_d'
+        L = W if horiz else H
+        off = int(round(pe * L))
+        out = np.empty_like(A)
+        if horiz:
+            pa = int(round(off * 0.85))                     # the old photo moves a little slower: depth
+            out[:, :W - pa] = A[:, pa:]
+            out[:, W - pa:] = A[:, :pa] if pa else out[:, W - pa:]
+            out[:, W - off:] = B[:, :off] if off else out[:, W - off:]
+            edge = W - off
         else:
-            fb = roty(np.float32([(-hw, -hh, W), (-hw, -hh, 0), (-hw, hh, 0), (-hw, hh, W)]), a, c)
-        fa[:, 2] += pull
-        fb[:, 2] += pull
-        faces = sorted([(fa, A, 1 - 0.45 * pe), (fb, B, 0.55 + 0.45 * pe)], key=lambda f: -f[0][:, 2].mean())
-        for pts, img, sh in faces:
-            draw_face(out, img, pts, sh)
-    elif kind == 'cube_d':
-        c = np.float32([0, 0, hh])
-        a = pe * math.pi / 2
-        fa = rotx(quad3(-hw, hw, -hh, hh, 0, 0), a, c)
-        fb = rotx(np.float32([(-hw, -hh, H), (hw, -hh, H), (hw, -hh, 0), (-hw, -hh, 0)]), a, c)
-        fa[:, 2] += pull
-        fb[:, 2] += pull
-        faces = sorted([(fa, A, 1 - 0.5 * pe), (fb, B, 0.5 + 0.5 * pe)], key=lambda f: -f[0][:, 2].mean())
-        for pts, img, sh in faces:
-            draw_face(out, img, pts, sh)
-    elif kind == 'flip':
-        c = np.float32([0, 0, 0])
-        if p < 0.5:
-            pts = roty(quad3(-hw, hw, -hh, hh, 0, 0), pe * math.pi, c)
-            pts[:, 2] += pull
-            draw_face(out, A, pts, 1 - 0.5 * pe)
+            pa = int(round(off * 0.85))
+            out[pa:] = A[:H - pa]
+            out[:off] = B[H - off:] if off else out[:off]
+            edge = off
+        if kind == 'whip':                                  # a fast whip pan with directional blur
+            v = math.sin(math.pi * p)
+            k = int(2 + 60 * v)
+            if k > 2:
+                out = cv2.blur(out, (k, 1))
         else:
-            pts = roty(quad3(-hw, hw, -hh, hh, 0, 0), (pe - 1) * math.pi, c)
-            pts[:, 2] += pull
-            draw_face(out, B, pts, 0.5 + 0.5 * pe)
-    elif kind == 'door':
-        out = B * (0.65 + 0.35 * pe)
-        c = np.float32([-hw, 0, 0])
-        pts = roty(quad3(-hw, hw, -hh, hh, 0, 0), -pe * math.radians(100), c)
-        door = out.copy()
-        draw_face(door, A, pts, 1 - 0.4 * pe)
-        k = 1 - smooth(win(p, 0.8, 1.0))                  # the door fades as it closes the gap, no pop
-        out = out * (1 - k) + door * k
-    elif kind == 'zoom':
-        za = 1 + 3.0 * pe ** 2
-        Ma = cv2.getRotationMatrix2D((W * 0.47, H * 0.56), 0, za)
-        a_ = cv2.warpAffine(A, Ma, (W, H), borderMode=cv2.BORDER_REFLECT)
-        glow = math.sin(math.pi * p)
-        zb = 1.35 - 0.35 * pe
-        Mb = cv2.getRotationMatrix2D((W / 2, H / 2), 0, zb)
-        b_ = cv2.warpAffine(B, Mb, (W, H), borderMode=cv2.BORDER_REFLECT)
-        k = ease(win(p, 0.35, 0.75))
-        out = a_ * (1 - k) + b_ * k
-        out = out * (1 - 0.6 * glow) + np.array([0.86, 0.9, 1.0], np.float32) * 0.6 * glow
-    return out
+            v = math.sin(math.pi * p)
+            k = int(1 + 6 * v)
+            if k > 2:
+                out = cv2.blur(out, (k, 1) if horiz else (1, k))
+        return out
+    if kind == 'zoom_mix':                                  # the old photo pushes in, the new one settles, quick clear blend
+        a_ = zoomed(A, 1 + 0.22 * pe)
+        b_ = zoomed(B, 1.14 - 0.14 * pe)
+        k = smooth(win(p, 0.15, 0.55))                      # fully the new photo before the halfway point
+        return a_ * (1 - k) + b_ * k
+    return B
 
 
 # ------------------------------------------------------------------ overlays
@@ -606,7 +595,7 @@ def results_overlay(a, t):
 
 # ------------------------------------------------------------------ the end card: the last shot folds into a 3D card
 def end_card(t, last):
-    p = ease(win(t, END_T - 0.1, END_T + 0.9))
+    p = smooth(win(t, END_T - 0.05, END_T + 0.75))
     out = BACK.copy()
     s = 1 - 0.46 * p
     ang = math.radians(16 * p)
@@ -679,12 +668,10 @@ def frame(t):
 
 
 def in_motion(t):
-    if any(c - TR / 2 - 0.02 <= t < c + TR / 2 + 0.02 for c in CUTS[1:8]):
-        return True
     return END_T - 0.1 <= t < END_T + 0.95
 
 
-def frame_mb(t, n=4):
+def frame_mb(t, n=3):
     if not in_motion(t):
         return frame(t)
     acc = np.zeros((H, W, 3), np.float32)
