@@ -1,0 +1,633 @@
+// Source content for the Christmas 2026 lead gen ad pack. build.mjs turns this into index.html and pack.md.
+
+// ---------- lines that repeat word for word in every prompt ----------
+export const LOOK =
+  "Looks like a frame from a British documentary drama: natural contrast, true skin tones, slightly underexposed, fine 16mm film grain, nothing retouched.";
+export const PAL_OLD = "Palette: tired peach beige #D3BFA3, limescale grey #B5B8B2, cold window light #C9D3D8.";
+export const PAL_NEW = "Palette: stone cream #D9CFBD, light walnut #B08A63, aged brass #A68A4F, one deep teal #174A5C accent.";
+export const LIGHT_OLD =
+  "Late December afternoon, about half past three. Weak blue-grey daylight from the frosted window on the left wall is the main light. One dim ceiling bulb adds a slightly yellow top light. Soft shadows fall to the right.";
+export const LIGHT_NEW =
+  "Late December afternoon, about half past three. The same weak blue-grey daylight comes from the frosted window on the left wall. The round backlit mirror on the right wall adds a low warm glow. Soft shadows fall to the right and the corners are allowed to go dark.";
+export const MAP =
+  "The room is small, about 2.2 metres wide and 2.8 metres deep, seen from the far end looking straight at the door. The door is centred in the far wall. The bath runs along the left wall under a frosted window. The basin and mirror are on the right wall, with the toilet between the basin and the door.";
+export const CLAIRE_WARDROBE =
+  "bottle green #1F4D3A lambswool jumper with a slightly stretched crew neck and a smudge of flour on the left cuff, dark blue jeans, thick red socks, no shoes, a creased gold tissue-paper Christmas crown";
+
+// ---------- storyboard ----------
+export const board = [
+  { id: "s1", t: "0 to 4s", name: "Caught", vo: "You're hiding in the bathroom, aren't you?" },
+  { id: "s2", t: "4 to 8s", name: "The mince pie", vo: "Only door in the house that locks." },
+  { id: "s3", t: "8 to 12s", name: "The view", vo: "Five minutes' peace. And you spend it looking at this." },
+  { id: "s4", t: "12 to 15s", name: "The wipe", vo: "No voice. The squeak of a hand on glass." },
+  { id: "s5", t: "15 to 17s", name: "The last drip", vo: "Now imagine hiding in here." },
+  { id: "s6", t: "17 to 21s", name: "Screen to room", vo: "We'll design it in 3D first. Free, before you spend a penny." },
+  { id: "s7", t: "21 to 25s", name: "Peace", vo: "And right now, it's fifty per cent off." },
+  { id: "s8", t: "25 to 30s", name: "The queue", vo: "Next Christmas, hide somewhere better." },
+];
+
+// ---------- research ----------
+export const research = [
+  {
+    find: "Curiosity hooks hit most often on TikTok this week (44.9%), POV set-ups 40.3%, relatable scenarios 36%. A plain before and after: 31.5%.",
+    use: "Open on a caught-in-the-act moment, and save the before and after for the middle.",
+    src: "Virlo, 24 Dec 2026",
+    url: "https://virlo.ai/trending-on-tiktok-this-week",
+  },
+  {
+    find: "About 1 in 3 viewers feel nothing at a Christmas ad. Among this year's top 10 it was 1 in 5, and Barbour's Wallace & Gromit film made 77% of viewers happy.",
+    use: "Go for a laugh of recognition. No sentimental reveal, no bow on a bath.",
+    src: "System1 figures reported by BannerTag, 22 Dec 2026",
+    url: "https://www.bannertag.com/christmas-ads-2026/",
+  },
+  {
+    find: "74% of 1,100 US adults said they prefer a human-made ad to an AI one.",
+    use: "If it looks like AI, it loses. Every prompt below is written for ordinary, slightly scruffy, real footage.",
+    src: "Ideally survey, Oct 2026, reported by BannerTag",
+    url: "https://www.bannertag.com/christmas-ads-2026/",
+  },
+  {
+    find: "Transformations work better with a reason than a label, and a hand crossing the lens on the beat is a proven way to hide the change.",
+    use: "She wipes a steamed-up mirror. Her hand is the mask, and the new room is behind it.",
+    src: "Lightreel, 12 to 19 Dec 2026",
+    url: "https://lightreel.ai/blogs/viral-ugc-trends",
+  },
+  {
+    find: "Before and after from exactly the same angle was the strongest home format in Volume's November data (14 accounts, median 14 times their usual reach).",
+    use: "Shot 1 and shot 7 share one camera position: same door, same window, new room.",
+    src: "Volume, 25 Nov 2026",
+    url: "https://tryvolume.app/working/home-and-real-estate.md",
+  },
+  {
+    find: "The hardest part of planning a bathroom, for 25% of UK renovators, is picturing the finished room.",
+    use: "Free 3D design comes before the price in the script. It removes the real worry.",
+    src: "2026 UK Houzz bathroom study, via KBB Focus",
+    url: "https://kbbfocus.com/news/6510-key-findings-from-the-2026-uk-houzz-bathroom-trends-study",
+  },
+];
+
+// ---------- voiceover ----------
+export const vo = [
+  { t: "0.6 to 3.2", line: "You're hiding in the bathroom, aren't you?", how: "Close and quiet, as if someone might hear. Tiny pause before \"aren't you\". Amused, not accusing." },
+  { t: "4.3 to 6.9", line: "Only door in the house that locks.", how: "Matter of fact. A fellow sufferer." },
+  { t: "8.2 to 11.8", line: "Five minutes' peace. And you spend it looking at this.", how: "Warm on the first half, then completely flat on \"this\"." },
+  { t: "12 to 15", line: "(silence)", how: "Let the tap, the steam and the squeak of the glass play." },
+  { t: "15.2 to 17", line: "Now imagine hiding in here.", how: "Slower. The first time the voice relaxes." },
+  { t: "17.3 to 21.4", line: "We'll design it in 3D first. Free, before you spend a penny.", how: "Say it straight. \"Spend a penny\" is the joke, so don't lean on it." },
+  { t: "21.8 to 24.6", line: "And right now, it's fifty per cent off.", how: "Calm, like good news shared across a table. No sales voice." },
+  { t: "27.4 to 29.6", line: "Next Christmas, hide somewhere better.", how: "A smile you can hear. Beat after \"Christmas\"." },
+];
+export const voClean = `You're hiding in the bathroom, aren't you?
+
+Only door in the house that locks.
+
+Five minutes' peace. And you spend it looking at this.
+
+Now imagine hiding in here.
+
+We'll design it in 3D first. Free, before you spend a penny.
+
+And right now, it's fifty per cent off.
+
+Next Christmas, hide somewhere better.`;
+export const voiceDesign =
+  "British woman in her late forties, soft neutral English accent with a trace of the North. Warm, dry and unhurried, speaking quietly and very close to the microphone, as if she is whispering through a door to a friend. Naturally a little husky, with small audible breaths. She sounds polite but is clearly enjoying herself. Not an announcer, not a radio advert, no sales energy.";
+export const hooks = [
+  { name: "A. Main hook", when: "Christmas Day", line: "You're hiding in the bathroom, aren't you?", pic: "Shot 1 as written." },
+  { name: "B. The queue", when: "Christmas Day", line: "Everyone's here. And there's one bathroom.", pic: "Open on 2 seconds of shot 8 (the queue), cut to shot 1 as the bolt slides across." },
+  { name: "C. The drip", when: "Christmas Day", line: "Quietest room in the house today. Look at the state of it.", pic: "Open on the dripping tap from shot 3, sound first, then shot 1." },
+  { name: "D. Day two", when: "26 to 31 December", line: "Day two. Still hiding in the bathroom?", pic: "Shot 1 again. Change the opening caption to \"Boxing Day, 3:34pm\". Everything else stays." },
+];
+export const voSwaps = [
+  { if: "50% off covers products only", line: "And right now, everything in it is fifty per cent off." },
+  { if: "50% off covers fitting only", line: "And right now, fitting is half price." },
+  { if: "50% is the maximum, not the standard", line: "And right now, it's up to fifty per cent off." },
+];
+
+// ---------- people ----------
+export const people = [
+  {
+    name: "Claire, the one who's hiding",
+    note: "She carries the ad, so take the most care here. Make the portrait first, choose one face, then use that image for every other prompt.",
+    prompts: [
+      {
+        title: "Face portrait",
+        meta: "Nano Banana Pro, 3:4, 1K, no references",
+        text: `Create a woman. Tight head-and-shoulders portrait, front-facing, 85mm, f/4, with a tired, quietly amused, neutral expression. Around 47 years old, a real British mum who has been on her feet since six this morning but still takes care of herself. White British, fair, warm-toned skin, grey-green eyes, natural brows slightly darker than her hair with a few stray hairs. Shoulder-length chestnut brown hair with a centimetre of grey at the parting, half pinned up in a tortoiseshell claw clip that is slipping, flyaways around the forehead, one strand stuck to her temple. A small gap between her two front teeth, just visible because her lips are slightly parted. Tiny plain gold hoop earrings. Maximum realism (skin and hair): faint forehead lines, the first crow's feet, faint under-eye hollows with slightly darker skin, enlarged pores on the nose and cheeks, uneven pigmentation, two small brown spots on the left cheekbone, light redness around the nostrils, a natural sheen on the forehead from a hot kitchen, fine peach fuzz along the jaw. Detailed irises with visible fibre texture, natural moisture, tiny visible vessels in the whites, a single window catchlight. Individual hair strands, eyebrow hairs and eyelashes are sharply visible. Her hair looks genuinely grown from the scalp, never painted or perfect. No obvious makeup, only slightly worn-off mascara. She wears a bottle green #1F4D3A lambswool jumper with a slightly stretched crew neck and some bobbling on the shoulder, and a creased gold tissue-paper Christmas crown sitting a little crooked. Soft daylight from a window on the left, gentle falloff across the right side of her face, plain warm grey wall slightly out of focus behind her. ${LOOK}`,
+      },
+      {
+        title: "Character sheet",
+        meta: "Nano Banana Pro, 16:9, 1K. Attach: face portrait",
+        text: `Use the attached portrait as the same woman. Make a character reference sheet on a plain light grey background in even, soft daylight. Six separate views with clear space between them. Top row, head and shoulders: front, three-quarter left, left profile. Bottom row, full body: front, three-quarter, back. She stands naturally with her weight on one leg and her arms loose, average build, about 1.65 metres tall. The same clothes in every view: ${CLAIRE_WARDROBE}. Visible pores and natural skin texture, unretouched. No text, no labels, no arrows, no props. ${LOOK}`,
+      },
+      {
+        title: "The four expressions she needs",
+        meta: "Nano Banana Pro, 1:1, 1K. Attach: face portrait",
+        text: `Use the attached portrait as the same woman, same green jumper and gold paper crown. Four separate head-and-shoulders photos in a two by two grid, plain light grey background, soft daylight from the left. Top left: head tipped back, eyes just opened and looking straight into the lens as if she has been caught, one corner of her mouth tight. Top right: frozen mid-bite with one cheek full, chin still, eyes slid to the side towards a noise. Bottom left: looking at something disappointing slightly below the lens, lips pressed together, one eyebrow a little higher. Bottom right: eyes closed, chewing slowly, whole face slack with relief, crown slipped down over one eyebrow. Small, believable expressions, nothing theatrical. Visible pores and natural skin texture, unretouched. No text. ${LOOK}`,
+      },
+    ],
+  },
+  {
+    name: "Mark, her husband",
+    note: "Only in shot 8, second in the queue.",
+    prompts: [
+      {
+        title: "Character sheet",
+        meta: "Nano Banana Pro, 16:9, 1K, no references",
+        text: `Character reference sheet of one man on a plain light grey background in even, soft daylight. Four separate views with clear space between them: head and shoulders front, head and shoulders three-quarter, full body front, full body three-quarter. Around 51 years old, Black British of Caribbean heritage, solid build with a soft middle, about 1.8 metres tall, a man who has cooked for eleven people today and is fine about it. Deep, rich brown skin, dark brown eyes. Short black hair greying at the sides with a slightly uneven hairline, a close greying beard with razor bumps along the neck edge. A small old scar through his left eyebrow with realistic healed texture. Reading glasses pushed up on his head. Maximum realism (skin, hair and beard): moderate forehead lines, crow's feet, deepening lines from nose to mouth, faint under-eye hollows with darker circles, visible pores, uneven pigmentation, natural sheen on the forehead and cheekbones. Beard hairs and eyebrow hairs are individually visible and look grown from the skin. Exposed correctly for deep brown skin so the highlights show natural sheen and the shadow side keeps detail. He wears a navy wool jumper with one small knitted robin on the chest, grey cords, moccasin slippers, a creased purple tissue-paper crown, and a damp checked tea towel over his left shoulder. No text or labels. ${LOOK}`,
+      },
+    ],
+  },
+  {
+    name: "Roy, her dad",
+    note: "Only in shot 8, first in the queue. His knock starts the last joke.",
+    prompts: [
+      {
+        title: "Character sheet",
+        meta: "Nano Banana Pro, 16:9, 1K, no references",
+        text: `Character reference sheet of one man on a plain light grey background in even, soft daylight. Four separate views with clear space between them: head and shoulders front, head and shoulders left profile, full body front, full body three-quarter. Around 78 years old, visibly aged with lots of natural wrinkles, but clearly a man who polishes his shoes and shaves every day. White British, pale skin with a pink flush across the cheeks, pale blue eyes with slightly yellowed whites, sparse grey eyebrows with a few long wiry hairs. Thin white hair combed over with a stubborn tuft at the crown. A small beige hearing aid behind his left ear. A slightly bent nose from an old break. Maximum realism (skin and hair): deep forehead lines, crosshatched crow's feet, heavy under-eye folds, deep creases from nose to mouth, loosened jowls, visible pores, scattered age spots on the temples and the backs of his hands, broken capillaries on the cheeks, thin crepey skin around the eyes, a tiny shaving nick on the chin. Individual hairs are visible and look grown from the scalp. He is about 1.7 metres tall, slightly stooped. He wears a mustard wool cardigan with leather buttons over a checked shirt, grey trousers, tartan slippers and a creased green tissue-paper crown. No text or labels. ${LOOK}`,
+      },
+    ],
+  },
+  {
+    name: "Pip, her son, and Biscuit, the dog",
+    note: "Only in shot 8, on the landing. Pip stays fully dressed and out of the bathroom. His voice (\"Mum?\") is heard through the door in shot 2.",
+    prompts: [
+      {
+        title: "Pip, character sheet",
+        meta: "Nano Banana Pro, 16:9, 1K, no references",
+        text: `Character reference sheet of one boy on a plain light grey background in even, soft daylight. Three separate views with clear space between them: head and shoulders front, full body front, sitting on the floor with his knees up. Eight years old, a child who has been promised a go on something and is still waiting. Mixed Black Caribbean and white British heritage, warm medium-brown skin, dark brown eyes, loose dark curls flattened on one side from the sofa. A missing upper milk tooth. Maximum realism (skin and hair): smooth but never plastic skin, fine pores on the nose, a natural flush on the cheeks, a few faint freckles, slightly chapped lips, soft downy hair at the temples, a trace of chocolate at the corner of his mouth. No makeup, no styling. His curls look genuinely grown from the scalp. He wears a baggy red knitted jumper with a simple reindeer on it, blue pyjama bottoms, odd socks, and a blue tissue-paper crown that is too big and rests on his ears. A plain, bored, ordinary child's expression. No text or labels. ${LOOK}`,
+      },
+      {
+        title: "Biscuit",
+        meta: "Nano Banana Pro, 4:3, 1K, no references",
+        text: `Photograph of a scruffy adult Border Terrier with a wheaten coat, grey hairs on the muzzle, one ear folded the wrong way and a bit of tinsel caught on his back leg. He lies on a worn beige stair carpet with his chin flat on his front paws, looking up without moving his head. Plain red collar. Coarse, uneven fur with visible individual hairs, damp nose, a little dried mud on one paw. 50mm, f/4, eye level with the dog, soft daylight from the left. ${LOOK}`,
+      },
+    ],
+  },
+];
+
+// ---------- places ----------
+export const places = [
+  {
+    name: "Old bathroom",
+    note: "Make this first. Its camera position becomes the camera position for shots 1, 6 and 7.",
+    prompts: [
+      {
+        title: "Empty room",
+        meta: "Nano Banana Pro, 9:16, 1K, no references",
+        text: `Empty family bathroom in a British semi-detached house, nobody in frame. Wide shot, 28mm, f/5.6, camera at chest height, level, straight lines kept straight. ${MAP} Everything is clean enough but tired. Square peach-beige 1990s wall tiles with greying grout. One cracked tile above the bath held with yellowed tape. A white acrylic panelled bath with a rust streak under the tap and black mould in the silicone. A thin shower curtain bunched at one end. A white pedestal basin with limescaled chrome taps. Above it, a rectangular mirrored cabinet with speckled edges and a droop of red tinsel taped along the top. A white toilet with the lid down. A white six-panel door with chipped paint, a small sliding bolt and a towelling dressing gown on its hook. Worn grey vinyl floor, a damp bath mat not quite straight, half-used plain bottles crowding the bath edge, one fallen over. ${LIGHT_OLD} ${PAL_OLD} A little steam still hangs in the air. ${LOOK}`,
+      },
+    ],
+  },
+  {
+    name: "New bathroom, built from your own range",
+    note: "This is an edit of the old room, not a new picture. That is what makes the match cuts line up. Every product in it is one you sell, so the ad shows something you can deliver.",
+    prompts: [
+      {
+        title: "Renovated room",
+        meta: "Nano Banana Pro, 9:16, 1K. Attach in this order: old bathroom, bath, vanity, basin, basin mixer, bath mixer, mirror",
+        text: `Edit the first attached photo. Keep the camera position, lens, framing, room size, door position, window position and daylight exactly as they are. Renovate the room using the attached products, keeping each product's real shape, colour and material. The white freestanding bath from image 2 replaces the panelled bath along the left wall under the window, with its high curved end furthest from the camera. The wall-hung ribbed light walnut vanity from image 3 replaces the pedestal basin on the right wall, with the beige stone bowl basin from image 4 sitting on top. The brass wall mixer from image 5 is fixed to the wall above the basin. The tall brass floor-standing bath mixer from image 6 stands beside the bath at the end nearest the camera. The round backlit mirror from image 7 hangs above the basin, at the same height as the old cabinet. Walls in warm cream limewash plaster with slight trowel marks, large pale limestone tiles behind the bath, pale limestone floor with thin grout lines. A simple wall-hung white toilet with the lid down. The same six-panel door, now painted deep teal, with a small aged brass thumb-turn lock and handle. It looks lived in, not staged: a teal towel folded badly over the bath, a toothbrush in a plain glass, a sprig of eucalyptus in a small jar, water spots around the basin, one damp footprint on the floor. ${LIGHT_NEW} ${PAL_NEW} ${LOOK}`,
+      },
+    ],
+  },
+  {
+    name: "Landing",
+    note: "The other side of the door, for shot 8.",
+    prompts: [
+      {
+        title: "Empty landing",
+        meta: "Nano Banana Pro, 9:16, 1K. Attach: new bathroom (for the door)",
+        text: `Empty upstairs landing of a lived-in British semi-detached house, nobody in frame. Straight-on shot, 35mm, f/4, camera at chest height, about 3 metres from a closed bathroom door that is centred in the frame. It is the other side of the same deep teal six-panel door from the attached photo, with the same small aged brass handle. Magnolia walls with a few scuffs at hand height, worn beige carpet, a wooden banister on the left with an uneven garland and small warm white fairy lights, a full laundry basket pushed against the skirting on the right, one framed family photo hanging slightly crooked with the faces too small to make out. Light comes from a warm ceiling bulb just out of frame and grey daylight from a window behind the camera. The upper half of the door is clean and evenly lit. Palette: warm magnolia #E6DAC3, carpet beige #C3B196, deep teal #174A5C. ${LOOK}`,
+      },
+    ],
+  },
+];
+
+// ---------- props ----------
+export const products = [
+  { name: "Freestanding bath", item: "Artize Tiaara", page: "https://bespokebathroomsuk.co.uk/p/artize-tiaara-solid-surface-free-standing-bathtub-abt-wht-fsbtta3011", img: "https://bespokebathroomsuk.co.uk/storage/supplier/artize/eeb5c38f00-abt-wht-fsbtta3011.jpg" },
+  { name: "Vanity unit", item: "Onsen 2D W.120, Light Walnut", page: "https://bespokebathroomsuk.co.uk/p/vanity-unit-2d-w120-light-walnut-73-bp-120-nn", img: "https://bespokebathroomsuk.co.uk/storage/supplier/onsen/bd674705a3-kcomkixsgoipuj9zhfk46el6ws2felqfy7hjvf7y.jpg" },
+  { name: "Stone basin", item: "Artize Bottocino Classico Beige", page: "https://bespokebathroomsuk.co.uk/p/artize-stone-counter-top-basin-bottocino-classico-beige-480x480x150-mm-ads-mbt-649905", img: "https://bespokebathroomsuk.co.uk/storage/supplier/artize/9d78e46874-2ulhk4vpvskrgtsd3olhjv85rpltiepuf5qe8evh.jpg" },
+  { name: "Basin mixer", item: "Jaquar wall-mounted, aged brass", page: "https://bespokebathroomsuk.co.uk/p/exposed-part-of-wall-mounted-basin-mixer-kup-abr-35233nkpm", img: "https://bespokebathroomsuk.co.uk/storage/supplier/jaquar/3dacc02a1a-kup-abr-35233nkpm.jpg" },
+  { name: "Bath mixer", item: "Jaquar floor-mounted, aged brass", page: "https://bespokebathroomsuk.co.uk/p/exposed-parts-of-floor-mounted-single-lever-bath-mixer-with-provision-for-hand-s-kup-abr-35121kpm", img: "https://bespokebathroomsuk.co.uk/storage/supplier/jaquar/2034236be1-kup-abr-35121kpm.jpg" },
+  { name: "Mirror", item: "Dell round LED with demister, 600 mm", page: "https://bespokebathroomsuk.co.uk/p/led-mirror-demister-round-600-mm-dell-sy9115ab7243", img: "https://bespokebathroomsuk.co.uk/storage/supplier/dell/79b67082d7-2fbxpyjtslgzrlnstq2dxcipntt3p9dkob13vpwg.jpg" },
+];
+export const props = [
+  {
+    title: "Paper crown",
+    meta: "Nano Banana Pro, 1:1, 1K, no references",
+    text: `A gold tissue-paper Christmas cracker crown lying on a plain light grey surface, photographed from slightly above, 85mm, f/5.6. Thin, slightly see-through tissue with sharp fold creases every few centimetres, a glued seam that has started to lift, one point bent over and a small tear near the band. Matt paper with a faint sheen, not metallic foil. Soft daylight from the left, a soft shadow to the right. ${LOOK}`,
+  },
+  {
+    title: "Mince pie in a napkin",
+    meta: "Nano Banana Pro, 1:1, 1K, no references",
+    text: `A small home-baked mince pie sitting in a crumpled plain white paper napkin on a light grey surface, photographed from slightly above, 85mm, f/5.6. Slightly uneven golden pastry, darker on one edge, a pastry star on top that has sunk in the middle, a little sticky filling that has bubbled over and set, a thin dusting of icing sugar rubbed off on one side, loose crumbs and a small grease mark on the napkin. Soft daylight from the left. ${LOOK}`,
+  },
+  {
+    title: "Phone showing the 3D design",
+    meta: "Nano Banana Pro, 9:16, 1K. Attach: new bathroom",
+    text: `A plain black smartphone with a slim case and a few fingerprints on the glass, held upright in a woman's two hands, thumbs resting at the bottom edge. The screen is on and shows the attached bathroom photo filling the whole display, with no text, icons or buttons. The screen brightness matches the room, with a faint reflection of a window across the top corner. Short unpainted nails, slightly dry knuckles, bottle green #1F4D3A knitted cuffs with a smudge of flour on the left one. 50mm, f/2.8. ${LOOK}`,
+  },
+];
+
+// ---------- shots ----------
+const NOSOUND = "No music, no narration, no subtitles, no on-screen text.";
+export const shots = [
+  {
+    id: "s1", name: "Shot 1. Caught", cut: "0 to 4s in the edit. Generate 5s.",
+    why: "The hook. She looks straight at the viewer on the words \"aren't you?\"",
+    out: "Match on sound: her breath out ends, the rustle of a paper napkin begins.",
+    prompts: [
+      { title: "Start frame", meta: "Nano Banana Pro, 9:16, 1K. Attach: Claire's sheet, old bathroom",
+        text: `Medium-wide shot, 28mm, f/4, from exactly the same camera position as the attached bathroom photo, looking straight at the door. The woman from the character sheet has just slipped into the bathroom and is closing the door behind her with her back and both hands. Shoulders up by her ears, chin down, weight on the ball of one red-socked foot. The door is still open about ten centimetres and a strip of warm light and blurred colour shows through the gap. She wears the green jumper, jeans and gold paper crown from the sheet, the crown crooked. The bath edge is soft in the left foreground and the basin in the right foreground. Visible pores and natural skin texture, unretouched. ${LIGHT_OLD} ${PAL_OLD} A towel has half slid off the radiator. ${LOOK}` },
+      { title: "Seedance 2.6 video prompt", meta: "Start frame only, 5s, 9:16, 720p, sound on",
+        text: `SCENE
+A woman hides in her own bathroom on Christmas afternoon. She shuts the door, bolts it, breathes out, then realises she is being watched.
+
+FORMAT
+Single continuous take at real speed. 5 seconds.
+
+CAMERA
+Fixed at chest height on a tripod at the window end of the room, facing the door. 84° diagonal field of view, straight lines stay straight, the whole room stays readable. Only the faintest human sway, as if an operator is holding their breath. No zoom, no pan, no reframing.
+
+TIMELINE
+[0-1s] Her back pushes the door shut. The strip of warm light narrows and goes. The latch clicks and the wood knocks once in the frame.
+[1-2s] Without turning round, her right hand finds the small bolt by her hip and slides it across. It sticks for a moment, then gives.
+[2-3s] She breathes out through her nose. Her shoulders drop, her head tips back until it touches the door, and the paper crown slips down a centimetre. Her eyes are closed.
+[3-5s] At second 3 her eyes open and look straight into the lens. She stays still. One corner of her mouth tightens. She blinks once. She does not speak.
+
+PHYSICS
+The door has weight and settles in its frame. The dressing gown on the hook swings and comes to rest. The tissue-paper crown is light and moves a fraction after her head does.
+
+LIGHT
+Unchanged from the start frame: grey daylight from the window on the left, soft shadow on the right side of her face. No added glow.
+
+SOUND
+Loud family chatter and laughter for the first second, dropping to a muffled murmur when the door shuts. Latch click, bolt scrape, one long breath out. ${NOSOUND}
+
+FINAL FRAME
+Her back flat against the bolted door, eyes on the lens.` },
+    ],
+  },
+  {
+    id: "s2", name: "Shot 2. The mince pie", cut: "4 to 8s in the edit. Generate 5s.",
+    why: "The laugh. She has smuggled in a mince pie, then somebody calls for her.",
+    out: "Cut on her eyes: she looks away from the door, and we see what she sees.",
+    prompts: [
+      { title: "Start frame", meta: "Nano Banana Pro, 9:16, 1K. Attach: Claire's sheet, old bathroom, mince pie",
+        text: `Medium close-up, 50mm, f/2.8, camera at her eye level. The woman from the character sheet sits on the closed toilet lid in the attached bathroom, facing screen-left towards the window, knees together, elbows tucked in. The door is out of focus on the left edge of the frame. She is pulling the white paper napkin from the attached photo out of her left jumper sleeve, with the edge of a small mince pie showing. Head down, concentrating, like someone hiding evidence. Crown crooked. Beige tiles close behind her. Visible pores and natural skin texture, unretouched. ${LIGHT_OLD} ${PAL_OLD} A loose thread hangs from her cuff. ${LOOK}` },
+      { title: "Seedance 2.6 video prompt", meta: "Start frame only, 5s, 9:16, 720p, sound on",
+        text: `SCENE
+Sitting on the closed toilet lid, a woman unwraps a mince pie she has hidden up her sleeve. A child calls for her through the door and she freezes.
+
+FORMAT
+Single continuous take at real speed. 5 seconds.
+
+CAMERA
+Handheld at her eye level, about 1.5 metres away, 47° diagonal field of view, natural human perspective. Small breathing movement and one tiny correction as she leans forward. No push-in, no zoom.
+
+TIMELINE
+[0-2s] She pulls the napkin free of her sleeve with two fingers and folds it open on her lap. Icing sugar and crumbs fall on her jeans. She lifts the mince pie.
+[2-3s] She takes a big bite. The pastry cracks and flakes. One cheek fills.
+[3-4s] At second 3 there are two soft knocks from the door behind the left edge of the frame and a boy's muffled voice says, "Mum?" She stops dead with her mouth full. Only her eyes move, sliding to screen-left towards the door.
+[4-5s] Silence. Very slowly, without making a sound, she starts to chew again.
+
+PHYSICS
+Pastry breaks unevenly and crumbs fall straight down and stay where they land. Her hands stay in contact with the pie and the napkin the whole time. Five fingers on each hand.
+
+LIGHT
+Grey daylight from the left on her face, soft shadow behind her on the tiles, unchanged from the start frame.
+
+SOUND
+Paper rustle, pastry crunch close to the microphone, muffled party behind a door, two knocks. The only spoken word is the boy's "Mum?", in natural British English, muffled by the door. Her lips do not speak. ${NOSOUND}
+
+FINAL FRAME
+Cheek full, eyes on the door, one slow chew.` },
+    ],
+  },
+  {
+    id: "s3", name: "Shot 3. The view", cut: "8 to 12s in the edit. Generate 5s.",
+    why: "What she actually looks at. Three details every tired bathroom has.",
+    out: "Steam mask: the steam climbs until the frame is white, and shot 4 opens on a white, fogged mirror.",
+    prompts: [
+      { title: "Detail frame (tap)", meta: "Nano Banana Pro, 9:16, 1K. Attach: old bathroom",
+        text: `Macro shot, 100mm, f/4, of the old chrome hot tap on the pedestal basin in the attached bathroom. Crusty white limescale around the base and the spout, a worn red dot on top, dull scratched chrome. One bead of water hangs from the lip of the spout, stretched and about to drop. Behind it, the beige tiles are soft. ${LIGHT_OLD} ${PAL_OLD} A hair is stuck to the wet porcelain. ${LOOK}` },
+      { title: "Seedance 2.6 video prompt", meta: "References, not start frame: @Image1 tap detail, @Image2 old bathroom, @Image3 Claire's sheet. 5s, 9:16, 720p, sound on",
+        text: `ASSET MAP
+@Image1: the old chrome tap, its limescale and the opening framing.
+@Image2: materials and colours of the bathroom only. Do not copy its wide framing.
+@Image3: the woman's green knitted cuff and hand only. Do not show her face.
+
+SCENE
+Three plain, unflattering details of a tired bathroom, seen by someone sitting still with nothing else to look at.
+
+FORMAT
+Three shots with hard cuts at second 2 and second 3. Real speed. 5 seconds.
+
+TIMELINE
+[0-2s] Macro of the tap, 18° diagonal field of view, background soft. A bead of water swells on the lip of the spout, stretches, lets go and lands with a small tick. A second bead starts to form.
+[2-3s] Hard cut. Close shot where the bath meets the wall: black mould in the silicone and, just above it, a cracked beige tile held with yellowed tape. The camera drifts a few centimetres to the right and stops.
+[3-5s] Hard cut. Close shot of the basin from the side. A woman's hand in a green knitted cuff turns the hot tap on full. The pipe judders, water sputters, then runs. Steam rises from the basin, thickens and climbs past the lens until the frame is almost completely white.
+
+PHYSICS
+Water has weight and surface tension. Steam rises, curls and spreads. It does not appear from nowhere.
+
+LIGHT
+Weak grey daylight from the left in all three shots. Slightly dull, slightly yellow in the shadows.
+
+SOUND
+One clear drip, room tone, a judder in the pipe, running water, the party still muffled. ${NOSOUND}
+
+FINAL FRAME
+Soft white steam filling the frame.` },
+    ],
+  },
+  {
+    id: "s4", name: "Shot 4. The wipe", cut: "12 to 15s in the edit. Generate 4s.",
+    why: "The one magic moment. Her hand is the mask: old mirror in front of it, new room behind it.",
+    out: "Match cut on shape: the round mirror becomes the round basin, same size, same place in the frame.",
+    prompts: [
+      { title: "First frame", meta: "Nano Banana Pro, 9:16, 1K. Attach: Claire's sheet, old bathroom",
+        text: `Close shot of the rectangular mirrored cabinet above the basin in the attached bathroom, filling almost the whole frame, 50mm, f/4, camera slightly to one side so it never shows in the glass. The mirror is completely fogged with steam. Behind the fog there is only a soft bottle green shape and a smear of gold, where a woman in a green jumper and paper crown is standing in front of it. Two thin runs of condensation have trickled down. Red tinsel droops across the top edge, damp. Speckled silvering at the corners. ${LIGHT_OLD} ${PAL_OLD} ${LOOK}` },
+      { title: "Last frame", meta: "Nano Banana Pro, 9:16, 1K. Attach: first frame, new bathroom, Claire's sheet, mirror product photo",
+        text: `Keep the framing, camera angle and lens of the first attached photo. The mirror is now the round backlit mirror from the product photo, centred, its circle about 70 per cent of the frame width, on a warm cream limewash wall. The glass is perfectly clear. In the reflection is the woman from the character sheet, head and shoulders, exactly where the green shape was, crown a little crooked, looking past her own reflection at the room behind her with her lips slightly parted. Behind her in the reflection, softly out of focus, are the white freestanding bath and the frosted window from the attached new bathroom. A few drops of water run down the outer edge of the glass. Visible pores and natural skin texture, unretouched. ${LIGHT_NEW} ${PAL_NEW} ${LOOK}` },
+      { title: "Seedance 2.6 video prompt", meta: "First and last frame, 4s, 9:16, 720p, sound on",
+        text: `SCENE
+A hand wipes a steamed-up mirror. As the hand passes, the old mirror and the old room are gone and a new bathroom is in the glass.
+
+FORMAT
+Single continuous take at real speed. 4 seconds. No cut, no dissolve, no flash, no morph in open glass.
+
+CAMERA
+Locked. 47° diagonal field of view. The mirror stays centred from the first frame to the last.
+
+TIMELINE
+[0-1s] The mirror is white with fog. A woman's right hand comes in from screen-left, close to the lens, and presses flat on the glass. We see the back of her hand and the green knitted cuff. The knuckles spread slightly and water gathers around the fingertips.
+[1-3s] She wipes from left to right in one firm, steady stroke. At second 2 the back of her hand and her green sleeve fill almost the whole frame. Everything the hand has already passed is the new round mirror and the new room. Everything ahead of the hand is still fog and old mirror. The change only ever happens behind the moving hand.
+[3-4s] The hand leaves the frame on the right. The round mirror is clear, its soft backlight on. She looks at the room behind her and slowly breathes in.
+
+PHYSICS
+The hand drags on wet glass and skips once. Water is pushed ahead of the hand and runs down in uneven lines.
+
+LIGHT
+Cool and flat ahead of the hand, a little warmer behind it. The daylight direction, from the left, never changes.
+
+SOUND
+Running tap for the first second, then the squeak of a wet palm on glass. As the hand passes the middle, the party noise stops completely and the room goes quiet. ${NOSOUND}
+
+FINAL FRAME
+Exactly the supplied last frame, held still.` },
+    ],
+  },
+  {
+    id: "s5", name: "Shot 5. The last drip", cut: "15 to 17s in the edit. Generate 4s and use the middle.",
+    why: "Answers the dripping tap from shot 3. This one stops.",
+    out: "Match on sound: the last plip lands on the same frame as a thumb tapping a screen.",
+    prompts: [
+      { title: "Start frame", meta: "Nano Banana Pro, 9:16, 1K. Attach: last frame of shot 4, basin product photo, basin mixer product photo",
+        text: `Straight-down overhead shot, 50mm, f/5.6, of the beige stone bowl basin from the product photo, full of clear shallow water. The round rim sits in exactly the same place and at exactly the same size as the round mirror in the first attached photo, about 70 per cent of the frame width and centred. The brass spout from the second product photo comes in from the top edge with a thin, unbroken thread of water falling into the middle of the bowl. The basin stands on ribbed light walnut with a few water spots around it. Natural veining and tiny pits in the stone. ${LIGHT_NEW} ${PAL_NEW} A corner of a folded teal towel is just in frame at the bottom left. ${LOOK}` },
+      { title: "Seedance 2.6 video prompt", meta: "Start frame only, 4s, 9:16, 720p, sound on",
+        text: `SCENE
+Water stops running into a stone basin. One last drop falls and the surface goes still.
+
+FORMAT
+Single continuous take at real speed. 4 seconds.
+
+CAMERA
+Locked, looking straight down. The round rim of the basin does not move in the frame.
+
+TIMELINE
+[0-1s] The thin thread of water from the brass spout narrows and breaks.
+[1-2s] One last drop swells on the lip of the spout, falls and lands in the centre. One clean ring spreads out to the stone rim.
+[2-4s] The ring reaches the edge and fades. The water flattens. No second drop forms.
+
+PHYSICS
+Real water: a small splash, one main ring, a faint return ripple from the rim, then still.
+
+LIGHT
+Grey daylight from the left makes one soft highlight on the water, which breaks up with the ring and then settles.
+
+SOUND
+Water thinning out, one deep, round plip in a quiet room, then nothing but room tone. ${NOSOUND}
+
+FINAL FRAME
+A still circle of water in pale stone.` },
+    ],
+  },
+  {
+    id: "s6", name: "Shot 6. Screen to room", cut: "17 to 21s in the edit. Generate 5s.",
+    why: "Your real promise in one move: what you approve on screen is what gets fitted.",
+    out: "Same-angle jump: the phone drops out of frame, the room is empty, and on the crunch of pastry Claire is in the bath.",
+    prompts: [
+      { title: "First frame", meta: "Nano Banana Pro, 9:16, 1K. Attach: phone prop, new bathroom",
+        text: `Point-of-view shot, 28mm, f/2.8. A woman's two hands hold the phone from the first attached photo upright, close to the lens, so it fills about 80 per cent of the frame. The screen shows the attached bathroom photo, full screen, no text or icons. Behind the phone, around its edges and out of focus, is the same bathroom from the same angle, so the lines of the door and the bath on the screen roughly continue into the real room. Bottle green knitted cuffs, a smudge of flour on the left one, natural hands with visible knuckle creases. ${LIGHT_NEW} ${PAL_NEW} ${LOOK}` },
+      { title: "Last frame", meta: "No new image needed",
+        text: `Use the finished "Renovated room" image exactly as it is, with nobody in it.` },
+      { title: "Seedance 2.6 video prompt", meta: "First and last frame, 5s, 9:16, 720p, sound on",
+        text: `SCENE
+Someone looks at a design of a bathroom on their phone, then lowers the phone. The real room behind it is the same room.
+
+FORMAT
+Single continuous take at real speed. 5 seconds.
+
+CAMERA
+Locked at chest height at the window end of the room, facing the door. 84° diagonal field of view. Focus starts on the phone and moves to the room as the phone goes down.
+
+TIMELINE
+[0-1s] The right thumb taps the screen once and rests. The picture on the screen does not change.
+[1-3s] Both hands lower the phone straight down in one relaxed movement. The top edge of the phone slides down the frame and uncovers the real room behind it: same door, same window, same bath, in the same places.
+[3-5s] The phone and hands leave the bottom of the frame. Focus settles on the room. A little steam drifts through the window light. Nobody is there.
+
+PHYSICS
+The phone has weight. The wrists bend, the cuffs crease, and the hands dip slightly at the end of the move.
+
+LIGHT
+The screen is no brighter than the room. Grey daylight from the left, a low warm glow from the round mirror on the right.
+
+SOUND
+One soft tap on glass, a sleeve brushing past, quiet room tone. ${NOSOUND}
+
+FINAL FRAME
+Exactly the supplied last frame, held still.` },
+    ],
+  },
+  {
+    id: "s7", name: "Shot 7. Peace", cut: "21 to 25s in the edit. Generate 5s.",
+    why: "The picture people will remember: fully dressed, in an empty bath, eating a mince pie. It also keeps the ad safe for every platform.",
+    out: "Through the door: the camera drifts towards the door, a knock, and we cut to the other side.",
+    prompts: [
+      { title: "Start frame", meta: "Nano Banana Pro, 9:16, 1K. Attach: new bathroom, Claire's sheet, mince pie",
+        text: `Medium-wide shot, 28mm, f/4, from exactly the same camera position as the attached bathroom photo. The woman from the character sheet lies fully dressed in the dry, empty freestanding bath on the left. Her head rests on a folded teal towel at the high curved end and her red-socked feet are crossed on the rim at the end nearest the camera. The gold paper crown has slipped down over one eye. She holds half a mince pie on a napkin above her chest. Eyes closed, one cheek full, completely comfortable. Crumbs on the green jumper. No water in the bath. The teal door in the far wall is shut and locked. Visible pores and natural skin texture, unretouched. ${LIGHT_NEW} ${PAL_NEW} One red sock has a thin patch at the heel. ${LOOK}` },
+      { title: "Seedance 2.6 video prompt", meta: "Start frame only, 5s, 9:16, 720p, sound on",
+        text: `SCENE
+A woman lies fully clothed in an empty bath, eating a mince pie with her eyes shut. Somebody tries the door. She does not care.
+
+FORMAT
+Single continuous take at real speed. 5 seconds.
+
+CAMERA
+Starts in the same fixed position as the start frame, chest height, 84° diagonal field of view. From second 3 it eases forward very slowly, about 20 centimetres in total, towards the door in the far wall.
+
+TIMELINE
+[0-2s] She chews slowly. Her chest rises and falls. The crown slides a little further down over her eye and she leaves it there.
+[2-3s] The brass handle on the far door turns down twice and springs back. The door stays shut. She does not open her eyes.
+[3-5s] She lifts the mince pie, takes another bite and wriggles one red-socked foot. A crumb rolls off her jumper into the bath.
+
+PHYSICS
+Her body has weight and sinks against the curve of the bath. The wool creases at the elbow. The handle moves on a spring.
+
+LIGHT
+Grey window light from the left across the bath and her face, a low warm glow from the round mirror on the right, corners dark.
+
+SOUND
+Quiet chewing, wool against stone, two dull rattles of a door handle. No party noise until the handle moves. ${NOSOUND}
+
+FINAL FRAME
+Eyes still closed, cheek full, the shut door in the centre of the frame.` },
+    ],
+  },
+  {
+    id: "s8", name: "Shot 8. The queue", cut: "25 to 30s in the edit. Generate 6s.",
+    why: "The pay-off. Now everyone wants this bathroom. The door becomes the end card.",
+    out: "End card builds on the door from 27s.",
+    prompts: [
+      { title: "Start frame", meta: "Nano Banana Pro, 9:16, 1K. Attach: landing, Roy, Mark, Pip, Biscuit",
+        text: `Straight-on shot, 35mm, f/4, from exactly the same camera position as the attached landing photo, with the closed teal bathroom door centred. A family is queuing for it. The older man in the mustard cardigan and green paper crown stands closest to the door on its right side, knuckles raised, about to knock. The man in the navy robin jumper and purple crown leans on the wall behind him with his arms folded and the tea towel on his shoulder. The boy in the red reindeer jumper and too-big blue crown sits on the carpet against the banister on the left with his knees up. The scruffy terrier lies across the carpet in front, chin on his paws. Nobody looks at the camera. The upper half of the door is clear. Everyone keeps the clothes and faces from their sheets. Visible pores and natural skin texture, unretouched. Warm ceiling bulb above, grey daylight from behind the camera. Palette: warm magnolia #E6DAC3, carpet beige #C3B196, deep teal #174A5C. A sock is hanging out of the laundry basket. ${LOOK}` },
+      { title: "Seedance 2.6 video prompt", meta: "Start frame only, 6s, 9:16, 720p, sound on",
+        text: `SCENE
+Three members of a family and a dog wait outside a locked bathroom on Christmas Day. The woman inside is not coming out.
+
+FORMAT
+Single continuous take at real speed. 6 seconds.
+
+CAMERA
+Fixed, straight on to the door, 47° diagonal field of view. From second 3 it eases forward slowly, keeping the door centred, until the door fills most of the frame.
+
+TIMELINE
+[0-1s] The older man knocks twice with his knuckles and turns his left ear to the door.
+[1-3s] From behind the door the woman calls, "Five more minutes!" The older man straightens up and looks back at the younger man, who raises his eyebrows and gives a small shrug.
+[3-6s] Nobody moves. The boy lets his head tip back against the banister. The dog breathes out and settles his chin on his paws. The camera reaches the door and stops.
+
+PHYSICS
+Knuckles make real contact with painted wood. Cardigan and tea towel hang and move with their weight.
+
+LIGHT
+Warm bulb from above, soft grey fill from behind the camera. No change.
+
+SOUND
+Two knocks on solid wood, muffled television and washing-up from downstairs, a long sigh from the dog. The only spoken words are "Five more minutes!", in natural British English, a woman with her mouth full, muffled by the door. Nobody on screen speaks. ${NOSOUND}
+
+FINAL FRAME
+The teal door centred, its upper half clean and empty.` },
+    ],
+  },
+];
+
+// ---------- one pass ----------
+export const onePass = {
+  meta: "Seedance 2.6, references only, 30s, 9:16, 720p, sound on",
+  map: "Attach in this order: Claire's sheet, old bathroom, new bathroom, landing, Mark, Roy, Pip, Biscuit, mince pie, basin product photo, mirror product photo.",
+  text: `ASSET MAP
+@Image1: identity, clothes and gold paper crown of the woman. 100% matches the reference.
+@Image2: the old bathroom. Use its layout, materials and camera position for shots A, B and C.
+@Image3: the new bathroom. Same room and camera position after renovation. Use for shots D, E, F and G.
+@Image4: the landing outside the bathroom. Use for shot H.
+@Image5: identity and clothes of the husband. Shot H only.
+@Image6: identity and clothes of the older man. Shot H only.
+@Image7: identity and clothes of the boy. Shot H only, on the landing, never in the bathroom.
+@Image8: the dog. Shot H only.
+@Image9: the mince pie and napkin.
+@Image10: the stone basin. Shot E only.
+@Image11: the round backlit mirror. Shot D only.
+
+SCENE
+On Christmas afternoon a woman hides from her family in a tired old bathroom. She wipes the steamed-up mirror and the room behind her is new. She ends up lying fully dressed in the empty bath with a mince pie while her family queues outside.
+
+FORMAT
+Controlled multi-shot sequence with hard cuts only on the seconds listed. Real speed. No fades, no dissolves, no flashes. Looks like a British documentary drama: natural light, real skin, small ordinary gestures.
+
+TIMELINE
+[0-4s] Shot A, @Image2, fixed wide from the window end facing the door, 84° diagonal field of view. @Image1 pushes the door shut with her back, slides the bolt without looking, breathes out with her head against the door. At second 3 her eyes open and look straight into the lens.
+[4-8s] Shot B, hard cut, handheld medium close-up, 47° diagonal field of view. She sits on the closed toilet lid facing screen-left and unwraps @Image9 from her sleeve. She takes a big bite. At second 7 two knocks and a boy's muffled voice outside: "Mum?" She freezes with her mouth full and only her eyes move to the door.
+[8-12s] Shot C, hard cut to a macro of the limescaled tap as one drop falls. Hard cut at second 10 to black mould and a cracked, taped tile. Hard cut at second 11 to her hand turning the hot tap on. Steam climbs until the frame is almost white.
+[12-15s] Shot D, the steam becomes a fully fogged rectangular mirror, centred, locked camera. The back of her right hand and green sleeve cross the frame as she wipes it from left to right in one stroke, filling the frame at second 13. Behind the hand the mirror is now @Image11, clear and round, showing her reflection and @Image3 behind her. The change only happens behind the moving hand.
+[15-17s] Shot E, match cut: the round mirror becomes the round rim of @Image10 seen from straight above, same size and position. The last drop falls, one ring spreads, the water goes still.
+[17-21s] Shot F, hard cut, fixed wide in the same camera position as shot A. Two hands in green cuffs hold a phone close to the lens showing @Image3 full screen. The phone lowers straight down out of frame and uncovers the same room for real, empty.
+[21-25s] Shot G, same camera position, hard cut. @Image1 is lying fully dressed in the dry, empty bath with her eyes closed, crown over one eye, red socks crossed on the rim, chewing. At second 23 the handle of the far door rattles twice. She takes another bite.
+[25-30s] Shot H, hard cut to @Image4, fixed, straight on to the closed teal door. @Image6 knocks twice. From behind the door the woman calls: "Five more minutes!" @Image6 looks at @Image5, who shrugs. @Image7 sits on the carpet, @Image8 sighs. The camera eases slowly towards the door and stops.
+
+CONTINUITY
+Same window on the left wall and the same daylight direction in every bathroom shot. The woman's clothes, crown and hair do not change. Only the listed people appear, once each.
+
+SOUND
+Party noise cut to a murmur by the door in shot A. Paper, pastry crunch, drip, pipe judder, wet palm on glass. All party noise stops at second 13. One round plip at second 16. Soft room tone. Knocks on solid wood at second 25. Only two spoken lines, both in natural British English, both muffled by the door: "Mum?" and "Five more minutes!" No music, no narration, no subtitles, no on-screen text.
+
+FINAL FRAME
+The closed teal door, centred, its upper half clean and empty.`,
+};
+
+// ---------- edit ----------
+export const joins = [
+  { at: "4s", type: "Sound match", how: "Let the napkin rustle start 6 frames before the picture cuts." },
+  { at: "8s", type: "Eyeline cut", how: "Cut 2 frames after her eyes move. The drip lands on the first frame of shot 3." },
+  { at: "12s", type: "Steam mask", how: "Overlap shots 3 and 4 by 8 frames where both are white. A short dissolve is invisible inside steam." },
+  { at: "13.5s", type: "Hand-wipe mask", how: "If Seedance morphs the glass, do it by hand: put shot 4's first half over a still of its last frame, draw a mask along the trailing edge of her hand, keyframe it every 2 frames and feather it 15 to 25 px. Add motion blur." },
+  { at: "15s", type: "Shape match cut", how: "Scale shot 5 until the basin rim sits exactly on the mirror's circle, then hard cut. No transition effect." },
+  { at: "17s", type: "Sound match", how: "The plip and the thumb tap share one frame." },
+  { at: "21s", type: "Same-angle jump", how: "Hold the empty room for 8 frames, then cut to Claire in the bath on the crunch. Lock the scale so the door doesn't move by a pixel." },
+  { at: "25s", type: "Through the door", how: "Door centred in both shots, same size. Cut on the first knock." },
+];
+export const supers = [
+  { t: "0 to 2.5", text: "Christmas Day, 3:34pm", note: "Small, lower middle. Sets the scene without a word." },
+  { t: "0.6 to 27", text: "Subtitles for every line", note: "Many people will watch with the sound off, especially in a bathroom." },
+  { t: "17.3 to 21", text: "Free 3D design first", note: "" },
+  { t: "21.8 to 25", text: "50% off your new bathroom", note: "Add the small print line below it: what it covers, end date, T&Cs apply." },
+  { t: "27 to 30", text: "End card on the teal door", note: "Logo, \"Hide somewhere better.\", \"50% off and a free 3D design\", bespokebathroomsuk.co.uk, then the small print." },
+];
+export const smallPrint =
+  "50% off [CONFIRM: products, fitting or both]. Offer ends [CONFIRM: date]. T&Cs apply: bespokebathroomsuk.co.uk. Room shown is a visualisation using products from our range.";
+export const sound = [
+  "No music for the first 15 seconds. The party behind the door is the soundtrack.",
+  "At 13.5s everything stops with the wipe. Hold a full second of near silence.",
+  "At 15.2s one felt piano, soft and unhurried, about 70 BPM, no more than five notes. It drops out for the knock at 25s and plays one last note under the end card.",
+  "Don't use a known Christmas song. Commercial tracks aren't cleared for business ads.",
+  "Voice on top, piano 8 to 10 dB below it. Master at about -14 LUFS.",
+];
+export const musicPrompt =
+  "Solo felt piano, intimate and close, about 70 BPM, five or six soft notes with long gaps, warm and slightly amused, no build, no strings, no bells, no Christmas melody, ends on a single unresolved low note. 15 seconds, instrumental.";
+export const cutdowns = [
+  { name: "15 seconds", how: "Shot 1 (3s), shot 4 (3s), shot 7 (4s), shot 8 (5s). Voice: \"You're hiding in the bathroom, aren't you? Free 3D design. Fifty per cent off. Next Christmas, hide somewhere better.\"" },
+  { name: "6 seconds", how: "Shot 7 (3s) into the end card (3s). Voice: \"Next Christmas, hide somewhere better.\"" },
+];
+
+// ---------- realism ----------
+export const fixes = [
+  { see: "Waxy or airbrushed skin", fix: "You are probably describing the face twice. Once a character sheet is attached, delete any face description and keep only \"visible pores and natural skin texture, unretouched\"." },
+  { see: "Claire looks younger or prettier than the sheet", fix: "Attach the face portrait as well as the sheet, and put it first." },
+  { see: "Everything looks too clean", fix: "Name one mess: a hair on the basin, a sock out of the basket, crumbs. Each prompt already has one, so don't cut it to save words." },
+  { see: "Glossy, glowing light", fix: "Never add words like cinematic, 8K, ultra realistic or stunning. They push it towards the AI look. Name the window and where the shadow falls." },
+  { see: "Floaty or rubbery movement", fix: "One action per second at most, and generate a shorter clip. Then try again before changing the prompt." },
+  { see: "Hands go wrong", fix: "Regenerate the still first. A bad hand in the start frame never recovers in the video." },
+  { see: "New room doesn't line up with the old one", fix: "Always make it as an edit of the old room, never from text. Scale by 1 or 2% in the edit if you need to." },
+  { see: "Clips don't look like one film", fix: "Finish them together: one grade, one 16mm grain layer at 10 to 15%, 25 frames a second. Upscale only after the edit is locked." },
+];
+
+// ---------- ad copy ----------
+export const adcopy = [
+  { title: "Primary text", text: `If you're reading this in the bathroom on Christmas Day, have a look around.
+
+We'll design you a better one in 3D. It's free, and you'll see your own room finished before you spend a penny.
+
+And right now, it's 50% off. [CONFIRM: what it covers and end date]
+
+Start it from where you're sitting.` },
+  { title: "Headline", text: "Hide somewhere better" },
+  { title: "Description", text: "Free 3D design first. Then 50% off." },
+  { title: "Lead form questions", text: `1. Which room? (Main bathroom / En suite / Cloakroom / Wet room)
+2. When would you like it done? (January to March / April to June / Just looking)
+3. Postcode
+4. Name and phone or email
+
+Thank you message: Thanks. A designer will be in touch [CONFIRM: when]. Can't wait? Start your 3D design now at bespokebathroomsuk.co.uk/design-studio` },
+];
