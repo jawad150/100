@@ -2,8 +2,8 @@
 30 second vertical ad for Bespoke Bathroom UK, Christmas Day 2026. The designed version with copy buttons is index.html.
 
 ## Confirm first
-1. What the 50% covers (products, fitting or both) and the end date.
-2. That the full price is a genuine established selling price (ASA savings claims guidance).
+1. The offer is 50% off products and fitting. Add the end date to the small print and ad copy.
+2. Keep dated proof of normal product prices and usual fitting rates (ASA savings claims guidance).
 3. Submit on Christmas Eve, and switch on the AI-generated label.
 
 ## Storyboard
@@ -15,7 +15,7 @@
 | 12 to 15s | The wipe | No voice. The squeak of a hand on glass. |
 | 15 to 17s | The last drip | Now imagine hiding in here. |
 | 17 to 21s | Screen to room | We'll design it in 3D first. Free, before you spend a penny. |
-| 21 to 25s | Peace | And right now, it's fifty per cent off. |
+| 21 to 25s | Peace | And right now it's half price, fitting and all. |
 | 25 to 30s | The queue | Next Christmas, hide somewhere better. |
 
 ## Research
@@ -37,20 +37,13 @@
 | 12 to 15 | (silence) | Let the tap, the steam and the squeak of the glass play. |
 | 15.2 to 17 | Now imagine hiding in here. | Slower. The first time the voice relaxes. |
 | 17.3 to 21.4 | We'll design it in 3D first. Free, before you spend a penny. | Say it straight. "Spend a penny" is the joke, so don't lean on it. |
-| 21.8 to 24.6 | And right now, it's fifty per cent off. | Calm, like good news shared across a table. No sales voice. |
+| 21.6 to 25 | And right now it's half price, fitting and all. | Calm, like good news shared across a table. Tiny lift on "fitting and all", because that is the surprise. No sales voice. |
 | 27.4 to 29.6 | Next Christmas, hide somewhere better. | A smile you can hear. Beat after "Christmas". |
 
 ### Voice description
 ```text
 British woman in her late forties, soft neutral English accent with a trace of the North. Warm, dry and unhurried, speaking quietly and very close to the microphone, as if she is whispering through a door to a friend. Naturally a little husky, with small audible breaths. She sounds polite but is clearly enjoying herself. Not an announcer, not a radio advert, no sales energy.
 ```
-
-### Offer swap lines
-| If | Say |
-|---|---|
-| 50% off covers products only | And right now, everything in it is fifty per cent off. |
-| 50% off covers fitting only | And right now, fitting is half price. |
-| 50% is the maximum, not the standard | And right now, it's up to fifty per cent off. |
 
 ### Hooks to test
 | Hook | When | Line | Picture |
@@ -607,8 +600,8 @@ The closed teal door, centred, its upper half clean and empty.
 | 0 to 2.5 | Christmas Day, 3:34pm | Small, lower middle. Sets the scene without a word. |
 | 0.6 to 27 | Subtitles for every line | Many people will watch with the sound off, especially in a bathroom. |
 | 17.3 to 21 | Free 3D design first |  |
-| 21.8 to 25 | 50% off your new bathroom | Add the small print line below it: what it covers, end date, T&Cs apply. |
-| 27 to 30 | End card on the teal door | Logo, "Hide somewhere better.", "50% off and a free 3D design", bespokebathroomsuk.co.uk, then the small print. |
+| 21.8 to 25 | 50% off, fitting included | Small print line below it: products and fitting, end date, T&Cs apply. |
+| 27 to 30 | End card on the teal door | Logo, "Hide somewhere better.", "50% off products and fitting", "Free 3D design first", bespokebathroomsuk.co.uk, then the small print. |
 
 - No music for the first 15 seconds. The party behind the door is the soundtrack.
 - At 13.5s everything stops with the wipe. Hold a full second of near silence.
@@ -623,11 +616,11 @@ Solo felt piano, intimate and close, about 70 BPM, five or six soft notes with l
 
 ### Small print
 ```text
-50% off [CONFIRM: products, fitting or both]. Offer ends [CONFIRM: date]. T&Cs apply: bespokebathroomsuk.co.uk. Room shown is a visualisation using products from our range.
+50% off products and fitting. Offer ends [ADD: date]. T&Cs apply: bespokebathroomsuk.co.uk. Room shown is a visualisation using products from our range.
 ```
 
 ### Shorter versions
-- 15 seconds: Shot 1 (3s), shot 4 (3s), shot 7 (4s), shot 8 (5s). Voice: "You're hiding in the bathroom, aren't you? Free 3D design. Fifty per cent off. Next Christmas, hide somewhere better."
+- 15 seconds: Shot 1 (3s), shot 4 (3s), shot 7 (4s), shot 8 (5s). Voice: "You're hiding in the bathroom, aren't you? Free 3D design, then half price, fitting and all. Next Christmas, hide somewhere better."
 - 6 seconds: Shot 7 (3s) into the end card (3s). Voice: "Next Christmas, hide somewhere better."
 
 ## Keeping it real
@@ -650,7 +643,7 @@ If you're reading this in the bathroom on Christmas Day, have a look around.
 
 We'll design you a better one in 3D. It's free, and you'll see your own room finished before you spend a penny.
 
-And right now, it's 50% off. [CONFIRM: what it covers and end date]
+And right now it's 50% off, products and fitting. Ends [ADD: date], T&Cs apply.
 
 Start it from where you're sitting.
 ```
@@ -664,7 +657,7 @@ Hide somewhere better
 ### Description
 
 ```text
-Free 3D design first. Then 50% off.
+Free 3D design. 50% off products and fitting.
 ```
 
 ### Lead form questions

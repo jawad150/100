@@ -99,8 +99,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 <nav aria-label="Sections"><div class="in">${nav.map(([h, l]) => `<a href="#${h}">${l}</a>`).join("")}</div></nav>
 <main>
 <section id="confirm" class="confirm"><div class="in"><h2>Confirm these before anything goes live</h2><ol>
-<li><b>What is 50% off?</b> Products, fitting or both, and until when. The script says "it's fifty per cent off", which people will hear as the whole job. If it isn't, use one of the swap lines in the script section.</li>
-<li><b>Is the full price real?</b> The ASA only accepts a "50% off" claim against a genuine, established selling price, and it has banned ads that couldn't show one. Keep dated proof of your normal prices. <a href="https://www.asa.org.uk/advice-online/promotional-savings-claims.html">ASA guidance on savings claims</a></li>
+<li><b>Add the end date.</b> The offer is 50% off products and fitting. The small print and the ad copy each have one gap left for the date it ends.</li>
+<li><b>Have your normal prices ready, fitting included.</b> The ASA only accepts a "50% off" claim against a genuine, usual selling price. Product prices are on your site. Fitting is quoted per job, so keep a dated list of your usual fitting rates to show the half price is real. <a href="https://www.asa.org.uk/advice-online/promotional-savings-claims.html">ASA guidance on savings claims</a></li>
 <li><b>Submit tonight.</b> Ad review usually takes up to a day, so a Christmas Day launch means uploading on Christmas Eve. If you miss it, hook D keeps the same film working until New Year.</li>
 <li><b>Label it as AI.</b> Switch on the AI-generated content label when you upload. TikTok requires it for realistic AI footage.</li>
 </ol></div></section>
@@ -111,11 +111,10 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 ${table(["What we found", "What it changed", "Source"], P.research.map((r) => [esc(r.find), esc(r.use), `<a href="${esc(r.url)}">${esc(r.src)}</a>`]))}
 </div></section>
 
-<section id="script"><div class="in"><h2>Voiceover script</h2><p>54 words, so there is room to breathe. The voice is a friend talking through the door, not an announcer.</p>
+<section id="script"><div class="in"><h2>Voiceover script</h2><p>55 words, so there is room to breathe. The voice is a friend talking through the door, not an announcer.</p>
 <div class="script">${table(["Seconds", "Line", "How to say it"], P.vo.map((v) => [esc(v.t), esc(v.line), esc(v.how)]))}</div>
 <div class="prompts">${prompt("Script only, ready to record", P.voClean, "Paste into ElevenLabs or send to a voice artist")}${prompt("Voice description", P.voiceDesign, "For ElevenLabs voice design, or a casting note")}</div>
-<div class="two"><div><h3>If the offer is narrower</h3>${table(["If", "Say this instead"], P.voSwaps.map((v) => [esc(v.if), esc(v.line)]))}</div>
-<div><h3>Four hooks to test</h3>${table(["Hook", "Opening line", "Picture"], P.hooks.map((h) => [`${esc(h.name)}<br>${esc(h.when)}`, esc(h.line), esc(h.pic)]))}</div></div>
+<div style="margin-top:40px"><div><h3>Four hooks to test</h3>${table(["Hook", "Opening line", "Picture"], P.hooks.map((h) => [`${esc(h.name)}<br>${esc(h.when)}`, esc(h.line), esc(h.pic)]))}</div></div>
 </div></section>
 
 <section id="people"><div class="in"><h2>Character sheets</h2><p>Make these first. Use Nano Banana Pro on Magnific or Higgsfield at 1K. Pick one result per person and use only that one from then on. Everyone here is invented, so don't present them as real customers.</p>${P.people.map(block).join("")}</div></section>
@@ -136,7 +135,7 @@ ${P.shots.map((s) => `<article class="shot" id="${s.id}">${frame(s.id)}<div><h3>
 ${table(["At", "Join", "How"], P.joins.map((j) => [esc(j.at), esc(j.type), esc(j.how)]))}
 <div class="two"><div><h3>Words on screen</h3>${table(["Seconds", "Text", "Note"], P.supers.map((s) => [esc(s.t), esc(s.text), esc(s.note)]))}<p>Keep all text out of the top 14% and bottom 35% of the frame, where the app's own buttons sit.</p></div>
 <div><h3>Sound</h3><ul>${P.sound.map((s) => `<li>${esc(s)}</li>`).join("")}</ul><h3 style="margin-top:24px">Shorter versions</h3><ul>${P.cutdowns.map((c) => `<li><b>${esc(c.name)}:</b> ${esc(c.how)}</li>`).join("")}</ul></div></div>
-<div class="prompts">${prompt("Music prompt", P.musicPrompt, "ElevenLabs Music or Magnific")}${prompt("Small print for the end card", P.smallPrint, "Fill in the two gaps first")}</div></div></section>
+<div class="prompts">${prompt("Music prompt", P.musicPrompt, "ElevenLabs Music or Magnific")}${prompt("Small print for the end card", P.smallPrint, "Add the end date first")}</div></div></section>
 
 <section id="real"><div class="in"><h2>Keeping it looking like real footage</h2><p>The surest trick is to use some. Film shot 3 (the drip, the mould, the hot tap) on a phone in a real tired bathroom. Two real close-ups make viewers trust everything around them.</p>
 ${table(["If you see this", "Do this"], P.fixes.map((f) => [esc(f.see), esc(f.fix)]))}</div></section>
@@ -158,8 +157,8 @@ const md = `# Hide somewhere better
 30 second vertical ad for Bespoke Bathroom UK, Christmas Day 2026. The designed version with copy buttons is index.html.
 
 ## Confirm first
-1. What the 50% covers (products, fitting or both) and the end date.
-2. That the full price is a genuine established selling price (ASA savings claims guidance).
+1. The offer is 50% off products and fitting. Add the end date to the small print and ad copy.
+2. Keep dated proof of normal product prices and usual fitting rates (ASA savings claims guidance).
 3. Submit on Christmas Eve, and switch on the AI-generated label.
 
 ## Storyboard
@@ -170,8 +169,6 @@ ${mdt(["Found", "Changed", "Source"], P.research.map((r) => [r.find, r.use, `[${
 ${mdt(["Seconds", "Line", "Delivery"], P.vo.map((v) => [v.t, v.line, v.how]))}
 ### Voice description
 ${fence(P.voiceDesign)}
-### Offer swap lines
-${mdt(["If", "Say"], P.voSwaps.map((v) => [v.if, v.line]))}
 ### Hooks to test
 ${mdt(["Hook", "When", "Line", "Picture"], P.hooks.map((h) => [h.name, h.when, h.line, h.pic]))}
 ## Character sheets

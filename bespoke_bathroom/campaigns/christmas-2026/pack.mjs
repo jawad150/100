@@ -22,7 +22,7 @@ export const board = [
   { id: "s4", t: "12 to 15s", name: "The wipe", vo: "No voice. The squeak of a hand on glass." },
   { id: "s5", t: "15 to 17s", name: "The last drip", vo: "Now imagine hiding in here." },
   { id: "s6", t: "17 to 21s", name: "Screen to room", vo: "We'll design it in 3D first. Free, before you spend a penny." },
-  { id: "s7", t: "21 to 25s", name: "Peace", vo: "And right now, it's fifty per cent off." },
+  { id: "s7", t: "21 to 25s", name: "Peace", vo: "And right now it's half price, fitting and all." },
   { id: "s8", t: "25 to 30s", name: "The queue", vo: "Next Christmas, hide somewhere better." },
 ];
 
@@ -74,7 +74,7 @@ export const vo = [
   { t: "12 to 15", line: "(silence)", how: "Let the tap, the steam and the squeak of the glass play." },
   { t: "15.2 to 17", line: "Now imagine hiding in here.", how: "Slower. The first time the voice relaxes." },
   { t: "17.3 to 21.4", line: "We'll design it in 3D first. Free, before you spend a penny.", how: "Say it straight. \"Spend a penny\" is the joke, so don't lean on it." },
-  { t: "21.8 to 24.6", line: "And right now, it's fifty per cent off.", how: "Calm, like good news shared across a table. No sales voice." },
+  { t: "21.6 to 25", line: "And right now it's half price, fitting and all.", how: "Calm, like good news shared across a table. Tiny lift on \"fitting and all\", because that is the surprise. No sales voice." },
   { t: "27.4 to 29.6", line: "Next Christmas, hide somewhere better.", how: "A smile you can hear. Beat after \"Christmas\"." },
 ];
 export const voClean = `You're hiding in the bathroom, aren't you?
@@ -87,7 +87,7 @@ Now imagine hiding in here.
 
 We'll design it in 3D first. Free, before you spend a penny.
 
-And right now, it's fifty per cent off.
+And right now it's half price, fitting and all.
 
 Next Christmas, hide somewhere better.`;
 export const voiceDesign =
@@ -98,12 +98,6 @@ export const hooks = [
   { name: "C. The drip", when: "Christmas Day", line: "Quietest room in the house today. Look at the state of it.", pic: "Open on the dripping tap from shot 3, sound first, then shot 1." },
   { name: "D. Day two", when: "26 to 31 December", line: "Day two. Still hiding in the bathroom?", pic: "Shot 1 again. Change the opening caption to \"Boxing Day, 3:34pm\". Everything else stays." },
 ];
-export const voSwaps = [
-  { if: "50% off covers products only", line: "And right now, everything in it is fifty per cent off." },
-  { if: "50% off covers fitting only", line: "And right now, fitting is half price." },
-  { if: "50% is the maximum, not the standard", line: "And right now, it's up to fifty per cent off." },
-];
-
 // ---------- people ----------
 export const people = [
   {
@@ -582,11 +576,11 @@ export const supers = [
   { t: "0 to 2.5", text: "Christmas Day, 3:34pm", note: "Small, lower middle. Sets the scene without a word." },
   { t: "0.6 to 27", text: "Subtitles for every line", note: "Many people will watch with the sound off, especially in a bathroom." },
   { t: "17.3 to 21", text: "Free 3D design first", note: "" },
-  { t: "21.8 to 25", text: "50% off your new bathroom", note: "Add the small print line below it: what it covers, end date, T&Cs apply." },
-  { t: "27 to 30", text: "End card on the teal door", note: "Logo, \"Hide somewhere better.\", \"50% off and a free 3D design\", bespokebathroomsuk.co.uk, then the small print." },
+  { t: "21.8 to 25", text: "50% off, fitting included", note: "Small print line below it: products and fitting, end date, T&Cs apply." },
+  { t: "27 to 30", text: "End card on the teal door", note: "Logo, \"Hide somewhere better.\", \"50% off products and fitting\", \"Free 3D design first\", bespokebathroomsuk.co.uk, then the small print." },
 ];
 export const smallPrint =
-  "50% off [CONFIRM: products, fitting or both]. Offer ends [CONFIRM: date]. T&Cs apply: bespokebathroomsuk.co.uk. Room shown is a visualisation using products from our range.";
+  "50% off products and fitting. Offer ends [ADD: date]. T&Cs apply: bespokebathroomsuk.co.uk. Room shown is a visualisation using products from our range.";
 export const sound = [
   "No music for the first 15 seconds. The party behind the door is the soundtrack.",
   "At 13.5s everything stops with the wipe. Hold a full second of near silence.",
@@ -597,7 +591,7 @@ export const sound = [
 export const musicPrompt =
   "Solo felt piano, intimate and close, about 70 BPM, five or six soft notes with long gaps, warm and slightly amused, no build, no strings, no bells, no Christmas melody, ends on a single unresolved low note. 15 seconds, instrumental.";
 export const cutdowns = [
-  { name: "15 seconds", how: "Shot 1 (3s), shot 4 (3s), shot 7 (4s), shot 8 (5s). Voice: \"You're hiding in the bathroom, aren't you? Free 3D design. Fifty per cent off. Next Christmas, hide somewhere better.\"" },
+  { name: "15 seconds", how: "Shot 1 (3s), shot 4 (3s), shot 7 (4s), shot 8 (5s). Voice: \"You're hiding in the bathroom, aren't you? Free 3D design, then half price, fitting and all. Next Christmas, hide somewhere better.\"" },
   { name: "6 seconds", how: "Shot 7 (3s) into the end card (3s). Voice: \"Next Christmas, hide somewhere better.\"" },
 ];
 
@@ -619,11 +613,11 @@ export const adcopy = [
 
 We'll design you a better one in 3D. It's free, and you'll see your own room finished before you spend a penny.
 
-And right now, it's 50% off. [CONFIRM: what it covers and end date]
+And right now it's 50% off, products and fitting. Ends [ADD: date], T&Cs apply.
 
 Start it from where you're sitting.` },
   { title: "Headline", text: "Hide somewhere better" },
-  { title: "Description", text: "Free 3D design first. Then 50% off." },
+  { title: "Description", text: "Free 3D design. 50% off products and fitting." },
   { title: "Lead form questions", text: `1. Which room? (Main bathroom / En suite / Cloakroom / Wet room)
 2. When would you like it done? (January to March / April to June / Just looking)
 3. Postcode
