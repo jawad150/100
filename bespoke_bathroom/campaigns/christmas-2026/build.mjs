@@ -129,7 +129,7 @@ ${table(["In the room", "Product", "Links"], P.products.map((p) => [esc(p.name),
 ${P.shots.map((s) => `<article class="shot" id="${s.id}">${frame(s.id)}<div><h3>${esc(s.name)}</h3><dl><dt>Length</dt><dd>${esc(s.cut)}</dd><dt>Job</dt><dd>${esc(s.why)}</dd><dt>Way out</dt><dd>${esc(s.out)}</dd></dl><div class="prompts">${s.prompts.map((p) => prompt(p.title, p.text, p.meta)).join("")}</div></div></article>`).join("")}
 </div></section>
 
-<section id="onepass"><div class="in"><h2>The whole ad in one prompt</h2><p>Quicker, and good for a first look at the timing. You get less control over the wipe and the match cuts, so use the shot-by-shot route for the version you pay to run. ${esc(P.onePass.map)}</p><div class="prompts" style="grid-template-columns:1fr">${prompt("30 second multi-shot", P.onePass.text, P.onePass.meta)}</div></div></section>
+<section id="onepass"><div class="in"><h2>The whole ad in one prompt</h2><p>Quicker, and good for a first look at the timing. The voiceover is written in, so it comes out as a finished film apart from the end card. You get less control over the wipe and the match cuts than you do shot by shot. ${esc(P.onePass.map)}</p><div class="prompts" style="grid-template-columns:1fr">${prompt("30 second multi-shot", P.onePass.text, P.onePass.meta)}</div></div></section>
 
 <section id="edit"><div class="in"><h2>Edit</h2><h3 style="margin-top:20px">Every join, and how to make it</h3>
 ${table(["At", "Join", "How"], P.joins.map((j) => [esc(j.at), esc(j.type), esc(j.how)]))}
@@ -201,5 +201,32 @@ ${mdt(["If you see", "Do"], P.fixes.map((f) => [f.see, f.fix]))}
 ## Ad copy
 ${mdp(P.adcopy)}`;
 fs.writeFileSync(path.join(here, "pack.md"), md);
-const bad = [...(html + md).matchAll(/\u2014| \u2013 /g)].length;
+// ---------------------------------------------------------------- prompts only
+const one = (p, name) => `### ${name ?? p.title}\n${p.meta.replace(/^Nano Banana Pro, /, "")}\n\n${fence(p.text)}`;
+const first = (g) => g.name.split(",")[0];
+const skip = /expressions/i;
+const only = `# Hide somewhere better: prompts
+
+Make every image in Nano Banana Pro, in this order. Then attach them to the Seedance prompt at the end.
+
+## Character sheets
+
+${P.people.flatMap((g) => g.prompts.filter((p) => !skip.test(p.title)).map((p) => one(p, g.prompts.length > 1 && !/^(Pip|Biscuit)/.test(p.title) ? `${first(g)}: ${p.title.toLowerCase()}` : /^(Pip|Biscuit)/.test(p.title) ? p.title.replace(",", ":") : `${first(g)}: character sheet`))).join("\n")}
+## Locations
+
+${P.places.map((g) => one(g.prompts[0], g.name.split(",")[0]) + (/^New/.test(g.name) ? `\nPhotos to attach:\n\n1. Your finished old bathroom image\n${["Freestanding bath", "Vanity unit", "Stone basin", "Basin mixer", "Bath mixer", "Mirror"].map((n, i) => `${i + 2}. [${n}](${P.products.find((p) => p.name === n).img})`).join("\n")}\n` : "")).join("\n")}
+## Props
+
+${P.props.map((p) => one(p)).join("\n")}
+## The 30 second ad: Seedance 2.6
+
+30s, 9:16, 720p, sound on, references only (no start frame)
+
+Attach in this order:
+
+${["Claire: face portrait", "Claire: character sheet", "Old bathroom", "New bathroom", "Landing", "Mark", "Roy", "Pip", "Biscuit", "Paper crown", "Mince pie in a napkin", "Phone showing the 3D design", `[Stone basin photo](${P.products.find((p) => p.name === "Stone basin").img})`, `[Mirror photo](${P.products.find((p) => p.name === "Mirror").img})`].map((x, i) => `${i + 1}. ${x}`).join("\n")}
+
+${fence(P.onePass.text)}`;
+fs.writeFileSync(path.join(here, "prompts.md"), only.replace(/\n{3,}/g, "\n\n"));
+const bad = [...(html + md + only).matchAll(/\u2014| \u2013 /g)].length;
 console.log(`built: ${n} prompts, html ${(html.length / 1024).toFixed(0)} KB, dash problems ${bad}`);
