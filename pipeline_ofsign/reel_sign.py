@@ -32,21 +32,31 @@ SCENES = [
     dict(img='s5_money', q=['Is there help', 'with the costs?'], a=['Yes. £430.88', 'a week for each', 'child in your care.'], dur=6.8, money=True),
     dict(img='s6_group', q=['Got a question too?'], a=['Start your enquiry.'], dur=4.4, group=True),
 ]
-T_IN, T_WRITE, T_FLIP, FLIP = 0.35, 1.0, 2.25, 0.5          # per scene: start writing, writing time, flip start, flip time
+FLIP = 0.5                                                   # the sign turns over in this long
 TR = 0.6                                                     # slide between people
-starts = []
+VO = json.load(open(f'{WS}/vo/info.json'))['dur']
+HOOK_AT = 0.45
+# timing follows the voices: the question is asked while it is written, the sign turns, the answer is read
+starts, TIMES, VO_AT = [], [], {'hook': HOOK_AT}
 _t = 0.0
-for sc in SCENES:
+for i, sc in enumerate(SCENES):
     starts.append(_t)
+    ws = _t + (HOOK_AT + VO['hook'] + 0.3 if sc.get('hook') else 0.45)
+    qd, ad = VO[f'q{i + 1}'], VO[f'a{i + 1}']
+    we = ws + min(1.1, qd * 0.85)
+    fs = ws + qd + 0.1
+    VO_AT[f'q{i + 1}'] = ws
+    VO_AT[f'a{i + 1}'] = fs + FLIP * 0.55
+    TIMES.append((ws, we, fs))
+    sc['dur'] = (fs + FLIP * 0.55 + ad + (1.3 if sc.get('money') else 0.55)) - _t
     _t += sc['dur']
 END_T = _t
-DUR = round(END_T + 3.8, 2)
+VO_AT['end'] = END_T + 0.7
+DUR = round(VO_AT['end'] + VO['end'] + 1.4, 2)
 
 
 def sc_times(i):
-    s = starts[i]
-    off = 2.3 if SCENES[i].get('hook') else 0.0
-    return s + T_IN + off, s + T_IN + off + T_WRITE, s + T_FLIP + off
+    return TIMES[i]
 
 
 def ease(x):
@@ -186,7 +196,7 @@ def sign_state(sc, t, i):
         xx = np.arange(w, dtype=np.float32)[None, :]
         n = len(sc['qs'])
         for j, (y0, y1, x0, x1) in enumerate(sc['qs']):
-            pj = win(t, ws + j * T_WRITE / n, ws + (j + 1) * T_WRITE / n)
+            pj = win(t, ws + j * (we - ws) / n, ws + (j + 1) * (we - ws) / n)
             if pj <= 0:
                 continue
             thr = x0 + (x1 - x0 + 30) * pj
@@ -290,7 +300,7 @@ def overlays(a, t, i):
     e = s + sc['dur']
     put(a, BADGE, W - 40 - BADGE.shape[1] / 2, 60 + BADGE.shape[0] / 2, eout(win(t, 0.2, 0.8)))
     if sc.get('hook'):
-        k = min(eout(win(t, 0.3, 0.9)), 1 - win(t, 2.4, 2.8))
+        k = min(eout(win(t, 0.3, 0.9)), 1 - win(t, HOOK_AT + VO['hook'] - 0.1, HOOK_AT + VO['hook'] + 0.3))
         put(a, HOOK, W / 2, 330 + (1 - k) * 20, k)
     if i < 5:
         ws, we, fs = sc_times(i)

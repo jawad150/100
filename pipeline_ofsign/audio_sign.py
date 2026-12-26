@@ -1,7 +1,7 @@
 """Soundtrack for Organic Fostering "Questions on Cardboard", timed to reel_sign.py.
-A warm fingerpicked acoustic guitar (Karplus-Strong) in A major with a soft bass, light shaker and claps from the
+Each person's question in their own voice and the narrator's answers, over a warm fingerpicked acoustic guitar (Karplus-Strong) in A major with a soft bass, light shaker and claps from the
 second question, a marker squeak while each question is written, a cardboard turn (a short whoosh and a soft slap)
-on every flip, a gentle chime on each answer, soft swishes on the slides, and a warm end chord. No voice.
+on every flip, a gentle chime on each answer, soft swishes on the slides, and a warm end chord, with ducking.
 -> workspace_ofsign/audio/mix.wav"""
 import os, sys, importlib.util
 import numpy as np
@@ -118,8 +118,32 @@ add(sfx, R.END_T + 0.8, chime(93, 0.12, 1.6))
 
 music = reverb(music, wet=0.18, length=1.6, key='room')
 sfx = reverb(sfx, wet=0.08, length=0.8, key='street')
-out = music * 0.9 + sfx
-out = np.tanh(out * 1.2) / np.tanh(1.2)
-out *= 0.9 / np.abs(out).max()
+
+# ------------------------------------------------------------------ the voices: each person asks, the narrator answers
+import soundfile as sf
+from scipy import signal
+from math import gcd
+voice = np.zeros(N)
+for name, at in R.VO_AT.items():
+    v, sr = sf.read(f'{WS}/vo/{name}.wav')
+    if v.ndim > 1:
+        v = v.mean(1)
+    g_ = gcd(SR, sr)
+    v = signal.resample_poly(v, SR // g_, sr // g_)
+    loud = np.abs(v) > 0.01
+    v *= 10 ** (-15 / 20) / np.sqrt((v[loud] ** 2).mean())
+    i = int(at * SR)
+    m = min(len(v), N - i)
+    voice[i:i + m] += v[:m]
+voice = hp(voice, 90)
+e = np.convolve(np.abs(voice), np.ones(480) / 480, 'same')
+voice *= np.where(e > 0.1, (0.1 / np.maximum(e, 1e-9)) ** 0.4, 1.0)
+voice = reverb(voice, wet=0.05, length=0.5, key='booth')
+venv = np.convolve(np.abs(voice.mean(1)), np.ones(int(0.3 * SR)) / (0.3 * SR), 'same')
+duck = 1 - 0.55 * np.clip(venv / 0.025, 0, 1)
+
+out = (music * 0.9 + sfx) * duck[:, None] + voice * 1.05
+out = np.tanh(out * 1.1) / np.tanh(1.1)
+out *= 0.92 / np.abs(out).max()
 wavfile.write(f'{WS}/audio/mix.wav', SR, (out * 32767).astype(np.int16))
 print('mix written', DUR, 'peak', round(float(np.abs(out).max()), 3))
