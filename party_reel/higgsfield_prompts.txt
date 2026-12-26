@@ -1,0 +1,41 @@
+RKN reel: The Christmas party number. Higgsfield prompts
+
+STEP 1. PRESENTER STILL
+Model: Nano Banana Pro (nano_banana_2). Ratio: 9:16 (if not offered, use 2:3 and crop). Resolution: 2k.
+Make 3 or 4, pick one, and use that same image for every clip.
+
+Vertical photograph of a man in his early thirties, short dark hair, neat short beard, wearing a plain navy crew-neck jumper over a white collar. He sits at an office desk facing the camera, framed from mid-chest up, looking straight into the lens with a relaxed, friendly expression and lips slightly parted as if about to speak. His eyes sit about one third down the frame, with clear space above his head and across the lower third. Behind him is a plain deep green wall and a wooden shelf with a few blank folders and a short string of small warm fairy lights, softly out of focus. Soft daylight from a window on the left, gentle shadow on the right side of his face, a faint rim of light along his right shoulder. 50mm lens, f/2.8, eye level. Natural skin texture, a few stray hairs, light 35mm grain, muted true-to-life colour.
+
+STEP 2. FIVE CLIPS (image to video)
+Model: Seedance 2.0 (seedance_2_0). Start image: the approved still. Ratio 9:16. Resolution: set 1080p (it can default to 720p).
+If a duration below is not offered, take the next longer one and trim in the edit.
+
+CLIP 1 (4 seconds)
+The man speaks directly to camera in a natural British English accent, warm and conversational, with a slight raise of the eyebrows on the question. He says: "Paid for a Christmas party? Check one number." Locked-off camera, steady framing, natural blinks and small head movements, quiet room sound.
+
+CLIP 2 (6 seconds)
+The man speaks directly to camera in a natural British English accent, warm and conversational, with a small nod on the figure. He says: "A yearly staff party can be tax-free up to a hundred and fifty pounds a head." Locked-off camera, steady framing, natural blinks and small head movements, quiet room sound.
+
+CLIP 3 (5 seconds)
+The man speaks directly to camera in a natural British English accent, clear and unhurried. He says: "That includes VAT and travel, and all your staff must be invited." Locked-off camera, steady framing, natural blinks and small head movements, quiet room sound.
+
+CLIP 4 (5 seconds)
+The man speaks directly to camera in a natural British English accent, a little more serious, with a slight shake of the head on "go over". He says: "Go over, and the whole cost per head can be taxable." Locked-off camera, steady framing, natural blinks and small head movements, quiet room sound.
+
+CLIP 5 (8 seconds)
+The man speaks directly to camera in a natural British English accent, helpful and relaxed, ending with a small friendly smile. He says: "So total the bill, divide by everyone who came, and keep the receipts. Not sure? Just ask." Locked-off camera, steady framing, natural blinks and small head movements, quiet room sound.
+
+STEP 3. CHECK EVERY CLIP AT FULL SIZE
+- Same face, hair, jumper and background in all five.
+- Same voice in all five. If it changes between clips, use one voiceover for the whole script with Higgsfield's lip-sync option instead.
+- Words are exact, especially "a hundred and fifty pounds" and "VAT" (said V-A-T).
+- Lips, teeth and eyes look right; nothing in the background warps.
+
+STEP 4. EDIT
+- Trim the silences so the speech runs about 25 seconds, then add the 3-second end card.
+- Straight cuts or a 6-frame cross-fade. No zoom punches or whooshes.
+- Add captions, green cards, gold ticks and the supplied logo in the edit (see the PDF table). Never generate text or the logo.
+- Keep captions clear of the top 250 px and bottom 340 px.
+- Small line on screen: "General information, not personal advice."
+- No name, job title or lower third for the presenter.
+- When posting, switch on the platform's AI-generated content label.
